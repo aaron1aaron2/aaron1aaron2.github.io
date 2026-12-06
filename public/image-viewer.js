@@ -115,7 +115,9 @@
   stage.tabIndex = portrait ? 0 : -1;
   stage.scrollTop = 0;
   const description = link.closest('figure')?.querySelector('figcaption')?.textContent.trim();
-  caption.textContent = description || image.alt;
+  caption.textContent = image.classList.contains('profile-photo')
+   ? (en ? 'Victoria Harbour' : '維多利亞港')
+   : description || image.alt;
   caption.hidden = !caption.textContent;
   outsideStart = false;
   dialog.showModal();
