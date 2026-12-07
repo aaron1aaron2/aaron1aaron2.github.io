@@ -31,7 +31,7 @@
 <text x="735" y="202.26" fill="#172e3b" font-size="22" font-weight="600"><tspan x="735" dy="0">使用者工作區</tspan></text>
 <text x="735" y="234.42" fill="#52636d" font-size="19"><tspan x="735" dy="0">總覽、單設備、分析、報表</tspan></text>
 <rect x="40" y="375" width="280" height="145" rx="5" fill="#fff" stroke="#7b9899" stroke-width="1.5"/>
-<text x="55" y="439.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="55" dy="0">資料接收與收斂</tspan></text>
+<text x="55" y="439.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="55" dy="0">資料接收與整合</tspan></text>
 <text x="55" y="471.92" fill="#52636d" font-size="19"><tspan x="55" dy="0">暫存、校驗、去重、寫入</tspan></text>
 <rect x="380" y="375" width="280" height="145" rx="5" fill="#fff" stroke="#7b9899" stroke-width="1.5"/>
 <text x="395" y="439.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="395" dy="0">任務與訊息流程</tspan></text>
@@ -52,7 +52,7 @@
 <text x="55" y="929.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="55" dy="0">結構化紀錄與原始資料</tspan></text>
 <text x="55" y="961.92" fill="#52636d" font-size="19"><tspan x="55" dy="0">特徵、事件、狀態與 WAV 引用</tspan></text>
 <rect x="510" y="875" width="250" height="125" rx="5" fill="#fff" stroke="#7b9899" stroke-width="1.5"/>
-<text x="525" y="929.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="525" dy="0">分析產物</tspan></text>
+<text x="525" y="929.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="525" dy="0">分析結果</tspan></text>
 <text x="525" y="961.92" fill="#52636d" font-size="19"><tspan x="525" dy="0">FFT、圖表、報告</tspan></text>
 <rect x="800" y="875" width="200" height="125" rx="5" fill="#fff" stroke="#7b9899" stroke-width="1.5"/>
 <text x="815" y="929.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="815" dy="0">控制回饋</tspan></text>

@@ -27,7 +27,7 @@
 <text x="785" y="204.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="785" dy="0">LLM 報告敘事</tspan></text>
 <text x="785" y="236.92" fill="#52636d" font-size="19"><tspan x="785" dy="0">依結構化事實組織文字</tspan></text>
 <rect x="405" y="335" width="230" height="125" rx="5" fill="#fff" stroke="#7b9899" stroke-width="1.5"/>
-<text x="420" y="389.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="420" dy="0">中間產物與品質</tspan></text>
+<text x="420" y="389.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="420" dy="0">中間結果與品質</tspan></text>
 <text x="420" y="421.92" fill="#52636d" font-size="19"><tspan x="420" dy="0">缺資料降級、局部重跑</tspan></text>
 <rect x="210" y="540" width="260" height="125" rx="5" fill="#fff" stroke="#7b9899" stroke-width="1.5"/>
 <text x="225" y="594.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="225" dy="0">報告服務與平台派工</tspan></text>
