@@ -302,17 +302,22 @@ details:not([open]) .evolution-path li::after{display:none}
 .site-languages .language-link:hover span{background:var(--accent-soft);color:var(--accent)}
 .site-languages .language-link[aria-current="page"] span{background:var(--accent);color:#fff}
 .site-actions .site-download{position:relative;margin:0;padding:0;border:0}
-.site-download summary{display:grid;place-items:center;width:44px;min-height:44px;padding:0;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:.55rem;color:var(--accent);background:var(--panel)}
+.site-download summary{display:grid;place-items:center;width:36px;min-height:44px;padding:0;cursor:pointer;list-style:none;color:var(--accent)}
 .site-download summary::-webkit-details-marker{display:none}
-.site-download[open] summary,.site-download summary:hover{border-color:var(--accent);background:var(--accent-soft)}
-.site-download summary:focus-visible,.site-download-options a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.download-icon{display:block;position:relative;flex:none;width:1.12rem;height:1.12rem;color:var(--accent)}
-.download-icon::before{content:"";position:absolute;inset:.02rem auto auto calc(50% - 1px);height:.61rem;width:2px;background:currentColor;border-radius:1px}
-.download-icon::after{content:"";position:absolute;top:.31rem;left:calc(50% - .24rem);width:.48rem;height:.48rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.download-icon>span{position:absolute;inset:auto 0 0;height:.32rem;border:solid currentColor;border-width:0 2px 2px;border-radius:0 0 3px 3px}
-.site-download-options{position:absolute;inset-block-start:calc(100% + .42rem);inset-inline-end:0;z-index:2;width:min(14rem,calc(100vw - 2rem));margin:0;padding:.38rem;list-style:none;border:1px solid var(--line);border-radius:.72rem;background:var(--panel);box-shadow:0 8px 20px rgb(36 43 41 / .12)}
-.site-download-options a{display:flex;align-items:center;justify-content:space-between;gap:.7rem;min-height:44px;padding:.34rem .65rem;border-radius:.38rem;text-decoration:none;font-size:.91rem}
+.site-download summary>.download-icon{box-sizing:content-box;padding:.32rem;border-radius:50%;background:transparent}
+.site-download[open] summary>.download-icon,.site-download summary:hover>.download-icon{background:var(--accent-soft)}
+.site-download summary:focus-visible,.site-download-options a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:.35rem}
+.download-icon{display:block;position:relative;flex:none;width:.88rem;height:.88rem;color:var(--accent)}
+.download-icon::before{content:"";position:absolute;inset:.03rem auto auto calc(50% - .75px);height:.48rem;width:1.5px;background:currentColor;border-radius:1px}
+.download-icon::after{content:"";position:absolute;top:.25rem;left:calc(50% - .18rem);width:.36rem;height:.36rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.download-icon>span{position:absolute;inset:auto 0 0;height:.25rem;border:solid currentColor;border-width:0 1.5px 1.5px;border-radius:0 0 2px 2px}
+.site-download summary>.download-icon::before{top:.35rem}
+.site-download summary>.download-icon::after{top:.57rem}
+.site-download summary>.download-icon>span{inset:auto .32rem .32rem}
+.site-download-options{position:absolute;inset-block-start:calc(100% + .3rem);inset-inline-end:0;z-index:2;width:min(11rem,calc(100vw - 2rem));margin:0;padding:.22rem;list-style:none;border:1px solid var(--line);border-radius:.55rem;background:var(--panel);box-shadow:0 6px 18px rgb(36 43 41 / .12)}
+.site-download-options a{display:flex;align-items:center;justify-content:space-between;gap:.55rem;min-height:38px;padding:.24rem .48rem;border-radius:.32rem;text-decoration:none;font-size:.82rem}
 .site-download-options a:hover,.site-download-options a:focus-visible{background:var(--accent-soft)}
+@media(pointer:coarse){.site-download summary{width:40px}.site-download-options a{min-height:44px}}
 .masthead{position:relative;z-index:10;background:var(--paper)}
 @media screen and (min-width:740px){
  html{scroll-padding-top:5rem}
@@ -454,3 +459,29 @@ details:not([open]) .evolution-path li::after{display:none}
 .case-topic-steps h3{font-size:1rem;margin:0 0 .4rem}
 .case-topic-steps p{font-size:.92rem;margin:0;color:var(--muted)}
 @media(max-width:640px){.case-topic-steps{grid-template-columns:1fr}}
+
+
+/* Always-visible contents on project indexes and case pages. */
+.project-contents{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;box-shadow:0 6px 20px #242b290d;font-size:.8rem}
+.project-contents-title{margin:0;padding:.65rem .85rem .5rem;color:var(--ink);font-weight:700;font-size:.9rem}
+.project-contents-links{padding:0 .55rem .55rem;max-height:min(65vh,38rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.project-contents ul{list-style:none;padding:0;margin:0}
+.project-contents ul ul{border-inline-start:1px solid var(--line);margin-inline-start:.55rem;padding-inline-start:.32rem}
+.project-contents a{display:flex;align-items:center;min-height:32px;padding:.32rem .44rem;border-radius:.35rem;color:var(--muted);line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+.project-contents>div>ul>li>a,.project-contents>div>div>ul>li>a{font-weight:650;color:var(--ink)}
+.project-contents a:hover,.project-contents a[aria-current=location]{background:var(--surface-2);color:var(--accent)}
+.project-contents a[aria-current=location]{font-weight:700}
+.project-contents .catalog-toc-top{margin-top:.32rem;border-top:1px solid var(--line);color:var(--accent)}
+.case-reading-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,246px);grid-template-areas:"hero contents" "article contents";column-gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.case-reading-layout .case-head{grid-area:hero;min-width:0}
+.case-reading-layout .case-article{grid-area:article;min-width:0}
+.case-sidebar{grid-area:contents;position:sticky;top:5.8rem}
+.case-article :is(h2,h3,h4)[id],.case-legacy-anchor{scroll-margin-top:1.4rem}
+.case-article :is(h2,h3,h4):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:900px){
+ .case-reading-layout{display:block}
+ .case-sidebar{position:static;margin:1rem 0 1.5rem}
+ .project-contents-links{max-height:min(48vh,20rem)}
+ .project-contents a{min-height:38px}
+}
+@media print{.case-reading-layout{display:block}.case-sidebar{display:none}}

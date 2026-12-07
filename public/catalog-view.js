@@ -1,4 +1,4 @@
-const categoryIds = new Set(['platform', 'data', 'research', 'competition', 'collaboration', 'proposal', 'monitoring-cases']);
+const categoryIds = new Set(['platform', 'data', 'research', 'competition', 'collaboration', 'proposal', 'monitoring-cases', 'inspection-cases']);
 
 export function safeDecodeHash(hash) {
   const raw = String(hash || '').replace(/^#/, '');
@@ -42,15 +42,6 @@ function init() {
   const tocType = document.getElementById('toc-type');
   const tocTime = document.getElementById('toc-time');
   if (!typePanel || !timePanel || !typeButton || !timeButton) return;
-
-  const compact = window.matchMedia('(max-width: 900px)');
-  const summary = contents?.querySelector('summary');
-  function setContentsSize() {
-    if (contents) contents.open = !compact.matches;
-  }
-  setContentsSize();
-  compact.addEventListener('change', setContentsSize);
-  document.body.classList.add('catalog-ready');
 
   const records = [...typePanel.querySelectorAll('.directory-item')].map(node => {
     const rawYear = node.dataset.recordYear;
@@ -140,17 +131,11 @@ function init() {
     event.preventDefault();
     const heading = target.id === 'main' ? target : target.querySelector('h2, h3, h4') || target;
     heading.setAttribute('tabindex','-1');
-    if (compact.matches) contents.open = false;
     history.pushState(null,'',link.hash);
     syncLanguageLinks();
     target.scrollIntoView({behavior:'instant',block:'start'});
     heading.focus({preventScroll:true});
     queueActiveUpdate();
-  });
-  contents?.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !contents.open) return;
-    contents.open = false;
-    summary?.focus();
   });
   typeButton.addEventListener('click', () => setView('type', true));
   timeButton.addEventListener('click', () => setView('time', true));
