@@ -56,6 +56,8 @@ class Page(HTMLParser):
                 self.home_flagship_photos[self.home_flagship].append(attrs['src'])
             if tag == 'a' and 'original-media' not in classes:
                 self.home_project_links.append(attrs['href'])
+                if self.home_project_section == 'work' and not self.home_flagship:
+                    self.home_project_extras.append('link outside a flagship')
             if tag == 'ul' and 'profile-project-index' in classes:
                 self.home_project_lists += 1
             if not self.home_flagship and (tag in ('article', 'dl', 'figure', 'img', 'p') or 'project-tags' in classes):
@@ -136,10 +138,13 @@ for name, page in pages.items():
     if name in ('index.html', 'index-en.html'):
         expected_photos = {key: [photo] for key, photo in HOME_FLAGSHIPS.items()}
         require(page.home_flagship_photos == expected_photos, f'{name}: missing or incorrect flagship photo')
-        require(page.home_project_lists == 2 and not page.home_project_extras,
-                f'{name}: use simple lists outside the two flagship showcases')
+        require(page.home_project_lists == 1 and not page.home_project_extras,
+                f'{name}: use two showcases under products and a simple list under competitions')
         require(len(set(page.home_project_links)) == len(page.home_project_links), f'{name}: duplicate homepage case links')
-        require(all(len(links) == 1 for links in page.publication_links), f'{name}: each publication must have one case link')
+        require(all(len(links) == 1 for links in page.publication_links), f'{name}: each research entry must have one case link')
+        thesis = 'project-mcienet-en.html' if name == 'index-en.html' else 'project-mcienet.html'
+        require(page.publication_links.count([thesis]) == 1 and thesis not in page.home_project_links,
+                f'{name}: the MCIENet thesis belongs in research')
         require(all(link in cases for link in page.home_project_links), f'{name}: homepage project list must point to cases')
     if name.startswith('projects'):
         require(all(card and parent for card, parent in page.catalogue_relationships),
