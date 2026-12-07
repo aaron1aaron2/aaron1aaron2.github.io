@@ -485,3 +485,105 @@ details:not([open]) .evolution-path li::after{display:none}
  .project-contents a{min-height:38px}
 }
 @media print{.case-reading-layout{display:block}.case-sidebar{display:none}}
+
+/* The homepage showcases both products with their own field photos and case links. */
+.home-products {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.home-product {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+.home-product .home-product-photo {
+  max-width: none;
+  margin: 0;
+}
+.home-product-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 0;
+  border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+}
+.home-product-photo figcaption {
+  margin: .55rem clamp(1rem, 2.2vw, 1.5rem) 0;
+  line-height: 1.5;
+}
+.home-product-summary, .home-product-cases {
+  padding: 1rem clamp(1rem, 2.2vw, 1.5rem);
+}
+.home-simple .home-product-summary h3 {
+  margin: 0 0 .6rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.45;
+}
+.home-product-summary h3 a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+  text-underline-offset: .25em;
+}
+.home-product-summary h3 a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.home-product-summary p {
+  margin: 0;
+  line-height: 1.65;
+}
+.home-product-summary .home-product-result {
+  margin-top: .45rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.home-product-cases {
+  border-top: 1px solid var(--line);
+}
+.home-product-cases h4 {
+  margin: 0 0 .35rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.home-product-cases ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .75rem;
+  list-style: none;
+}
+.home-product-cases a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.1rem;
+  font-size: .9rem;
+  text-underline-offset: .2em;
+}
+.home-product-cases a::after {
+  content: "";
+  width: .35rem;
+  height: .35rem;
+  flex: 0 0 auto;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+@media (min-width: 850px) {
+  .home-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@media print {
+  .home-product {
+    break-inside: avoid;
+    background: none;
+  }
+  .home-product-photo img {
+    aspect-ratio: auto;
+  }
+}
