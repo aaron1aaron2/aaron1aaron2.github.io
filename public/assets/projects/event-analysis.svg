@@ -25,7 +25,7 @@
 <text x="765" y="229.76" fill="#52636d" font-size="19"><tspan x="765" dy="0">工具調度、平行處理、合併</tspan><tspan x="765" dy="24.32">圖</tspan></text>
 <rect x="750" y="385" width="250" height="125" rx="5" fill="#fff" stroke="#7b9899" stroke-width="1.5"/>
 <text x="765" y="439.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="765" dy="0">圖表與說明初稿</tspan></text>
-<text x="765" y="471.92" fill="#52636d" font-size="19"><tspan x="765" dy="0">分析產物連回事件與資料</tspan></text>
+<text x="765" y="471.92" fill="#52636d" font-size="19"><tspan x="765" dy="0">分析結果連回事件與資料</tspan></text>
 <rect x="395" y="385" width="250" height="125" rx="5" fill="#faf6ee" stroke="#8c6b37" stroke-width="2"/>
 <text x="410" y="439.76" fill="#71572b" font-size="22" font-weight="600"><tspan x="410" dy="0">人工逐頁診斷</tspan></text>
 <text x="410" y="471.92" fill="#52636d" font-size="19"><tspan x="410" dy="0">檢查訊號、結論與 AI 文字</tspan></text>

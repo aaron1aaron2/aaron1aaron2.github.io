@@ -16,7 +16,7 @@
 <text x="55" y="214.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="55" dy="0">客戶觀察與既有報告</tspan></text>
 <text x="55" y="246.92" fill="#52636d" font-size="19"><tspan x="55" dy="0">把疑點轉成可檢定問題</tspan></text>
 <rect x="40" y="365" width="260" height="125" rx="5" fill="#fff" stroke="#7b9899" stroke-width="1.5"/>
-<text x="55" y="419.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="55" dy="0">資料覆蓋與事件口徑</tspan></text>
+<text x="55" y="419.76" fill="#172e3b" font-size="22" font-weight="600"><tspan x="55" dy="0">資料覆蓋與事件範圍</tspan></text>
 <text x="55" y="451.92" fill="#52636d" font-size="19"><tspan x="55" dy="0">補缺口、核對重疊時戳</tspan></text>
 <rect x="395" y="240" width="260" height="140" rx="5" fill="#fff" stroke="#7b9899" stroke-width="1.5"/>
 <text x="410" y="302.26" fill="#172e3b" font-size="22" font-weight="600"><tspan x="410" dy="0">依工況分層比較</tspan></text>

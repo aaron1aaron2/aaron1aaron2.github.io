@@ -31,7 +31,7 @@
 <text x="775" y="371.92" fill="#52636d" font-size="19"><tspan x="775" dy="0">並行修復與複驗</tspan></text>
 <rect x="400" y="445" width="240" height="125" rx="5" fill="#faf6ee" stroke="#8c6b37" stroke-width="2"/>
 <text x="415" y="499.76" fill="#71572b" font-size="22" font-weight="600"><tspan x="415" dy="0">核對當輪證據</tspan></text>
-<text x="415" y="531.9200000000001" fill="#52636d" font-size="19"><tspan x="415" dy="0">資料庫、產物與執行結果</tspan></text>
+<text x="415" y="531.9200000000001" fill="#52636d" font-size="19"><tspan x="415" dy="0">資料庫、輸出與執行結果</tspan></text>
 <rect x="760" y="485" width="240" height="125" rx="5" fill="#faf6ee" stroke="#8c6b37" stroke-width="2"/>
 <text x="775" y="539.76" fill="#71572b" font-size="22" font-weight="600"><tspan x="775" dy="0">PR 與人工審查</tspan></text>
 <text x="775" y="571.92" fill="#52636d" font-size="19"><tspan x="775" dy="0">合併與發布由人判斷</tspan></text>
