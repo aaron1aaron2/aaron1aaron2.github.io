@@ -1,0 +1,106 @@
+"""Check public routes and portfolio page requirements with Python's standard library."""
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / 'public'
+PDFS = {
+    f'downloads/Aaron_Ho_{kind}_{language}.pdf'
+    for kind in ('Resume', 'CV') for language in ('zh', 'en')
+}
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = []
+        self.references = []
+        self.downloads = []
+        self.case_urls = []
+        self.covers = Counter()
+        self.cards = []
+        self.active_card = None
+        self.in_case_heading = False
+        self.has_contents = False
+        self.has_figure = False
+        self.story_results = 0
+        self.feed(path.read_text(encoding='utf-8'))
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        classes = set(attrs.get('class', '').split())
+        if 'id' in attrs:
+            self.ids.append(attrs['id'])
+        if tag == 'article' and 'directory-item' in classes:
+            self.active_card = attrs['id']
+            self.cards.append(self.active_card)
+        if tag == 'nav' and 'project-contents' in classes:
+            self.has_contents = True
+        if tag == 'figure' and self.active_card:
+            self.covers[self.active_card] += 1
+        if tag == 'figure' and 'case-visual' in classes:
+            self.has_figure = True
+        if 'story-result' in classes:
+            self.story_results += 1
+        if tag == 'a' and 'download' in attrs:
+            self.downloads.append(attrs['href'])
+        if tag == 'div' and self.active_card and 'directory-entry-heading' in classes:
+            self.in_case_heading = True
+        if tag == 'a' and self.in_case_heading:
+            self.case_urls.append(attrs['href'])
+        for attribute in ('href', 'src', 'srcset'):
+            if attribute in attrs:
+                paths = attrs[attribute].split(',') if attribute == 'srcset' else [attrs[attribute]]
+                self.references.extend(part.strip().split()[0] for part in paths if part.strip())
+
+
+    def handle_endtag(self, tag):
+        if tag == 'div' and self.in_case_heading:
+            self.in_case_heading = False
+        if tag == 'article':
+            self.active_card = None
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+pages = {path.name: Page(path) for path in sorted(PUBLIC.glob('*.html'))}
+cases = {name for name in pages if name.startswith('project-')}
+for name, page in pages.items():
+    require(len(page.ids) == len(set(page.ids)), f'{name}: duplicate section ID')
+    require(set(page.downloads) >= PDFS, f'{name}: missing PDF download')
+    require(page.has_contents == (name in cases or name.startswith('projects')), f'{name}: contents missing or unexpected')
+    for ref in page.references:
+        url = urlsplit(ref)
+        if url.scheme or url.netloc:
+            continue
+        target = (PUBLIC / (unquote(url.path) or name)).resolve()
+        require(target.is_relative_to(PUBLIC) and target.is_file(), f'{name}: broken file link {ref}')
+        if target.name in pages and url.fragment:
+            require(unquote(url.fragment) in pages[target.name].ids, f'{name}: broken section link {ref}')
+    if name in cases:
+        counterpart = name.replace('-en.html', '.html') if name.endswith('-en.html') else name[:-5] + '-en.html'
+        require(counterpart in cases, f'{name}: missing Chinese or English counterpart')
+        sections = ('case-problem', 'case-system', 'case-decisions', 'case-results')
+        require(all(section in page.ids for section in sections), f'{name}: incomplete case structure')
+        order = [page.ids.index(section) for section in sections]
+        require(order == sorted(order), f'{name}: case sections out of order')
+        require(page.has_figure, f'{name}: missing case figure')
+        require(2 <= page.story_results <= 3, f'{name}: expected two or three design story results')
+    if name.startswith('projects'):
+        locale_cases = {case for case in cases if case.endswith('-en.html') == name.endswith('-en.html')}
+        require(len(page.cards) == len(set(page.cards)) == len(locale_cases), f'{name}: catalogue count mismatch')
+        require(locale_cases <= set(page.case_urls), f'{name}: missing case links')
+        require(all(1 <= page.covers[card] <= 3 for card in page.cards), f'{name}: missing or excess catalogue figures')
+
+for path in sorted(PDFS):
+    require((PUBLIC / path).read_bytes().startswith(b'%PDF-'), f'Invalid PDF: {path}')
+site_map = (ROOT / 'docs' / 'SITE_MAP.md').read_text(encoding='utf-8')
+map_pages = re.findall(r'\(\.\./public/([^/)]+\.html)\)', site_map)
+require(Counter(map_pages) == Counter(pages.keys()), 'Website map and public pages differ')
+print(f'Checked {len(pages)} pages, {len(cases) // 2} bilingual cases, four PDFs and the website map.')

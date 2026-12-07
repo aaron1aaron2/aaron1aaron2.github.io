@@ -8,6 +8,9 @@
 
 ## 維護文件
 
+- [網站地圖](docs/SITE_MAP.md)
+- [AI agent 維護指引](AGENTS.md)
+
 - [閱讀結構與固定格式](docs/PROJECT_STRUCTURE.md)
 - [圖片選擇、排序與公開界線](docs/MEDIA_POLICY.md)
 - [新增專案步驟](docs/ADDING_PROJECTS.md)
