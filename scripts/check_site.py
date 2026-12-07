@@ -7,6 +7,10 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
+HOME_FLAGSHIPS = {
+    'featured-monitoring': 'assets/projects/harbor-ai.jpg',
+    'featured-inspection': 'assets/projects/inspection-on-site-wide.png',
+}
 PDFS = {
     f'downloads/Aaron_Ho_{kind}_{language}.pdf'
     for kind in ('Resume', 'CV') for language in ('zh', 'en')
@@ -25,6 +29,8 @@ class Page(HTMLParser):
         self.active_card = None
         self.in_case_heading = False
         self.home_project_section = None
+        self.home_flagship = None
+        self.home_flagship_photos = {}
         self.home_project_links = []
         self.home_project_lists = 0
         self.home_project_extras = []
@@ -43,11 +49,16 @@ class Page(HTMLParser):
         if tag == 'section' and attrs.get('id') in ('work', 'competitions'):
             self.home_project_section = attrs['id']
         if self.home_project_section:
-            if tag == 'a':
+            if tag == 'article' and self.home_project_section == 'work' and attrs.get('id') in HOME_FLAGSHIPS:
+                self.home_flagship = attrs['id']
+                self.home_flagship_photos[self.home_flagship] = []
+            if tag == 'img' and self.home_flagship:
+                self.home_flagship_photos[self.home_flagship].append(attrs['src'])
+            if tag == 'a' and 'original-media' not in classes:
                 self.home_project_links.append(attrs['href'])
             if tag == 'ul' and 'profile-project-index' in classes:
                 self.home_project_lists += 1
-            if tag in ('article', 'dl', 'figure', 'img', 'p') or 'project-tags' in classes:
+            if not self.home_flagship and (tag in ('article', 'dl', 'figure', 'img', 'p') or 'project-tags' in classes):
                 self.home_project_extras.append(tag)
         if 'id' in attrs:
             self.ids.append(attrs['id'])
@@ -88,6 +99,7 @@ class Page(HTMLParser):
         if tag == 'div' and self.in_case_heading:
             self.in_case_heading = False
         if tag == 'article':
+            self.home_flagship = None
             self.active_card = None
             self.active_parent = None
             self.in_publication = False
@@ -122,7 +134,10 @@ for name, page in pages.items():
         require(page.has_figure, f'{name}: missing case figure')
         require(2 <= page.story_results <= 3, f'{name}: expected two or three design story results')
     if name in ('index.html', 'index-en.html'):
-        require(page.home_project_lists == 2 and not page.home_project_extras, f'{name}: homepage project sections must be simple lists')
+        expected_photos = {key: [photo] for key, photo in HOME_FLAGSHIPS.items()}
+        require(page.home_flagship_photos == expected_photos, f'{name}: missing or incorrect flagship photo')
+        require(page.home_project_lists == 2 and not page.home_project_extras,
+                f'{name}: use simple lists outside the two flagship showcases')
         require(len(set(page.home_project_links)) == len(page.home_project_links), f'{name}: duplicate homepage case links')
         require(all(len(links) == 1 for links in page.publication_links), f'{name}: each publication must have one case link')
         require(all(link in cases for link in page.home_project_links), f'{name}: homepage project list must point to cases')
