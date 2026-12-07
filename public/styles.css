@@ -302,27 +302,26 @@ details:not([open]) .evolution-path li::after{display:none}
 .site-languages .language-link:hover span{background:var(--accent-soft);color:var(--accent)}
 .site-languages .language-link[aria-current="page"] span{background:var(--accent);color:#fff}
 .site-actions .site-download{position:relative;margin:0;padding:0;border:0}
-.site-download summary{display:grid;place-items:center;width:36px;min-height:44px;padding:0;cursor:pointer;list-style:none;color:var(--accent)}
+.site-download summary{position:relative;display:grid;place-items:center;width:36px;min-height:44px;padding:0;cursor:pointer;list-style:none;color:var(--accent)}
 .site-download summary::-webkit-details-marker{display:none}
-.site-download summary>.download-icon{
-  box-sizing:content-box;
-  padding:.32rem;
-  border-radius:50%;
+.site-download summary::before{
+  content:"";
+  position:absolute;
+  inset:50% auto auto 50%;
+  transform:translate(-50%,-50%);
+  width:30px;
+  height:30px;
+  border-radius:7px;
   background:var(--accent-soft);
-  box-shadow:inset 0 0 0 1px var(--accent);
 }
-.site-download[open] summary>.download-icon,.site-download summary:hover>.download-icon{
-  background:var(--accent);
-  color:#fff;
+.site-download[open] summary::before,.site-download summary:hover::before{
+  background:color-mix(in srgb,var(--accent) 12%,var(--accent-soft));
 }
 .site-download summary:focus-visible,.site-download-options a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:.35rem}
 .download-icon{display:block;position:relative;flex:none;width:.88rem;height:.88rem;color:var(--accent)}
 .download-icon::before{content:"";position:absolute;inset:.03rem auto auto calc(50% - .75px);height:.48rem;width:1.5px;background:currentColor;border-radius:1px}
 .download-icon::after{content:"";position:absolute;top:.25rem;left:calc(50% - .18rem);width:.36rem;height:.36rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .download-icon>span{position:absolute;inset:auto 0 0;height:.25rem;border:solid currentColor;border-width:0 1.5px 1.5px;border-radius:0 0 2px 2px}
-.site-download summary>.download-icon::before{top:.35rem}
-.site-download summary>.download-icon::after{top:.57rem}
-.site-download summary>.download-icon>span{inset:auto .32rem .32rem}
 .site-download-options{position:absolute;inset-block-start:calc(100% + .3rem);inset-inline-end:0;z-index:2;width:min(11rem,calc(100vw - 2rem));margin:0;padding:.22rem;list-style:none;border:1px solid var(--line);border-radius:.55rem;background:var(--panel);box-shadow:0 6px 18px rgb(36 43 41 / .12)}
 .site-download-options a{display:flex;align-items:center;justify-content:space-between;gap:.55rem;min-height:38px;padding:.24rem .48rem;border-radius:.32rem;text-decoration:none;font-size:.82rem}
 .site-download-options a:hover,.site-download-options a:focus-visible{background:var(--accent-soft)}
