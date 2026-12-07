@@ -24,6 +24,14 @@ class Page(HTMLParser):
         self.cards = []
         self.active_card = None
         self.in_case_heading = False
+        self.home_project_section = None
+        self.home_project_links = []
+        self.home_project_lists = 0
+        self.home_project_extras = []
+        self.publication_links = []
+        self.in_publication = False
+        self.catalogue_relationships = []
+        self.active_parent = None
         self.has_contents = False
         self.has_figure = False
         self.story_results = 0
@@ -32,11 +40,28 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         classes = set(attrs.get('class', '').split())
+        if tag == 'section' and attrs.get('id') in ('work', 'competitions'):
+            self.home_project_section = attrs['id']
+        if self.home_project_section:
+            if tag == 'a':
+                self.home_project_links.append(attrs['href'])
+            if tag == 'ul' and 'profile-project-index' in classes:
+                self.home_project_lists += 1
+            if tag in ('article', 'dl', 'figure', 'img', 'p') or 'project-tags' in classes:
+                self.home_project_extras.append(tag)
         if 'id' in attrs:
             self.ids.append(attrs['id'])
         if tag == 'article' and 'directory-item' in classes:
             self.active_card = attrs['id']
+            self.active_parent = attrs.get('data-parent')
             self.cards.append(self.active_card)
+        if tag == 'p' and 'project-relation' in classes:
+            self.catalogue_relationships.append((self.active_card, self.active_parent))
+        if tag == 'article' and 'research-entry' in classes:
+            self.publication_links.append([])
+            self.in_publication = True
+        if tag == 'a' and self.in_publication:
+            self.publication_links[-1].append(attrs['href'])
         if tag == 'nav' and 'project-contents' in classes:
             self.has_contents = True
         if tag == 'figure' and self.active_card:
@@ -58,10 +83,14 @@ class Page(HTMLParser):
 
 
     def handle_endtag(self, tag):
+        if tag == 'section':
+            self.home_project_section = None
         if tag == 'div' and self.in_case_heading:
             self.in_case_heading = False
         if tag == 'article':
             self.active_card = None
+            self.active_parent = None
+            self.in_publication = False
 
 
 def require(condition, message):
@@ -92,7 +121,14 @@ for name, page in pages.items():
         require(order == sorted(order), f'{name}: case sections out of order')
         require(page.has_figure, f'{name}: missing case figure')
         require(2 <= page.story_results <= 3, f'{name}: expected two or three design story results')
+    if name in ('index.html', 'index-en.html'):
+        require(page.home_project_lists == 2 and not page.home_project_extras, f'{name}: homepage project sections must be simple lists')
+        require(len(set(page.home_project_links)) == len(page.home_project_links), f'{name}: duplicate homepage case links')
+        require(all(len(links) == 1 for links in page.publication_links), f'{name}: each publication must have one case link')
+        require(all(link in cases for link in page.home_project_links), f'{name}: homepage project list must point to cases')
     if name.startswith('projects'):
+        require(all(card and parent for card, parent in page.catalogue_relationships),
+                f'{name}: explicit platform relation is only for a child case')
         locale_cases = {case for case in cases if case.endswith('-en.html') == name.endswith('-en.html')}
         require(len(page.cards) == len(set(page.cards)) == len(locale_cases), f'{name}: catalogue count mismatch')
         require(locale_cases <= set(page.case_urls), f'{name}: missing case links')

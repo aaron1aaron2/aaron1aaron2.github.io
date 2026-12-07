@@ -85,3 +85,6 @@ body.catalog-page{color-scheme:light;--paper:#f6f4ee;--panel:#fffdf8;--surface:#
 @media print{.catalog-layout{display:block}.catalog-sidebar,.catalog-toolbar{display:none}}
 
 .directory-topic .directory-item-body{max-width:720px}
+
+/* The grouped view already shows the parent case through nesting. */
+#catalog-type .directory-item[data-parent] > .project-relation{display:none}
