@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
@@ -40,6 +41,8 @@ class Page(HTMLParser):
         self.active_parent = None
         self.has_contents = False
         self.has_figure = False
+        self.diagrams = []
+        self.in_diagram = None
         self.story_results = 0
         self.feed(path.read_text(encoding='utf-8'))
 
@@ -81,6 +84,9 @@ class Page(HTMLParser):
             self.covers[self.active_card] += 1
         if tag == 'figure' and 'case-visual' in classes:
             self.has_figure = True
+            self.in_diagram = attrs.get('data-diagram')
+        if tag == 'img' and self.in_diagram:
+            self.diagrams.append((self.in_diagram, attrs.get('src'), attrs.get('alt')))
         if 'story-result' in classes:
             self.story_results += 1
         if tag == 'a' and 'download' in attrs:
@@ -96,6 +102,8 @@ class Page(HTMLParser):
 
 
     def handle_endtag(self, tag):
+        if tag == 'figure':
+            self.in_diagram = None
         if tag == 'section':
             self.home_project_section = None
         if tag == 'div' and self.in_case_heading:
@@ -134,6 +142,20 @@ for name, page in pages.items():
         order = [page.ids.index(section) for section in sections]
         require(order == sorted(order), f'{name}: case sections out of order')
         require(page.has_figure, f'{name}: missing case figure')
+        expected_diagrams = ['architecture', 'workflow', 'decision', 'sequence']
+        require([kind for kind, _, _ in page.diagrams] == expected_diagrams,
+                f'{name}: missing or misordered case diagrams')
+        locale = 'en' if name.endswith('-en.html') else 'zh-Hant'
+        for kind, source, description in page.diagrams:
+            require(source and description and source.endswith(f'-{kind}-{locale}.svg'),
+                    f'{name}: missing accessible diagram description or wrong locale')
+            svg = ElementTree.parse(PUBLIC / source).getroot()
+            namespace = {'svg': 'http://www.w3.org/2000/svg'}
+            require(svg.findtext('svg:title', namespaces=namespace) and
+                    svg.findtext('svg:desc', namespaces=namespace) and
+                    svg.get('role') == 'img', f'{source}: incomplete accessible SVG')
+            require(svg.get('{http://www.w3.org/XML/1998/namespace}lang') == locale,
+                    f'{source}: wrong SVG language')
         require(2 <= page.story_results <= 3, f'{name}: expected two or three design story results')
     if name in ('index.html', 'index-en.html'):
         expected_photos = {key: [photo] for key, photo in HOME_FLAGSHIPS.items()}

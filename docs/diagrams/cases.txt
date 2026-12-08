@@ -1,0 +1,167 @@
+# Each case contains architecture, operations, decision and sequence.
+# Each label is Traditional Chinese / English. The @ separates languages and | separates labels.
+# Architecture: two sources | central component | two consumers.
+# Operations: two owners | four ordered actions owned by A, B, B, A.
+# Decision: input | guard | yes action | no action.
+# Sequence: three participants | four messages (A→B, B→C, C→B, B→A).
+[harbor]
+感測特徵與事件@Sensor features and events | 操作員與排程@Operators and schedules | 監控平台與任務狀態@Monitoring and job state | 分析服務與報表@Analysis and reports | 感測器工作區@Sensor workspace
+操作員@Operator | 監控平台@Monitoring platform | 開啟事件或排程@Open an event or schedule | 核對資料覆蓋@Check data coverage | 派工並保存結果@Dispatch and persist results | 回看分析與來源@Review results and evidence
+事件窗與可用資料@Event window and data | 原始波形齊全？@Waveform ready? | 執行事件窗分析@Analyze event waveform | 等待資料或依規則降級@Wait or use a supported fallback
+操作員@Operator | 平台@Platform | 分析服務@Analysis service | 啟動分析任務@Request analysis | 傳遞資料與任務@Dispatch job | 回寫狀態與輸出@Return state and result | 顯示結果與覆蓋@Show result and coverage
+
+[inspection]
+機型與測點規格@Model and point specifications | 治具與量測訊號@Fixture and measurements | 量測計畫、工單與待測物@Plans, orders and test units | 良品基準與門檻@References and thresholds | 判定紀錄與偏離追查@Decisions and deviation tracing
+檢測人員@Inspector | 檢測平台@Inspection platform | 選工單並核對感測器@Select order and verify sensors | 載入指定版本@Load the adopted version | 保存逐階段量測@Save measurements by stage | 覆核判定與偏離@Review decision and deviations
+當次量測與版本@Run and reference version | 資料與基準足夠？@Enough data and reference? | 比對門檻，輸出 OK／NG@Compare thresholds for OK/NG | 回報無法判定及缺項@Return indeterminate and missing inputs
+檢測人員@Inspector | 工單工作區@Order workspace | 量測與判定@Measurement and decision | 確認安裝並開始@Confirm setup and start | 套用計畫與基準@Apply plan and reference | 回傳逐測點結果@Return per-point results | 顯示整台判定@Show unit decision
+
+[inspection-qc]
+逐測點錄製@Per-point recordings | 人工確認的標記@Reviewed labels | 分布比較與參數建議@Distributions and proposals | 試算與人工確認@Preview and confirmation | 判定依據與版本紀錄@Decision evidence and version
+品保人員@Quality reviewer | 檢測平台@Inspection platform | 確認首筆及逐點標記@Confirm first sample and label points | 比較良品與不良分布@Compare good and defective samples | 預覽門檻與判定變化@Preview threshold and decision changes | 確認採用或調整@Apply or revise
+已標記的測點樣本@Labeled point samples | 分布有足夠區隔？@Sufficient separation? | 提出門檻供人試算@Propose a threshold for review | 檢查工況並補收樣本@Check conditions and collect more samples
+品保人員@Quality reviewer | 覆核介面@Review interface | 建議與試算@Suggestions and preview | 選擇要比對的測點@Select point | 計算參數試算@Request preview | 回傳判定差異@Return decision differences | 呈現差異，等待確認@Show changes for confirmation
+
+[rul]
+感測器時間序列@Sensor time series | 手動設定與安全門檻@Manual settings and safety limits | RUL 模型與採用政策@RUL forecast and adoption policy | 平台紀錄與歷史@Platform values and history | 設備閾值更新@Device threshold update
+使用者@Operator | 監控平台@Monitoring platform | 設定自動或手動模式@Set automatic or manual mode | 產生感測器建議@Get recommendation | 檢查鎖定與安全條件@Check manual lock and safety limits | 查閱採用狀態與歷史@Review adoption and history
+模型門檻建議@Model threshold recommendation | 允許自動採用？@Eligible for auto adoption? | 按政策採用並保存來源@Apply under policy and record source | 保留手動或安全設定@Keep manual or safety setting
+感測器設定@Sensor policy | 平台@Platform | 設備端@Device | 提供模式與鎖定@Provide mode and lock | 下發採用門檻@Send adopted threshold | 回報套用狀態@Return application state | 更新平台歷史@Update threshold history
+
+[discharge]
+設備告警@Equipment alert | 陸續到達的事件波形@Incoming event waveforms | 到檔追蹤與背景任務@File tracking and analysis job | PRPD 分析結果@PRPD analysis result | 資料完整度@Data completeness
+現場工程師@Field engineer | 監控平台@Monitoring platform | 開啟對應告警@Open the relevant alert | 觀察事件檔案到達@Track incoming event files | 執行分析並記錄覆蓋@Run analysis and record coverage | 分別檢查結果與覆蓋@Review result and coverage separately
+告警與檔案集合@Alert and file set | 檔案集合已穩定？@File set stable? | 派工並保留資料範圍@Dispatch and retain coverage | 持續觀察到檔@Keep tracking arrival
+告警與到檔@Alert and file arrival | 平台@Platform | 局放分析服務@PD analysis service | 登錄事件資料@Register event data | 提交可用事件窗@Submit available window | 回傳分析結果@Return analysis | 顯示分析與覆蓋狀態@Show job and coverage states
+
+[report]
+設備資料與觀測@Equipment and observations | 報告任務與格式@Report requests and format | 可測試的診斷節點@Testable diagnostic nodes | LLM 組織文字@LLM-written explanation | 平台與 DOCX 下載@Platform and DOCX download
+使用者@User | 報告系統@Reporting service | 選設備並啟動任務@Choose device and start job | 分析數值與診斷分類@Compute values and categories | 彙整說明並輸出文件@Assemble narrative and document | 回看結果或下載@Review or download result
+分析節點輸出@Diagnostic node results | 資料支援結論？@Evidence supports conclusion? | 以數值與分類撰寫說明@Write from values and categories | 顯示資料不足並保留依據@Show limits and retain evidence
+平台@Platform | 報告服務@Report service | 分析節點@Diagnostic nodes | 派發報告任務@Dispatch report job | 請求診斷結果@Request diagnostics | 回傳數值與分類@Return values and categories | 提供文件產物@Provide document artifact
+
+[assistant]
+使用者與問題@User and question | 依受眾標記的知識@Audience-tagged knowledge | 檢索、快取與助理@Retrieval, cache and assistant | 工具處理狀態@Tool progress | 帶來源的回答@Answer with sources
+使用者@User | 助理@Assistant | 提問並等候處理@Ask and wait for progress | 依受眾查知識@Retrieve by audience | 顯示處理狀態與引用@Show tool status and citations | 開啟可閱讀的來源@Open accessible sources
+候選來源或快取@Candidate source or cache | 符合目前受眾？@Matches current audience? | 供回答引用@Use for the cited answer | 排除不適用內容@Exclude out-of-scope content
+使用者@User | 聊天介面@Chat interface | 檢索與助理@Retrieval and assistant | 提交問題@Submit question | 傳送提問與受眾@Pass question and audience | 回傳狀態與來源@Return status and sources | 顯示答案及引用@Display answer and citations
+
+[industrial-diagnostics]
+設備與觀測資料@Equipment and observations | 取樣與工況條件@Sampling and operating conditions | 運轉、型態、嚴重度@Operation, type and severity | 壽命估計@Remaining-life estimate | 診斷依據與限制@Evidence and limitations
+工程師@Engineer | 診斷流程@Diagnostic workflow | 選設備與觀測窗@Select equipment and window | 檢查運轉與資料覆蓋@Check operation and coverage | 分層判讀型態及嚴重度@Assess type and severity | 確認可用結論及限制@Review supported conclusions
+觀測與異常比例@Observations and anomaly share | 分母與覆蓋可解讀？@Denominator and coverage valid? | 分層輸出有據判讀@Report supported diagnostic layers | 停止或降低輸出層級@Stop or limit the output
+工程師@Engineer | 資料檢查@Data review | 分層診斷@Diagnostic layers | 提供資料與工況@Provide data and conditions | 傳遞有效觀測@Pass valid observations | 回傳判讀與限制@Return findings and limits | 回看依據及覆蓋@Review evidence and coverage
+
+[vibration-poc]
+設備資訊@Equipment metadata | 實測振動波形@Measured vibration | 訊號處理與診斷@Signal processing and diagnostics | 中間數值與覆蓋@Intermediate values and coverage | 場域分析報告@Field analysis report
+分析人員@Analyst | 分析流程@Analysis workflow | 選測點與觀測區段@Select sensor and window | 檢查運轉並產生特徵@Check operation and extract features | 產出型態與嚴重度@Compute type and severity | 複核數值與報告@Review values and report
+振動診斷輸出@Vibration diagnostic output | 覆蓋與信心足夠？@Enough coverage and confidence? | 報告可用診斷層級@Report supported diagnostic levels | 保留限制並降級@Retain limits and downgrade
+分析人員@Analyst | 前處理@Preprocessing | 診斷方法@Diagnostic methods | 指定波形與工況@Choose waveforms and conditions | 傳入有效訊號區段@Pass valid segments | 回傳各層結果@Return diagnostic layers | 提供數值與證據供複核@Provide values for review
+
+[event-analysis]
+設備事件資料庫@Device event database | 選定事件窗波形@Selected event waveforms | 批次分析工具@Batch analysis tools | 累積圖與分析數值@Aggregate plots and values | 客戶報告與交接@Report and handoff
+分析人員@Analyst | 批次工具@Batch tools | 篩出待查事件@Select events to investigate | 定位時間窗及波形@Locate window and waveform | 產出圖表和數值@Generate charts and values | 逐頁複核並交接@Review each page and hand off
+事件查詢與原始資料@Event query and raw data | 找到對應事件窗？@Matching event window? | 執行既有訊號方法@Run established signal analysis | 記錄缺項，補查來源@Record gaps and check sources
+分析人員@Analyst | 批次腳本@Batch script | 訊號工具@Signal tools | 指定時間窗與事件@Set event and window | 平行處理事件資料@Process event data | 回傳圖與數值@Return plots and values | 提供草稿與產物複核@Provide draft and outputs for review
+
+[current-analysis]
+客戶觀察@Customer observations | 馬達與泵浦的補齊資料@Backfilled motor and pump data | 對齊工況的比較流程@Operating-condition comparisons | 差異及效果量@Differences and effect sizes | 現場待核假說@Hypotheses for field review
+分析人員@Analyst | 統計分析@Statistical analysis | 把觀察整理成比較問題@Turn observations into testable questions | 對齊資料與運轉區段@Align data and operating segments | 比較分鐘統計與效果量@Compare minute summaries and effects | 解釋差異與待查工況@Explain differences and open questions
+有效運轉的分鐘中位數@Valid-operation minute medians | 比較具統計支持？@Statistical support? | 報告差異與效果量@Report difference and effect size | 保留假說與需補資料@Retain hypothesis and data gaps
+分析人員@Analyst | 資料整理@Data preparation | 非參數比較@Nonparametric tests | 定義觀察與對照@Define observation and comparison | 傳遞對齊後的樣本@Pass aligned samples | 回傳檢定與效果量@Return tests and effect sizes | 區分支持結果與假說@Separate findings from hypotheses
+
+[ai-governance]
+產品與驗收需求@Product and acceptance needs | 測試與回歸發現@Test and regression findings | 產品與專案主責 Agent@Product and project lead agents | 隔離分支與驗證紀錄@Isolated branches and verification | 人工合併與發布@Human merge and release
+產品負責人@Product lead | 專案與執行 Agent@Project and execution agents | 定義需求與驗收條件@Set requirements and acceptance | 派工並保留決策@Delegate and record decisions | 隔離實作並交叉驗證@Implement in isolation and verify | 審核變更與發布@Review changes and release
+變更、測試與可回查證據@Change, tests and evidence | 達到驗收條件？@Acceptance criteria met? | 送人工審查與決策@Send for human review | 保留缺項，回到複驗@Record gaps and repeat verification
+產品負責人@Product lead | 專案主責 Agent@Project lead agent | 執行與驗證 Agent@Execution and verification agents | 提供需求與驗收@Set scope and acceptance | 分派實作及複驗@Delegate work and checks | 回交產物與證據@Return outputs and evidence | 提交人工審查@Submit for human review
+
+[knowledge-system]
+需求、設計與議題@Requirements, designs and issues | 測試與發布紀錄@Tests and release records | 可搜尋的文件入口@Searchable documentation | 版本對應手冊@Versioned manuals | 決策與進度依據@Decision and progress evidence
+文件維護者@Maintainer | 文件與版本流程@Documentation workflow | 確認角色、用途與版本@Identify audience, use and version | 連結規格與變更@Link specifications and changes | 核對畫面及安裝方式@Check UI and installation | 發布讀者可查的文件@Publish reader-facing guidance
+文件、測試與版本@Docs, tests and version | 文件對應實際版本？@Matches the release? | 納入對應版本入口@Link from the matching release | 回查 UI、部署與引用@Check UI, deployment and sources
+讀者@Reader | 文件入口@Documentation hub | 版本與證據@Release and evidence | 查找當前操作@Look up current operation | 定位手冊與版本@Find manual and release | 回傳對應紀錄@Return matching records | 呈現手冊及查核入口@Show manual and evidence
+
+[delivery-mentoring]
+客戶承諾與版本@Customer commitments and releases | 研究題目與資料@Research questions and data | 交付清單與產品決策@Delivery tracker and product decisions | 工項證據與待決事項@Work evidence and open decisions | 研究評估及交接@Research evaluation and handoff
+交付負責人@Delivery lead | 團隊與研究者@Team and researchers | 定義交付與研究範圍@Define delivery and research scope | 回報跨庫工作與實驗@Report cross-repo work and experiments | 提供證據與限制@Provide evidence and limitations | 核實結案或納入產品@Verify closure or product adoption
+工項紀錄或研究結果@Work record or research result | 有符合範圍的證據？@Evidence for the stated scope? | 記錄已核實的成果@Record verified outcomes | 保留待驗證或離線研究@Keep open or in offline research
+交付負責人@Delivery lead | 共同清單@Shared tracker | 實作者或研究者@Implementer or researcher | 建立可查的工項@Record traceable work | 對齊責任與驗證@Align ownership and evidence | 回報產物及限制@Return outputs and limits | 供負責人核對狀態@Present state for verification
+
+[smart-city-proposal]
+智慧桿應用候選@Smart-pole use cases | 場域與合作需求@Site and partner requirements | 控制面、資料面、裝置介面@Control, data and device interfaces | 查核規格與分工@Verification criteria and roles | 提案文件與交接@Proposal and handoff
+公司側負責人@Company-side lead | 合作方@Partner teams | 提出候選應用@Propose use cases | 澄清資料與場域條件@Clarify data and field conditions | 對齊介面與查核點@Align interfaces and checks | 完成提案稿與交接@Complete proposal draft and handoff
+候選應用與依賴@Use cases and dependencies | 資料與場域可驗證？@Can data and site be verified? | 列入驗證規格@Define verification criteria | 記為缺口或可行性限制@Record feasibility gaps
+公司側@Company team | 提案文件@Proposal draft | 合作方@Partners | 記錄場域和應用需求@Document field and use-case needs | 送交介面與查核條件@Share interfaces and checks | 回饋依賴及責任@Return dependencies and roles | 更新草案並完成交接@Update draft and hand off
+
+[mcienet]
+DNA 序列對@DNA sequence pairs | 交互作用資料與切分@Interaction labels and splits | MCIENet 多尺度 CNN@MCIENet multi-scale CNN | 交互作用預測@Interaction predictions | 消融與跨資料集評估@Ablations and cross-dataset review
+研究者@Researcher | 實驗流程@Experiment workflow | 定義資料切分與問題@Define splits and research question | 建立序列對與基線@Prepare sequence pairs and baselines | 訓練、消融與跨集比較@Train, ablate and compare datasets | 解讀適用範圍@Interpret model applicability
+多尺度模型與基線@Multi-scale model and baseline | 比較條件一致？@Comparable experiment settings? | 比較模型表現與消融結果@Compare performance and ablations | 回查資料與實驗設定@Review data and configuration
+研究設定@Study setup | 模型訓練@Model training | 評估流程@Evaluation workflow | 提供切分與模型設定@Supply splits and model settings | 交付模型與預測@Pass model and predictions | 回傳比較與模型解釋@Return comparisons and explanations | 彙整結果至論文@Summarize findings in thesis
+
+[market-sentiment-2020]
+股票文章與投資者標記@Stock articles and investor labels | 情感詞典@Sentiment lexicon | 階層式關注與情感表示@Hierarchical attention and sentiment | 文章情緒分類@Article sentiment classes | 比較實驗與論文@Comparisons and paper
+研究者@Research team | 訓練與評估@Training and evaluation | 定義金融文本分類問題@Define financial text classification | 整理標記與文章表示@Prepare labels and representations | 用驗證集選模並測試@Select on validation and test | 彙整比較與分工@Summarize findings and contributions
+文章與情感詞表示@Article and lexicon representations | 模型通過驗證比較？@Selected on validation data? | 在測試集比較分類@Compare on the held-out test set | 保留為比較設定@Retain as a comparison setting
+研究者@Researcher | 階層式模型@Hierarchical model | 評估流程@Evaluation workflow | 提供文章、標記與詞典@Provide articles, labels and lexicon | 輸出分類預測@Pass classification predictions | 回傳模型比較@Return model comparisons | 彙整結果供論文@Summarize findings for paper
+
+[passenger-flow-2021]
+車站距離@Station distances | 歷史旅客流量@Historical passenger flow | 時段相依的動態嵌入@Time-dependent embeddings | 下游客流估計@Downstream flow estimation | 跨設定比較@Comparisons across settings
+研究者@Researcher | 建模流程@Modeling workflow | 定義時段與車站資料@Define periods and station data | 預訓練動態關係@Pretrain dynamic relations | 估計客流並比較基線@Estimate flow and compare baselines | 彙整研究結果@Summarize research outcomes
+不同設定的車站表示@Station representations by setting | 使用可比的估計設定？@Comparable estimation setup? | 比較動態表示的貢獻@Compare dynamic representation | 重新對齊實驗條件@Align experimental conditions
+研究設定@Study setup | 嵌入模型@Embedding model | 流量估計@Flow estimator | 提供距離與歷史流量@Provide distance and flow data | 傳遞時段表示@Pass time-dependent embeddings | 回傳下游比較@Return downstream comparisons | 彙整結果與論文@Summarize findings for paper
+
+[traffic-network-2024]
+捷運路網與距離@Metro network and distances | 歷史流量與時間@Historical flow and time | 動態交通網路表示@Dynamic traffic representation | 時間、車站與路線建模@Time, station and route modeling | 客流預測與比較@Flow prediction and comparison
+研究團隊@Research team | 建模與實驗@Modeling and experiments | 定義預測與車站關係@Define prediction and station relations | 建立遮蔽預訓練任務@Build masked pretraining tasks | 整合多層表示並預測@Combine representations and forecast | 回看比較與論文證據@Review comparisons and paper
+車站表示與基線@Station representations and baseline | 預測條件可比？@Comparable forecasting setup? | 比較流量預測表現@Compare flow forecasts | 回查資料與切分@Review data and splits
+研究團隊@Research team | 表示模型@Representation model | 預測與評估@Forecast and evaluation | 提供流量與路網@Provide flow and network | 傳遞分層表示@Pass hierarchical representations | 回傳預測與比較@Return forecasts and comparisons | 整理研究結果@Summarize research findings
+
+[survey-route]
+抽樣地址與訪區@Sampled addresses and areas | 點間距離@Pairwise distances | 分區距離矩陣與 TSP@Area matrices and TSP | 訪查順序與地圖@Visit order and maps | 離散程度與成本@Dispersion and costs
+調查規劃者@Survey planner | 路線分析@Route analysis | 定義訪區與訪查對象@Define areas and survey stops | 整理各區距離矩陣@Prepare distance matrices per area | 求路線並彙整距離@Solve routes and aggregate distance | 檢視路線與預算@Review routes and budget
+點間距離與缺項@Distances and missing entries | 距離資料齊備？@Distance available? | 採用已取得的距離@Use collected distance | 依估計規則補入@Apply documented estimate
+調查規劃者@Survey planner | 距離矩陣@Distance matrix | OR-Tools 路線求解@OR-Tools route solver | 提供各區抽樣點@Provide survey stops | 傳入分區距離@Pass area distances | 回傳路線與總距離@Return route and distance | 提供排序與地圖@Provide order and map
+
+[dynamic-bus]
+觀光人流與搜尋熱度@Tourism counts and search interest | 景點與行車距離@Attractions and travel distances | 需求分攤與路線探索@Demand allocation and route exploration | 路線地圖@Route maps | 班次與人流視覺化@Timetable and demand views
+規劃者@Planner | 規劃分析@Planning analysis | 選範圍與觀光點@Choose areas and destinations | 估算每日及時段需求@Estimate day and hourly demand | 比較路線與班次@Compare routes and schedules | 回看供需假設@Review supply and demand assumptions
+分攤需求與距離矩陣@Allocated demand and distances | 情境資料可比較？@Comparable scenario inputs? | 比較候選路線與班次@Compare candidate routes and schedules | 回查分組與需求假設@Review groups and demand assumptions
+規劃者@Planner | 需求分攤@Demand allocation | 路線與班次探索@Route and timetable exploration | 選擇時段與景點@Select period and destinations | 傳遞需求及距離@Pass demand and distances | 回傳候選路線與班次@Return candidate routes and schedules | 提供地圖和圖表@Show maps and visualizations
+
+[spark-recovery]
+擷取資料@Collected data | 時序資料庫與缺段@Time-series storage and gaps | 缺漏偵測與 Spark MLlib@Gap detection and Spark MLlib | 預測補值@Predicted replacement values | 儀表板展示@Dashboard demonstration
+示範操作者@Demo operator | 資料處理系統@Data workflow | 檢查資料時間軸@Inspect the data timeline | 定位缺漏時間段@Locate missing intervals | 產生補值及展示資料@Generate predicted values for display | 比對中斷前後@Review outage and recovery
+時間序列@Time series | 有缺漏區段？@Missing interval? | 使用預測值補缺段@Predict values for missing intervals | 保留已採集資料@Keep observed data
+擷取／儲存@Collector and store | 缺漏偵測@Gap detection | Spark 工作@Spark job | 提供時間序列@Provide the time series | 傳遞缺漏範圍@Pass missing intervals | 回傳預測補值@Return predicted values | 供儲存及展示@Make available for storage and display
+
+[horus]
+多鏡頭追蹤片段@Multi-camera track fragments | 人物候選影像@Candidate person frames | FastReID 特徵與多張比對@FastReID and multi-frame matching | 追蹤佇列與身分@Track queue and identities | 團隊多鏡頭展示@Team multi-camera demo
+示範使用情境@Demo scenario | 團隊辨識系統@Recognition system | 人物離開或進入鏡頭@Subject leaves or enters view | 擷取多張候選影像@Sample multiple frames | 比對相似度與支持比例@Compare similarity and support | 核對是否接回紀錄@Review whether the track was joined
+多張特徵及相似度@Multiple features and similarity | 兩道比對條件通過？@Both matching criteria met? | 接續既有追蹤紀錄@Rejoin an existing track | 保留為未匹配候選@Keep candidate unmatched
+鏡頭追蹤@Camera tracker | ReID 比對@ReID matcher | 追蹤紀錄佇列@Track history queue | 交付候選片段@Pass candidate track | 讀取比對紀錄@Retrieve candidate history | 回傳歷史特徵與紀錄@Return previous track and features | 回傳匹配結果@Return match result
+
+[townpass]
+申請人與確認資料@Applicant and review details | 單案受託代辦@Delegate for one case | 單次授權與申辦規格@One-time case authorization | 本人送出前確認@Applicant confirmation | 決賽模擬送出@Mock submission
+申請人@Applicant | 代辦人@Delegate | 授權單案代辦@Authorize a single case | 準備待確認的資料@Prepare details for review | 通知申請人確認@Ask applicant to confirm | 檢查並確認送出內容@Review and confirm submission
+申辦資料與授權@Case details and authority | 本人已確認？@Applicant confirmed? | 代辦模擬送出@Delegate submits in demo | 保留待確認狀態@Keep case pending confirmation
+申請人@Applicant | 代辦人@Delegate | 模擬申辦流程@Mock application flow | 提供單案授權@Grant case-specific authority | 準備待確認資料@Prepare case details | 提供確認內容@Return details for confirmation | 請申請人確認@Ask applicant to confirm
+
+[taipei-dashboard]
+行政區人口與景點@Population and attractions | 防災設施與容量@Disaster facilities and capacity | 行政區與周邊空間比較@District and local comparisons | 防災資源地圖@Disaster-resource map | 團隊決賽作品@Team finalist project
+問題規劃者@Project team | 空間分析@Spatial analysis | 選景點與防災問題@Select sites and preparedness question | 彙整公開資料@Prepare public datasets | 比較兩種空間尺度@Compare two spatial scales | 回看資源落差@Review differences in coverage
+景點、人口與防災資源@Sites, population and facilities | 要比較行政區配置？@Compare by district? | 比較分區人口及供給@Compare population and supply by district | 查看景點周邊設施@Inspect facilities near attractions
+團隊@Team | 空間資料整理@Spatial data preparation | 儀表板@Dashboard | 定義資源分析範圍@Define analysis scope | 傳遞兩種尺度結果@Pass both geographic views | 回傳地圖呈現@Return map views | 比較配置差異@Discuss differences in provision
+
+[property-spatiotemporal]
+實價登錄交易@Property transactions | 區域與月份@Regions and months | GMAN 基礎時空模型@GMAN-based spatiotemporal model | 單位價格與交易量@Unit price and volume forecasts | 區域比較與競賽報告@Regional tests and final report
+團隊@Team | 建模流程@Modeling workflow | 定義區域預測目標@Define regional target variables | 彙整月度交易及價格@Aggregate monthly price and volume | 訓練與分區評估@Train and evaluate by region | 彙整實驗與重現方式@Document experiments and reproduction
+區域指標與模型預測@Regional indicators and forecasts | 以相同區域尺度比較？@Matching geographic scale? | 對照區域價格及交易量@Compare regional price and volume | 回查彙整與資料界線@Review aggregation and data limits
+研究團隊@Project team | 時空模型@Spatiotemporal model | 區域評估@Regional evaluation | 提供區域月度資料@Provide monthly regional data | 傳遞價格與交易量預測@Pass price and volume forecasts | 回傳分區比較@Return regional comparisons | 彙整結果供競賽展示@Summarize findings for the competition
+
+[stock-recommendation]
+公司財務特徵@Company financial features | 行為與股票共現@Behavior and stock co-occurrence | 團隊推薦模組@Team recommendation modules | Telegram 個人查詢@Telegram query interface | 自動通知原型@Notification prototype
+使用者@User | 聊天機器人@Chatbot | 查詢推薦@Request recommendations | 選擇對應模組@Route to the matching module | 整理回應或通知@Prepare a reply or notification | 在 Telegram 查閱@Review in Telegram
+可用的特徵與行為資料@Available features and behavior data | 有可用的候選結果？@Recommendation results available? | 回傳候選清單@Return candidate list | 回查模組可用資料@Review module inputs
+使用者@User | Telegram 機器人@Telegram bot | 推薦模組@Recommendation module | 查詢推薦@Request a recommendation | 呼叫團隊模組@Call team module | 回傳推薦清單@Return candidate list | 呈現推薦@Display recommendations

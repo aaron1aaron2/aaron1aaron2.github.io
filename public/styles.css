@@ -595,3 +595,31 @@ details:not([open]) .evolution-path li::after{display:none}
     aspect-ratio: auto;
   }
 }
+
+/* Diagrams keep their label size and scroll locally on narrow screens. */
+.case-diagram-topic { scroll-margin-top: 6rem; }
+.case-diagram { margin: .6rem 0 1.8rem; }
+.case-diagram-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.case-diagram-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.case-diagram-scroll .original-media { min-width: 720px; }
+.case-diagram-scroll .original-media img {
+  width: 720px;
+  margin-inline: auto;
+  border: 0;
+  border-radius: 0;
+}
+.case-diagram figcaption { margin-top: .55rem; }
+@media print {
+  .case-diagram-scroll { overflow: visible; }
+  .case-diagram-scroll .original-media { min-width: 0; }
+  .case-diagram-scroll .original-media img { max-width: 100%; }
+}

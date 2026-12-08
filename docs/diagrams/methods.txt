@@ -1,0 +1,13 @@
+# Methods with parallel analysis paths: source | left path | right path | output
+[mcienet]
+DNA 序列對@DNA sequence pairs | 局部序列特徵@Local sequence features | 較長範圍特徵@Wider-context features | 多尺度聚合與預測@Multi-scale fusion and prediction
+[market-sentiment-2020]
+已標記的金融文章@Labeled financial articles | HAN 文章脈絡@HAN article context | SAN 情感詞表示@SAN lexicon features | 合併表示後分類@Fuse representations and classify
+[passenger-flow-2021]
+車站距離與歷史流量@Station distances and flow history | 預訓練車站關係@Pretrain station relationships | 保留時段差異@Represent variation by period | 動態嵌入用於客流估計@Use dynamic embeddings for flow estimation
+[traffic-network-2024]
+捷運路網與流量@Metro network and flows | 動態網路預訓練@Dynamic network pretraining | GRU 時序特徵@GRU temporal features | MLAN 整合後預測客流@Integrate with MLAN and forecast flow
+[property-spatiotemporal]
+分區與每月交易@Regional and monthly transactions | 彙整平均單位價@Aggregate average unit price | 彙整交易量@Aggregate transaction volume | 分別建模並按區域評估@Model both targets and evaluate by region
+[report]
+設備資料與有效觀測@Equipment and valid observations | 計算數值及診斷分類@Compute measurements and categories | 核對資料覆蓋與限制@Check coverage and limitations | 依分析依據產生報告說明@Write explanations from verified results
