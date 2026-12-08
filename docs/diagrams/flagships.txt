@@ -1,0 +1,6 @@
+# Architecture view with inputs, processing, durable evidence, and read surfaces.
+# source 1 | source 2 | service 1 | service 2 | record 1 | record 2 | outputs
+[harbor]
+Gateway 即時特徵與事件@Gateway features and events | 週期、手動與批次需求@Schedule, manual and batch requests | 接收、追蹤與檔案參照@Intake, tracking and file references | 非同步派工與分析服務@Async dispatch and analysis services | 特徵、WAV 與 FFT@Features, WAV and FFT | 任務狀態及分析產物@Job state and analysis artifacts | 設備、感測器工作區與報告@Device and sensor workspace, reports
+[inspection]
+量測計畫與版本@Measurement plan and version | 工單與待測設備@Work order and test unit | 感測器、階段及測點@Sensors, stages and points | 特徵比對與判定@Feature comparison and decisions | 已確認的良品基準@Confirmed references | 版本化門檻與量測紀錄@Thresholds and run logs | 整台判定、逐點證據及複查@Unit decision, point evidence and review
