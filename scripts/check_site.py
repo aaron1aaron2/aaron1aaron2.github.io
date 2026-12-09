@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
 HOME_FLAGSHIPS = {
     'featured-monitoring': 'assets/projects/harbor-ai.jpg',
-    'featured-inspection': 'assets/projects/inspection-on-site-wide.png',
+    'featured-inspection': 'assets/projects/inspection-on-site-wide.jpg',
 }
 PDFS = {
     f'downloads/Aaron_Ho_{kind}_{language}.pdf'
