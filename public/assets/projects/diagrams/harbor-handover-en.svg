@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="536" viewBox="0 0 960 536" role="img" xml:lang="en" lang="en" aria-labelledby="harbor-handover-en-title harbor-handover-en-desc" data-export="harbor-handover-en" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="harbor-handover-en-title">Moving device control from 1.0 to 2.0</title>
+<desc id="harbor-handover-en-desc">2.0 took over from 1.0 in two steps. During coexistence 1.0 owned device registration and login while 2.0 read a periodic or manual read-only mirror and protected its own settings with field ownership. In July 2026 device control moved to 2.0 and 1.0 was reduced to device discovery. In August and September login, accounts and settings moved to 2.0’s own authority. 1.0 was then removed from the platform; from v2.9 customer machines no longer need 1.0.</desc>
+<defs><marker id="harbor-handover-en-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker></defs>
+<rect width="960" height="536" fill="#fffdf8"/>
+<line x1="224" y1="84" x2="922" y2="84" stroke="#58615c" stroke-width="1.4" marker-end="url(#harbor-handover-en-arrow)"/>
+<circle cx="232" cy="84" r="4" fill="#58615c"/>
+<text x="224" y="40" fill="#242b29" font-size="16" font-weight="600">Coexistence</text>
+<text x="224" y="62" fill="#58615c" font-size="12">first half of 2026</text>
+<circle cx="410" cy="84" r="4" fill="#155b55"/>
+<text x="402" y="40" fill="#155b55" font-size="16" font-weight="600">① Devices move</text>
+<text x="402" y="62" fill="#58615c" font-size="12">Jul 2026 (v2.6)</text>
+<circle cx="588" cy="84" r="4" fill="#155b55"/>
+<text x="580" y="40" fill="#155b55" font-size="16" font-weight="600">② Auth moves</text>
+<text x="580" y="62" fill="#58615c" font-size="12">Aug–Sep 2026</text>
+<circle cx="766" cy="84" r="4" fill="#58615c"/>
+<text x="758" y="40" fill="#242b29" font-size="16" font-weight="600">1.0 removed</text>
+<text x="758" y="62" fill="#58615c" font-size="12">from Sep 2026 (v2.8)</text>
+<line x1="24" y1="190.0" x2="936" y2="190.0" stroke="#cfd4cc" stroke-width="1"/>
+<text x="24" y="144.0" fill="#242b29" font-size="14" font-weight="600">Device registration</text>
+<text x="24" y="162.0" fill="#242b29" font-size="14" font-weight="600">and active state</text>
+<rect x="224" y="112" width="168" height="72" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="236" y="136" fill="#58615c" font-size="16" font-weight="600">1.0 system</text>
+<text x="236" y="156" fill="#58615c" font-size="12">2.0 reads a mirror,</text>
+<text x="236" y="172" fill="#58615c" font-size="12">periodic or manual</text>
+<rect x="402" y="112" width="168" height="72" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/>
+<text x="414" y="136" fill="#155b55" font-size="16" font-weight="600">2.0 platform</text>
+<text x="414" y="156" fill="#242b29" font-size="12">device control</text>
+<text x="414" y="172" fill="#242b29" font-size="12">owned by 2.0</text>
+<rect x="580" y="112" width="168" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<text x="592" y="154.0" fill="#242b29" font-size="16" font-weight="600">2.0 platform</text>
+<rect x="758" y="112" width="168" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<text x="770" y="154.0" fill="#242b29" font-size="16" font-weight="600">2.0 platform</text>
+<line x1="24" y1="274.0" x2="936" y2="274.0" stroke="#cfd4cc" stroke-width="1"/>
+<text x="24" y="228.0" fill="#242b29" font-size="14" font-weight="600">Login, accounts</text>
+<text x="24" y="246.0" fill="#242b29" font-size="14" font-weight="600">and settings</text>
+<rect x="224" y="196" width="168" height="72" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="236" y="226" fill="#58615c" font-size="16" font-weight="600">1.0 system</text>
+<text x="236" y="246" fill="#58615c" font-size="12">1.0 accounts</text>
+<rect x="402" y="196" width="168" height="72" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="414" y="226" fill="#58615c" font-size="16" font-weight="600">1.0 system</text>
+<text x="414" y="246" fill="#58615c" font-size="12">still 1.0 accounts</text>
+<rect x="580" y="196" width="168" height="72" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/>
+<text x="592" y="220" fill="#155b55" font-size="16" font-weight="600">2.0 platform</text>
+<text x="592" y="240" fill="#242b29" font-size="12">2.0 owns passwords</text>
+<text x="592" y="256" fill="#242b29" font-size="12">and permissions</text>
+<rect x="758" y="196" width="168" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<text x="770" y="238.0" fill="#242b29" font-size="16" font-weight="600">2.0 platform</text>
+<line x1="24" y1="358.0" x2="936" y2="358.0" stroke="#cfd4cc" stroke-width="1"/>
+<text x="24" y="321.0" fill="#242b29" font-size="14" font-weight="600">Device discovery</text>
+<rect x="224" y="280" width="168" height="72" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="236" y="322.0" fill="#58615c" font-size="16" font-weight="600">1.0 system</text>
+<rect x="402" y="280" width="168" height="72" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="414" y="310" fill="#58615c" font-size="16" font-weight="600">1.0 system</text>
+<text x="414" y="330" fill="#58615c" font-size="12">discovery only</text>
+<rect x="580" y="280" width="168" height="72" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="592" y="310" fill="#58615c" font-size="16" font-weight="600">1.0 system</text>
+<text x="592" y="330" fill="#58615c" font-size="12">discovery only</text>
+<rect x="758" y="280" width="168" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<text x="770" y="304" fill="#242b29" font-size="16" font-weight="600">2.0 platform</text>
+<text x="770" y="324" fill="#58615c" font-size="12">1.0 removed from</text>
+<text x="770" y="340" fill="#58615c" font-size="12">the platform</text>
+<text x="24" y="396.0" fill="#242b29" font-size="14" font-weight="600">2.0 settings,</text>
+<text x="24" y="414.0" fill="#242b29" font-size="14" font-weight="600">monitoring, analysis</text>
+<rect x="224" y="364" width="168" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<text x="236" y="388" fill="#242b29" font-size="16" font-weight="600">2.0 platform</text>
+<text x="236" y="408" fill="#58615c" font-size="12">field ownership</text>
+<text x="236" y="424" fill="#58615c" font-size="12">guards 2.0 settings</text>
+<rect x="402" y="364" width="168" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<text x="414" y="406.0" fill="#242b29" font-size="16" font-weight="600">2.0 platform</text>
+<rect x="580" y="364" width="168" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<text x="592" y="406.0" fill="#242b29" font-size="16" font-weight="600">2.0 platform</text>
+<rect x="758" y="364" width="168" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<text x="770" y="406.0" fill="#242b29" font-size="16" font-weight="600">2.0 platform</text>
+<text x="24" y="464" fill="#58615c" font-size="12">From v2.9 customer machines no longer need 1.0; 2.0 runs on its own and keeps shipping releases.</text>
+<line x1="24" y1="488" x2="936" y2="488" stroke="#cfd4cc" stroke-width="1"/>
+<rect x="24" y="504" width="28" height="16" rx="3" fill="#f6f4ee" stroke="#858e87" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="60" y="516" fill="#58615c" font-size="12">owned by 1.0</text>
+<rect x="167.2" y="504" width="28" height="16" rx="3" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<text x="203.2" y="516" fill="#58615c" font-size="12">owned by 2.0</text>
+<rect x="310.4" y="504" width="28" height="16" rx="3" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/>
+<text x="346.4" y="516" fill="#58615c" font-size="12">control moved in this step</text>
+</svg>

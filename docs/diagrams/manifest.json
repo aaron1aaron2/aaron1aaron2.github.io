@@ -1,0 +1,1114 @@
+{
+  "description": "Case diagram registry (updated 2026-12-10). Each case has at least one core figure; every figure has a zh-Hant/en SVG pair. Source HTML lives in the private workspace; SVGs are exported, not hand-edited.",
+  "updated": "2026-12-10",
+  "cases": [
+    {
+      "slug": "harbor",
+      "pages": {
+        "zh-Hant": "project-harbor.html",
+        "en": "project-harbor-en.html"
+      },
+      "figures": [
+        {
+          "id": "harbor-architecture",
+          "kind": "architecture",
+          "core": true,
+          "type": "Architecture（3 區）",
+          "placement": "system",
+          "anchor": "diagram-architecture",
+          "width": 960,
+          "height": 556,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/harbor-architecture-zh-Hant.svg",
+            "en": "assets/projects/diagrams/harbor-architecture-en.svg"
+          },
+          "title": {
+            "zh-Hant": "監控平台核心架構",
+            "en": "Monitoring platform core architecture"
+          },
+          "caption": {
+            "zh-Hant": "平台邏輯分工。MQTT／HTTP 是設備資料通道，背景工作佇列在平台內另行管理；任務狀態與資料涵蓋分開記錄。",
+            "en": "Logical view. MQTT and HTTP are device data channels; the background job queue is internal to the platform. Job state and data coverage are recorded separately."
+          },
+          "source": "visual-sources/diagrams/harbor-architecture.html (private workspace)"
+        },
+        {
+          "id": "harbor-sequence",
+          "kind": "sequence",
+          "core": false,
+          "type": "Sequence（4 生命線，1 個 alt）",
+          "placement": {
+            "after_section": "topic-3-4"
+          },
+          "anchor": "diagram-sequence",
+          "width": 960,
+          "height": 644,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/harbor-sequence-zh-Hant.svg",
+            "en": "assets/projects/diagrams/harbor-sequence-en.svg"
+          },
+          "title": {
+            "zh-Hant": "分析任務時序",
+            "en": "Analysis job sequence"
+          },
+          "caption": {
+            "zh-Hant": "同一工作流依資料可用性選擇原始波形或 10 分鐘彙整資料；結果以非同步回呼回到平台，任務狀態與資料涵蓋分開更新。",
+            "en": "One workflow chooses raw waveforms or 10-minute aggregates depending on data availability; results return by asynchronous callback and job state is updated separately from data coverage."
+          },
+          "source": "visual-sources/diagrams/harbor-sequence.html (private workspace)"
+        },
+        {
+          "id": "harbor-handover",
+          "kind": "handover",
+          "core": false,
+          "type": "Architecture delta（變更前／變更表／變更後）",
+          "placement": {
+            "after_section": "topic-5-handover"
+          },
+          "anchor": "diagram-handover",
+          "width": 960,
+          "height": 536,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/harbor-handover-zh-Hant.svg",
+            "en": "assets/projects/diagrams/harbor-handover-en.svg"
+          },
+          "title": {
+            "zh-Hant": "新舊系統控制權轉移",
+            "en": "Moving device control from 1.0 to 2.0"
+          },
+          "caption": {
+            "zh-Hant": "控制權分兩步移轉：2026 年 7 月先移設備控制，8～9 月再移登入與帳號權限；之後 1.0 自平台移除。",
+            "en": "Control moved in two steps: device control in July 2026, login and account authority in August–September; 1.0 was then removed from the platform."
+          },
+          "source": "visual-sources/diagrams/harbor-handover.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "rul",
+      "pages": {
+        "zh-Hant": "project-rul.html",
+        "en": "project-rul-en.html"
+      },
+      "figures": [
+        {
+          "id": "rul-control-loop",
+          "kind": "control-loop",
+          "core": true,
+          "type": "Architecture（3 層：模型／平台控制／設備；採用政策為焦點）",
+          "placement": "system",
+          "anchor": "diagram-control-loop",
+          "width": 960,
+          "height": 556,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/rul-control-loop-zh-Hant.svg",
+            "en": "assets/projects/diagrams/rul-control-loop-en.svg"
+          },
+          "title": {
+            "zh-Hant": "建議、採用與下發的控制迴路",
+            "en": "Recommend, adopt, apply: threshold control loop"
+          },
+          "caption": {
+            "zh-Hant": "模型建議、平台採用與設備下發分層：建議值經採用政策（逐感測器自動或手動、全域緊急開關、冷卻期等安全檢查）才寫入閾值服務，並同步採用值、狀態與歷史，再由 Gateway 下發，設備回報另行核對。檢查參數與門檻值不公開。",
+            "en": "Model recommendation, platform adoption and device rollout are separate layers: a recommendation passes the adoption policy (per-sensor auto or manual, global emergency switch, cooldown and other safety checks) before the threshold service stores the adopted value, state and history and the gateway applies it; device reports are checked separately. Check parameters and thresholds are not published."
+          },
+          "source": "visual-sources/diagrams/rul-control-loop.html (private workspace)"
+        },
+        {
+          "id": "rul-algorithm",
+          "kind": "algorithm",
+          "core": false,
+          "type": "Flowchart（演算法流程；原始輸出與顯示層分開）",
+          "placement": "system",
+          "anchor": "diagram-algorithm",
+          "width": 960,
+          "height": 516,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/rul-algorithm-zh-Hant.svg",
+            "en": "assets/projects/diagrams/rul-algorithm-en.svg"
+          },
+          "title": {
+            "zh-Hant": "RUL 演算法流程",
+            "en": "RUL algorithm flow"
+          },
+          "caption": {
+            "zh-Hant": "逐軸擬合劣化趨勢，以最受限的軸對照 ISO 門檻外推剩餘時間，並評估信心與穩定性。引擎原始輸出完整保存，範圍限制與警示只在顯示層處理，不覆寫模型結果；品質門檻同時檢查快速劣化漏報與健康序列誤報。參數、曲線形式與門檻值不公開。",
+            "en": "Degradation is fitted per axis, the most limiting axis is extrapolated to the ISO limit, and confidence and stability are assessed. Raw engine output is kept intact; clamping and warnings live only in the display layer. Quality gates check both missed fast degradation and false alarms on healthy series. Parameters, curve forms and thresholds are not published."
+          },
+          "source": "visual-sources/diagrams/rul-algorithm.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "discharge",
+      "pages": {
+        "zh-Hant": "project-discharge.html",
+        "en": "project-discharge-en.html"
+      },
+      "figures": [
+        {
+          "id": "discharge-sequence",
+          "kind": "sequence",
+          "core": true,
+          "type": "Sequence（4 生命線，1 個 loop：波形檔陸續到達）",
+          "placement": "system",
+          "anchor": "diagram-sequence",
+          "width": 960,
+          "height": 644,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/discharge-sequence-zh-Hant.svg",
+            "en": "assets/projects/diagrams/discharge-sequence-en.svg"
+          },
+          "title": {
+            "zh-Hant": "局部放電補傳事件時序",
+            "en": "Partial-discharge backfill event sequence"
+          },
+          "caption": {
+            "zh-Hant": "平台依接收順序追蹤新事件、待事件窗波形集合穩定後派工；執行狀態與資料完整度分開記錄，可呈現「成功但資料部分完整」。",
+            "en": "The platform tracks new events in arrival order and dispatches once the event-window file set is stable; job status and data completeness are recorded separately, so a run can succeed with partial data."
+          },
+          "source": "visual-sources/diagrams/discharge-sequence.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "report",
+      "pages": {
+        "zh-Hant": "project-report.html",
+        "en": "project-report-en.html"
+      },
+      "figures": [
+        {
+          "id": "report-graph",
+          "kind": "graph",
+          "core": true,
+          "type": "Flowchart（逐設備子流程 ×N；LLM 置於虛線邊界）",
+          "placement": "system",
+          "anchor": "diagram-graph",
+          "width": 960,
+          "height": 500,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/report-graph-zh-Hant.svg",
+            "en": "assets/projects/diagrams/report-graph-en.svg"
+          },
+          "title": {
+            "zh-Hant": "報告流程與 LLM 邊界",
+            "en": "Report graph and the LLM boundary"
+          },
+          "caption": {
+            "zh-Hant": "七月報告原型（POC）的流程：可測試的分析節點產生數值與分類，LLM 只依彙整後的事實組織文字，不能改寫數值；每台設備各自保存狀態，單一設備資料不足時明確降級，不使整批報告失敗；審查後可重新產生指定段落，模板與離線備援讓報告在模型不可用時仍可產出。正式平台路徑見下方派工與下載時序圖。",
+            "en": "Flow of the July report prototype (POC): testable analysis nodes produce numbers and classes, and the LLM only writes text from the consolidated facts and cannot change numbers. Each device keeps its own state; a device with insufficient data is explicitly downgraded instead of failing the whole batch. After review, a chosen section can be regenerated; templates and an offline fallback keep the report available without the model. The production platform path is in the dispatch and download sequence below."
+          },
+          "source": "visual-sources/diagrams/report-graph.html (private workspace)"
+        },
+        {
+          "id": "report-sequence",
+          "kind": "sequence",
+          "core": false,
+          "type": "Sequence（3 生命線，1 個 alt：手動建立／排程）",
+          "placement": {
+            "after_section": "topic-3-2"
+          },
+          "anchor": "diagram-sequence",
+          "width": 960,
+          "height": 600,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/report-sequence-zh-Hant.svg",
+            "en": "assets/projects/diagrams/report-sequence-en.svg"
+          },
+          "title": {
+            "zh-Hant": "報告派工與下載時序",
+            "en": "Report dispatch and download sequence"
+          },
+          "caption": {
+            "zh-Hant": "八月報告產生路徑搬入服務並接上平台派工、報表範本與工作流，九月 DOCX 報表與前端下載合入主線；圖為已併入主線的接線，不含七月原型的 LangGraph 節點。",
+            "en": "In August the report path moved into a service wired to platform dispatch, report templates and workflow; in September DOCX reports and front-end download were merged into the main branch. This shows the merged wiring, not the July prototype's LangGraph nodes."
+          },
+          "source": "visual-sources/diagrams/report-sequence.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "assistant",
+      "pages": {
+        "zh-Hant": "project-assistant.html",
+        "en": "project-assistant-en.html"
+      },
+      "figures": [
+        {
+          "id": "assistant-sequence",
+          "kind": "sequence",
+          "core": true,
+          "type": "Sequence（4 生命線，1 個 opt）",
+          "placement": "system",
+          "anchor": "diagram-sequence",
+          "width": 960,
+          "height": 664,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/assistant-sequence-zh-Hant.svg",
+            "en": "assets/projects/diagrams/assistant-sequence-en.svg"
+          },
+          "title": {
+            "zh-Hant": "從提問到引用的互動時序",
+            "en": "From question to cited answer"
+          },
+          "caption": {
+            "zh-Hant": "受眾邊界分兩層：未標註受眾的文件在匯入時視為內部、不進對外知識庫；來源顯示由後台設定控制、後端過濾。等待提示、工具狀態與引用已在實際介面檢查。",
+            "en": "The audience boundary has two layers: documents without an audience label are treated as internal at import and kept out of the external knowledge base, and source display is controlled in admin settings and filtered in the backend. Waiting hints, tool status and citations were checked in the real UI."
+          },
+          "source": "visual-sources/diagrams/assistant-sequence.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "inspection",
+      "pages": {
+        "zh-Hant": "project-inspection.html",
+        "en": "project-inspection-en.html"
+      },
+      "figures": [
+        {
+          "id": "inspection-data-model",
+          "kind": "data-model",
+          "core": true,
+          "type": "ER-lite（8 實體，只畫關係與版本鍵）",
+          "placement": "system",
+          "anchor": "diagram-data-model",
+          "width": 960,
+          "height": 592,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/inspection-data-model-zh-Hant.svg",
+            "en": "assets/projects/diagrams/inspection-data-model-en.svg"
+          },
+          "title": {
+            "zh-Hant": "出廠檢測資料模型",
+            "en": "Inspection data model"
+          },
+          "caption": {
+            "zh-Hant": "計畫定義機型、階段與測點；工單採用計畫版本，逐台建立待測物與量測紀錄。已確認的良品基準與門檻是比對輸入，不是產出；判定保留當時採用的版本與無法判定的原因。",
+            "en": "A plan defines the model, stages and points; a work order adopts a plan version and creates units and measurement runs. Confirmed good references and thresholds are comparison inputs, not outputs; each decision keeps the versions it used and any reason it could not decide."
+          },
+          "source": "visual-sources/diagrams/inspection-data-model.html (private workspace)"
+        },
+        {
+          "id": "inspection-workflow",
+          "kind": "workflow",
+          "core": false,
+          "type": "Swimlane（4 道，直式）",
+          "placement": "system",
+          "anchor": "diagram-workflow",
+          "width": 960,
+          "height": 528,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/inspection-workflow-zh-Hant.svg",
+            "en": "assets/projects/diagrams/inspection-workflow-en.svg"
+          },
+          "title": {
+            "zh-Hant": "出廠檢測作業流程",
+            "en": "Inspection workflow"
+          },
+          "caption": {
+            "zh-Hant": "品保或工程先定義計畫、確認良品基準，平台才讓工單套用固定版本；檢測人員核對測點後逐台量測，無法判定與偏離交由品質人員複查。",
+            "en": "QA or engineering defines the plan and confirms good references before the platform lets a work order adopt fixed versions; inspectors verify points and measure each unit, and indeterminate results and deviations go to quality review."
+          },
+          "source": "visual-sources/diagrams/inspection-workflow.html (private workspace)"
+        },
+        {
+          "id": "inspection-decision",
+          "kind": "decision",
+          "core": false,
+          "type": "Flowchart（3 個判斷）",
+          "placement": {
+            "after_section": "topic-5-3"
+          },
+          "anchor": "diagram-decision",
+          "width": 960,
+          "height": 660,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/inspection-decision-zh-Hant.svg",
+            "en": "assets/projects/diagrams/inspection-decision-en.svg"
+          },
+          "title": {
+            "zh-Hant": "第二階段逐件判定流程",
+            "en": "Phase 2 per-unit decision flow"
+          },
+          "caption": {
+            "zh-Hant": "第二階段的逐測點判定流程：資料不齊或基準不符時判為無法判定並保留原因，其餘以已確認良品基準與門檻逐測點比對並定位偏離。第三階段驗收改以機構衝擊特徵為主要門檻（見上段）。",
+            "en": "The Phase 2 per-point decision flow: incomplete data or an incompatible reference gives an indeterminate result with the reason kept; otherwise each point is compared with the confirmed good reference and thresholds and deviations are located. Phase 3 acceptance uses mechanism-impact features as the main threshold (see above)."
+          },
+          "source": "visual-sources/diagrams/inspection-decision.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "inspection-qc",
+      "pages": {
+        "zh-Hant": "project-inspection-qc.html",
+        "en": "project-inspection-qc-en.html"
+      },
+      "figures": [
+        {
+          "id": "inspection-qc-review",
+          "kind": "review",
+          "core": false,
+          "type": "Swimlane（3 道，直式：品保／工程人員、平台、AI 自動標記）",
+          "placement": "system",
+          "anchor": "diagram-review",
+          "width": 960,
+          "height": 664,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/inspection-qc-review-zh-Hant.svg",
+            "en": "assets/projects/diagrams/inspection-qc-review-en.svg"
+          },
+          "title": {
+            "zh-Hant": "AI 輔助覆核流程",
+            "en": "AI-assisted review workflow"
+          },
+          "caption": {
+            "zh-Hant": "AI 只提出建議標記，人工逐點確認 OK、NG 或排除後，平台才比較分布並檢查門檻；批次重標或套用建議參數先顯示試算，確認後才寫入。我負責判定規格、演算法設計與整合決策。",
+            "en": "AI only proposes labels; after people confirm OK, NG or exclude per point, the platform compares distributions and checks thresholds, and batch relabelling or applying suggested parameters shows a preview before anything is saved. I owned the decision spec, algorithm design and integration decisions."
+          },
+          "source": "visual-sources/diagrams/inspection-qc-review.html (private workspace)"
+        },
+        {
+          "id": "inspection-qc-analysis",
+          "kind": "analysis",
+          "core": true,
+          "type": "Flowchart（分歧點：故障差與台間差）",
+          "placement": {
+            "after_section": "topic-2-0"
+          },
+          "anchor": "diagram-analysis",
+          "width": 960,
+          "height": 616,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/inspection-qc-analysis-zh-Hant.svg",
+            "en": "assets/projects/diagrams/inspection-qc-analysis-en.svg"
+          },
+          "title": {
+            "zh-Hant": "第三階段 QC 分析判斷",
+            "en": "Phase-3 QC analysis decisions"
+          },
+          "caption": {
+            "zh-Hant": "第三階段資料分析的判斷路徑：可用 31 筆標記錄製、50 餘組實驗（開發集）。一型故障可分，成為驗收的主要門檻；另一型改訂錄製協定、台數與運轉方式。",
+            "en": "The Phase 3 analysis path: 31 usable labelled recordings and more than 50 experiments (development set). One fault type is separable and became the main acceptance threshold; for the other, a recording protocol, number of machines and operating mode were defined."
+          },
+          "source": "visual-sources/diagrams/inspection-qc-analysis.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "industrial-diagnostics",
+      "pages": {
+        "zh-Hant": "project-industrial-diagnostics.html",
+        "en": "project-industrial-diagnostics-en.html"
+      },
+      "figures": [
+        {
+          "id": "industrial-diagnostics-chain",
+          "kind": "chain",
+          "core": true,
+          "type": "Flowchart（診斷鏈與顯式降級；分層輸出）",
+          "placement": "system",
+          "anchor": "diagram-chain",
+          "width": 960,
+          "height": 548,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/industrial-diagnostics-chain-zh-Hant.svg",
+            "en": "assets/projects/diagrams/industrial-diagnostics-chain-en.svg"
+          },
+          "title": {
+            "zh-Hant": "診斷鏈與顯式降級",
+            "en": "Diagnostic chain with explicit downgrade"
+          },
+          "caption": {
+            "zh-Hant": "每一層結論先確認資料是否足以支持：足夠時故障型態、嚴重度與剩餘時間分層輸出，不合成單一分數；不足時該層明確降級為區間、趨勢或無法判定。結果隨附資料等級、覆蓋與分母屬研究設計（虛線框）。",
+            "en": "Each layer first checks whether the data supports its conclusion: if so, fault type, severity and remaining time are output as separate layers rather than one score; if not, that layer is explicitly downgraded to a range, a trend or unavailable. Attaching data tier, coverage and denominator to results is part of the research design (dashed box)."
+          },
+          "source": "visual-sources/diagrams/industrial-diagnostics-chain.html (private workspace)"
+        },
+        {
+          "id": "industrial-diagnostics-tiers",
+          "kind": "tiers",
+          "core": false,
+          "type": "Layer stack（資料等級 A–E → 允許輸出／禁止宣稱）",
+          "placement": {
+            "after_section": "topic-3-1"
+          },
+          "anchor": "diagram-tiers",
+          "width": 960,
+          "height": 600,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/industrial-diagnostics-tiers-zh-Hant.svg",
+            "en": "assets/projects/diagrams/industrial-diagnostics-tiers-en.svg"
+          },
+          "title": {
+            "zh-Hant": "資料等級與可下的結論",
+            "en": "Data tiers and allowed conclusions"
+          },
+          "caption": {
+            "zh-Hant": "研究設計：每次分析先判斷資料等級，再選演算法，不讓演算法自行假設資料完整；等級越低，允許的結論越少，並列出不得宣稱的內容。我主導問題與判斷，AI agents 協助實作不同分析、產出稽核表並互相審查。",
+            "en": "Research design: each analysis first decides the data tier and only then picks the algorithm, so no algorithm assumes complete data; lower tiers allow fewer conclusions and list what must not be claimed. I led the questions and judgement; AI agents implemented analyses, produced audit tables and reviewed each other."
+          },
+          "source": "visual-sources/diagrams/industrial-diagnostics-tiers.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "vibration-poc",
+      "pages": {
+        "zh-Hant": "project-vibration-poc.html",
+        "en": "project-vibration-poc-en.html"
+      },
+      "figures": [
+        {
+          "id": "vibration-poc-pipeline",
+          "kind": "pipeline",
+          "core": true,
+          "type": "Process／Data flow（3 道直式泳道）",
+          "placement": "system",
+          "anchor": "diagram-pipeline",
+          "width": 960,
+          "height": 584,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/vibration-poc-pipeline-zh-Hant.svg",
+            "en": "assets/projects/diagrams/vibration-poc-pipeline-en.svg"
+          },
+          "title": {
+            "zh-Hant": "人＋AI 振動報告產線",
+            "en": "Human + AI vibration report pipeline"
+          },
+          "caption": {
+            "zh-Hant": "我主導診斷方法與品質邊界，用 notebook 複核數值，並自建報告 skill、以人工方向與審查反覆修訂；AI agents 與 skills 處理資料與產出，我審查數值與結論。報告產線以設定檔驅動、共用前處理加模組化分析，首個案子重跑結果與既有交付版數字一致。此驗證是報告服務產品化的前置工作。診斷鏈本身見「工業設備診斷方法」。",
+            "en": "I led the diagnostic method and quality boundaries, re-checked the numbers in notebooks, and built the report skills, iterating them under my direction and review; AI agents and skills processed data and drafted outputs, and I reviewed the numbers and conclusions. The pipeline is config-driven with shared preprocessing and modular analysis; re-running the first case reproduced the numbers of the delivered version. This study was the groundwork for the platform reporting service. The diagnostic chain itself is on the industrial diagnostics page."
+          },
+          "source": "visual-sources/diagrams/vibration-poc-pipeline.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "event-analysis",
+      "pages": {
+        "zh-Hant": "project-event-analysis.html",
+        "en": "project-event-analysis-en.html"
+      },
+      "figures": [
+        {
+          "id": "event-analysis-workflow",
+          "kind": "workflow",
+          "core": true,
+          "type": "Swimlane（4 道，直式）",
+          "placement": "system",
+          "anchor": "diagram-workflow",
+          "width": 960,
+          "height": 576,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/event-analysis-workflow-zh-Hant.svg",
+            "en": "assets/projects/diagrams/event-analysis-workflow-en.svg"
+          },
+          "title": {
+            "zh-Hant": "事件分析交付流程",
+            "en": "Event analysis delivery workflow"
+          },
+          "caption": {
+            "zh-Hant": "我負責事件導向的資料選取、批次分析與報告交付流程，並與現場應用工程師（FAE）、品保對齊設備配置、資料格式、事件範圍與交接方式。AI 只起草說明與 FAQ，客戶結論由人工逐頁確認。",
+            "en": "I owned event-driven data selection, batch analysis and the report hand-off, and aligned equipment configuration, data formats, event scope and hand-off with field application engineers (FAE) and QA. AI only drafts explanations and FAQ; client conclusions are confirmed page by page by a person."
+          },
+          "source": "visual-sources/diagrams/event-analysis-workflow.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "current-analysis",
+      "pages": {
+        "zh-Hant": "project-current-analysis.html",
+        "en": "project-current-analysis-en.html"
+      },
+      "figures": [
+        {
+          "id": "current-analysis-method",
+          "kind": "method",
+          "core": true,
+          "type": "Flowchart（1 個判斷）",
+          "placement": "system",
+          "anchor": "diagram-method",
+          "width": 960,
+          "height": 560,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/current-analysis-method-zh-Hant.svg",
+            "en": "assets/projects/diagrams/current-analysis-method-en.svg"
+          },
+          "title": {
+            "zh-Hant": "電流資料統計複核流程",
+            "en": "Statistical review of current data"
+          },
+          "caption": {
+            "zh-Hant": "我負責複核、論述與交付溝通。分析涵蓋 15 個運轉日、約 120 萬筆秒級資料；統計結果用來檢驗客戶觀察，三項觀察判為部分成立或分測點成立，分析與客戶說明簡報已交付。",
+            "en": "I owned the review, the argument and the client communication. The analysis covered 15 operating days and about 1.2 million per-second records; statistics test the client's observations, which were judged partly supported or supported at some points only; the analysis and client deck were delivered."
+          },
+          "source": "visual-sources/diagrams/current-analysis-method.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "ai-governance",
+      "pages": {
+        "zh-Hant": "project-ai-governance.html",
+        "en": "project-ai-governance-en.html"
+      },
+      "figures": [
+        {
+          "id": "ai-governance-loop",
+          "kind": "loop",
+          "core": true,
+          "type": "Loop（5 站＋1 樞紐）",
+          "placement": "system",
+          "anchor": "diagram-loop",
+          "width": 960,
+          "height": 636,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/ai-governance-loop-zh-Hant.svg",
+            "en": "assets/projects/diagrams/ai-governance-loop-en.svg"
+          },
+          "title": {
+            "zh-Hant": "AI 協作開發治理循環",
+            "en": "AI-assisted development governance loop"
+          },
+          "caption": {
+            "zh-Hant": "命令契約固定每個階段的輸入、輸出與門檻；AI agents 在隔離分支執行並由另一個 agent 查證，合併與發布由人決定；結果寫回持久紀錄，修正回饋成契約、測試與防護規則。",
+            "en": "Command contracts fix inputs, outputs and gates for each stage; AI agents work on isolated branches and another agent verifies, while people decide merges and releases. Results are written back to the durable record and corrections become contracts, tests and guard rules."
+          },
+          "source": "visual-sources/diagrams/ai-governance-loop.html (private workspace)"
+        },
+        {
+          "id": "ai-governance-spec",
+          "kind": "spec",
+          "core": false,
+          "type": "Data flow｜Fan-in（7 節點）",
+          "placement": "system",
+          "anchor": "diagram-spec",
+          "width": 960,
+          "height": 380,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/ai-governance-spec-zh-Hant.svg",
+            "en": "assets/projects/diagrams/ai-governance-spec-en.svg"
+          },
+          "title": {
+            "zh-Hant": "多角色規格收斂",
+            "en": "Multi-role specification review"
+          },
+          "caption": {
+            "zh-Hant": "規格討論由多個角色 sub-agent 平行提出意見，PM agent 只彙整共識、分歧與缺口，紅隊找結構問題，最後由我裁定；分歧被視為風險點，不讓彙整抹平。客戶案細節不公開。",
+            "en": "Several role sub-agents give views in parallel; the PM agent only consolidates agreement, divergence and gaps, a red team looks for structural problems, and I make the final call. Divergence is treated as a risk signal rather than smoothed over. Client details are not published."
+          },
+          "source": "visual-sources/diagrams/ai-governance-spec.html (private workspace)"
+        },
+        {
+          "id": "ai-governance-sequence",
+          "kind": "sequence",
+          "core": false,
+          "type": "Sequence（5 生命線，1 個 alt）",
+          "placement": {
+            "after_section": "topic-3-2"
+          },
+          "anchor": "diagram-sequence",
+          "width": 960,
+          "height": 720,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/ai-governance-sequence-zh-Hant.svg",
+            "en": "assets/projects/diagrams/ai-governance-sequence-en.svg"
+          },
+          "title": {
+            "zh-Hant": "一項變更的驗證與結案",
+            "en": "Verifying and closing one change"
+          },
+          "caption": {
+            "zh-Hant": "監督 agent 以原始落檔與當輪執行紀錄查證，判定為已證實、有爭議或無依據；只有支持的驗證結論能進入人工審查與結案；合併前停在人工審查，發布由我決定。",
+            "en": "The supervisor agent checks raw records and the current run, judging each result confirmed, disputed or unsupported; only a supported verdict reaches human review and closure; merges stop at human review, and I decide releases."
+          },
+          "source": "visual-sources/diagrams/ai-governance-sequence.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "knowledge-system",
+      "pages": {
+        "zh-Hant": "project-knowledge-system.html",
+        "en": "project-knowledge-system-en.html"
+      },
+      "figures": [
+        {
+          "id": "knowledge-system-architecture",
+          "kind": "architecture",
+          "core": true,
+          "type": "Architecture（fan-in／fan-out，8 節點）",
+          "placement": "system",
+          "anchor": "diagram-architecture",
+          "width": 960,
+          "height": 368,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/knowledge-system-architecture-zh-Hant.svg",
+            "en": "assets/projects/diagrams/knowledge-system-architecture-en.svg"
+          },
+          "title": {
+            "zh-Hant": "同一份紀錄，多種讀者",
+            "en": "One record, many readers"
+          },
+          "caption": {
+            "zh-Hant": "我設計文件資訊架構與維護流程；每日維護與文件站串接程式、issue、測試、發布、手冊與管理摘要，依讀者分層呈現，不另做手動報表。",
+            "en": "I designed the documentation information architecture and maintenance flow. Daily maintenance and the docs site connect code, issues, tests, releases, manuals and management summaries, layered by reader instead of manual reports."
+          },
+          "source": "visual-sources/diagrams/knowledge-system-architecture.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "delivery-mentoring",
+      "pages": {
+        "zh-Hant": "project-delivery-mentoring.html",
+        "en": "project-delivery-mentoring-en.html"
+      },
+      "figures": [
+        {
+          "id": "delivery-mentoring-workflow",
+          "kind": "workflow",
+          "core": true,
+          "type": "Data flow ×2 區（承諾追蹤空間＋實習研究帶領；9 節點）",
+          "placement": "system",
+          "anchor": "diagram-workflow",
+          "width": 960,
+          "height": 592,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/delivery-mentoring-workflow-zh-Hant.svg",
+            "en": "assets/projects/diagrams/delivery-mentoring-workflow-en.svg"
+          },
+          "title": {
+            "zh-Hant": "客戶承諾追蹤與實習研究帶領",
+            "en": "Commitment tracking and internship mentoring"
+          },
+          "caption": {
+            "zh-Hant": "我在 2026 年 8 月建立以客戶承諾為主軸的跨程式庫追蹤空間，用於一件出廠檢測案的範圍確認與待決事項追蹤；範圍承諾與宣告可驗收兩道閘門由我決定。實習研究由我設計題目、教材與週報檢視，資料前提偏離時要求重新對齊，正式產品納入由我另作判斷。",
+            "en": "In August 2026 I set up a cross-repository tracking space built around customer commitments and used it for scoping and open-question tracking on an end-of-line inspection project; I decide the two gates, scope commitment and ready-for-acceptance. For the internship I designed topics, materials and weekly reviews and asked for re-alignment when data assumptions drifted; product adoption is a separate decision I make."
+          },
+          "source": "visual-sources/diagrams/delivery-mentoring-workflow.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "smart-city-proposal",
+      "pages": {
+        "zh-Hant": "project-smart-city-proposal.html",
+        "en": "project-smart-city-proposal-en.html"
+      },
+      "figures": [
+        {
+          "id": "smart-city-proposal-architecture",
+          "kind": "architecture",
+          "core": true,
+          "type": "Architecture（分層＋責任邊界，8 節點）",
+          "placement": "system",
+          "anchor": "diagram-architecture",
+          "width": 960,
+          "height": 392,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/smart-city-proposal-architecture-zh-Hant.svg",
+            "en": "assets/projects/diagrams/smart-city-proposal-architecture-en.svg"
+          },
+          "title": {
+            "zh-Hant": "提案分層與責任邊界",
+            "en": "Proposal layers and responsibility boundaries"
+          },
+          "caption": {
+            "zh-Hant": "團隊比較三種應用方向；我負責公司側技術文件、版本收斂與跨公司介面對齊，依合作方修訂重排期程與查核點並檢查前後一致，也對來源可靠度、不可寫主張與 KPI 風險設檢查。",
+            "en": "The team compared directions; I owned our side's technical document, version convergence and cross-company interface alignment, re-planned the schedule and checkpoints to match the partner's revision with consistency checks, and set checks on source reliability, claims that must not be made and KPI risk."
+          },
+          "source": "visual-sources/diagrams/smart-city-proposal-architecture.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "spark-recovery",
+      "pages": {
+        "zh-Hant": "project-spark-recovery.html",
+        "en": "project-spark-recovery-en.html"
+      },
+      "figures": [
+        {
+          "id": "spark-recovery-architecture",
+          "kind": "architecture",
+          "core": true,
+          "type": "Architecture（左→右 5 模組＋叢集）",
+          "placement": "system",
+          "anchor": "diagram-architecture",
+          "width": 960,
+          "height": 336,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/spark-recovery-architecture-zh-Hant.svg",
+            "en": "assets/projects/diagrams/spark-recovery-architecture-en.svg"
+          },
+          "title": {
+            "zh-Hant": "缺漏偵測與補值架構",
+            "en": "Gap detection and recovery architecture"
+          },
+          "caption": {
+            "zh-Hant": "2022 年課程專案。我負責 Spark 叢集（以 Vagrant 建一個主節點與兩個工作節點）、GitHub 與展示影片；擷取、儲存、模型與儀表板由隊友分工完成。",
+            "en": "2022 course project. I owned the Spark cluster (one master and two workers built with Vagrant), GitHub and the demo video; ingestion, storage, model and dashboard were built by teammates."
+          },
+          "source": "visual-sources/diagrams/spark-recovery-architecture.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "horus",
+      "pages": {
+        "zh-Hant": "project-horus.html",
+        "en": "project-horus-en.html"
+      },
+      "figures": [
+        {
+          "id": "horus-reid",
+          "kind": "reid",
+          "core": true,
+          "type": "Flowchart（1 個雙門檻判斷）",
+          "placement": "system",
+          "anchor": "diagram-reid",
+          "width": 960,
+          "height": 496,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/horus-reid-zh-Hant.svg",
+            "en": "assets/projects/diagrams/horus-reid-en.svg"
+          },
+          "title": {
+            "zh-Hant": "ReID 雙門檻接回追蹤紀錄",
+            "en": "Re-linking tracks with two-threshold ReID"
+          },
+          "caption": {
+            "zh-Hant": "我主要負責人物再辨識（ReID）：整合外觀特徵、多張取樣比對、雙門檻判斷與待比對佇列。外觀特徵採第三方 FastReID；多鏡頭追蹤與人臉辨識為團隊組件。團隊完成遮蔽、擦肩、離開後再出現等情境測試，獲 2020 年東吳大學畢業專題第一名。",
+            "en": "I mainly owned person re-identification: feature integration, multi-image sampling and matching, the two-threshold decision and the matching queue. Appearance features come from third-party FastReID; multi-camera tracking and face recognition are team components. The team tested occlusion, passing and re-entry scenarios and won first place in the 2020 Soochow University capstone."
+          },
+          "source": "visual-sources/diagrams/horus-reid.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "townpass",
+      "pages": {
+        "zh-Hant": "project-townpass.html",
+        "en": "project-townpass-en.html"
+      },
+      "figures": [
+        {
+          "id": "townpass-sequence",
+          "kind": "sequence",
+          "core": true,
+          "type": "Sequence（3 生命線，1 個 alt）",
+          "placement": "system",
+          "anchor": "diagram-sequence",
+          "width": 960,
+          "height": 428,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/townpass-sequence-zh-Hant.svg",
+            "en": "assets/projects/diagrams/townpass-sequence-en.svg"
+          },
+          "title": {
+            "zh-Hant": "授權代辦與本人確認時序",
+            "en": "Delegated filing and applicant confirmation"
+          },
+          "caption": {
+            "zh-Hant": "依我撰寫的 SPEC 重繪的模擬流程：一次授權、一案、一位代辦，送出前由申請人確認同一版內容，修改後舊確認失效。我負責題目場景、規格與決賽簡報，程式由團隊依規格分工實作。",
+            "en": "Redrawn from the spec I wrote: one authorization, one case, one delegate; the applicant confirms the same version before a mock submission, and any edit voids the earlier confirmation. I owned the scenario, spec and finals pitch; the team built the code to the spec."
+          },
+          "source": "visual-sources/diagrams/townpass-sequence.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "taipei-dashboard",
+      "pages": {
+        "zh-Hant": "project-taipei-dashboard.html",
+        "en": "project-taipei-dashboard-en.html"
+      },
+      "figures": [
+        {
+          "id": "taipei-dashboard-framework",
+          "kind": "framework",
+          "core": true,
+          "type": "Flowchart（小型，5 節點，2 區：我／團隊）",
+          "placement": "system",
+          "anchor": "diagram-framework",
+          "width": 960,
+          "height": 296,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/taipei-dashboard-framework-zh-Hant.svg",
+            "en": "assets/projects/diagrams/taipei-dashboard-framework-en.svg"
+          },
+          "title": {
+            "zh-Hant": "防災資源分析的問題與框架",
+            "en": "Disaster-resource analysis: question and framing"
+          },
+          "caption": {
+            "zh-Hant": "我負責題目發想、規格定義與提案簡報，把問題從設施總數改成人口需求與景點周邊資源；資料整理、兩種空間尺度的分析與儀表板由團隊分工完成。作品晉級 2025 雙北城市儀表板黑客松決賽。",
+            "en": "I owned the topic, the spec and the pitch, reframing the question from facility counts to population need and resources near attractions; data preparation, the two spatial-scale analyses and the dashboard were built by the team. The project reached the 2025 Taipei Dashboard hackathon finals."
+          },
+          "source": "visual-sources/diagrams/taipei-dashboard-framework.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "property-spatiotemporal",
+      "pages": {
+        "zh-Hant": "project-property-spatiotemporal.html",
+        "en": "project-property-spatiotemporal-en.html"
+      },
+      "figures": [
+        {
+          "id": "property-spatiotemporal-method",
+          "kind": "method",
+          "core": true,
+          "type": "Data flow（6 節點，2 區：團隊資料整理／我主責建模與實驗）",
+          "placement": "system",
+          "anchor": "diagram-method",
+          "width": 960,
+          "height": 304,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/property-spatiotemporal-method-zh-Hant.svg",
+            "en": "assets/projects/diagrams/property-spatiotemporal-method-en.svg"
+          },
+          "title": {
+            "zh-Hant": "不動產時空預測方法流程",
+            "en": "Property spatiotemporal forecasting method"
+          },
+          "caption": {
+            "zh-Hant": "團隊把實價登錄交易依區域與月份彙整成平均單位價與交易量兩個時序目標；我發想題目、帶領三人團隊分工，主要負責以第三方 GMAN 研究實作為基礎的模型實作、實驗與決賽報告，依區域比較誤差而不只看單一平均。三人團隊獲創意獎。",
+            "en": "The team aggregated registered property transactions by region and month into two series, average unit price and volume. I proposed the topic, led the three-person team, and mainly built the model on a third-party GMAN implementation, ran the experiments and gave the finals report, comparing errors region by region instead of a single average. The team won a Creativity Award."
+          },
+          "source": "visual-sources/diagrams/property-spatiotemporal-method.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "stock-recommendation",
+      "pages": {
+        "zh-Hant": "project-stock-recommendation.html",
+        "en": "project-stock-recommendation-en.html"
+      },
+      "figures": [
+        {
+          "id": "stock-recommendation-architecture",
+          "kind": "architecture",
+          "core": true,
+          "type": "Architecture（6 節點，Chatbot 為樞紐）",
+          "placement": "system",
+          "anchor": "diagram-architecture",
+          "width": 960,
+          "height": 380,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/stock-recommendation-architecture-zh-Hant.svg",
+            "en": "assets/projects/diagrams/stock-recommendation-architecture-en.svg"
+          },
+          "title": {
+            "zh-Hant": "股票推薦 Chatbot 整合架構",
+            "en": "Stock recommendation chatbot integration"
+          },
+          "caption": {
+            "zh-Hant": "我發想題目並帶領團隊分工，負責 Telegram Chatbot 的架構、實作與部署，把成員完成的推薦與資訊模組整合成同一個入口；推薦方法由團隊分工探索，我提供想法與建議。團隊獲金融程式設計課程競賽優勝。",
+            "en": "I proposed the topic, led the team split, and owned the Telegram chatbot architecture, build and deployment, integrating teammates' recommendation and lookup modules into one entry point; the recommendation methods were explored by the team, with ideas and suggestions from me. The team won the financial programming course competition."
+          },
+          "source": "visual-sources/diagrams/stock-recommendation-architecture.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "mcienet",
+      "pages": {
+        "zh-Hant": "project-mcienet.html",
+        "en": "project-mcienet-en.html"
+      },
+      "figures": [
+        {
+          "id": "mcienet-evaluation",
+          "kind": "evaluation",
+          "core": true,
+          "type": "Process（8 節點；評估設計，模型結構沿用論文原圖 mcienet.png）",
+          "placement": "system",
+          "anchor": "diagram-evaluation",
+          "width": 960,
+          "height": 328,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/mcienet-evaluation-zh-Hant.svg",
+            "en": "assets/projects/diagrams/mcienet-evaluation-en.svg"
+          },
+          "title": {
+            "zh-Hant": "MCIENet 研究評估設計",
+            "en": "MCIENet evaluation design"
+          },
+          "caption": {
+            "zh-Hant": "碩士研究的評估設計：同一份資料切分下比較 MCIENet 與基線，再以消融、跨兩種細胞資料與 DeepLIFT 模型解釋檢查各設計與適用範圍。研究問題、架構、實驗與論文由我主導；部分前處理改自 ChINN。模型結構見論文原圖。",
+            "en": "Evaluation design of my master's research: MCIENet and baselines are compared on one shared split, then ablations, two cell-line datasets and DeepLIFT attribution check each design choice and where the results apply. I led the question, architecture, experiments and thesis; part of the preprocessing is adapted from ChINN. The model structure is in the thesis figure."
+          },
+          "source": "visual-sources/diagrams/mcienet-evaluation.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "traffic-network-2024",
+      "pages": {
+        "zh-Hant": "project-traffic-network-2024.html",
+        "en": "project-traffic-network-2024-en.html"
+      },
+      "figures": [
+        {
+          "id": "traffic-network-2024-method",
+          "kind": "method",
+          "core": true,
+          "type": "Data flow（6 節點，全圖標為團隊方法）",
+          "placement": "system",
+          "anchor": "diagram-method",
+          "width": 960,
+          "height": 320,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/traffic-network-2024-method-zh-Hant.svg",
+            "en": "assets/projects/diagrams/traffic-network-2024-method-en.svg"
+          },
+          "title": {
+            "zh-Hant": "動態交通網路客流預測方法（團隊）",
+            "en": "Dynamic transit network forecasting (team method)"
+          },
+          "caption": {
+            "zh-Hant": "這是研究團隊的方法：以遮蔽流量、車站序列與距離等預訓練任務學習動態交通網路表示，結合 GRU 時序特徵，分層整合時間、車站與路線訊號後預測客流。成果為 Knowledge-Based Systems 2024 期刊論文。",
+            "en": "This is the research team's method: pretraining tasks on masked flow, station sequences and distance learn a dynamic network representation, which is combined with GRU temporal features and fused across time, station and line signals to forecast ridership. Published in Knowledge-Based Systems (2024)."
+          },
+          "source": "visual-sources/diagrams/traffic-network-2024-method.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "passenger-flow-2021",
+      "pages": {
+        "zh-Hant": "project-passenger-flow-2021.html",
+        "en": "project-passenger-flow-2021-en.html"
+      },
+      "figures": [
+        {
+          "id": "passenger-flow-2021-method",
+          "kind": "method",
+          "core": true,
+          "type": "Data flow（6 節點，2 路輸入）",
+          "placement": "system",
+          "anchor": "diagram-method",
+          "width": 960,
+          "height": 252,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/passenger-flow-2021-method-zh-Hant.svg",
+            "en": "assets/projects/diagrams/passenger-flow-2021-method-en.svg"
+          },
+          "title": {
+            "zh-Hant": "時段相依車站表示與客流估計",
+            "en": "Time-dependent station embeddings for flow estimation"
+          },
+          "caption": {
+            "zh-Hant": "我負責方法發想、資料處理、模型建構與實驗：以 BERT 預訓練結合車站距離與歷史流量，產生隨時段改變的車站表示，再接到下游客流估計，並保存不同鄰站與表示條件的比較。研究與共同作者合作完成，形成 IIAI AAI 2021 論文並獲 Competitive Paper Award。",
+            "en": "I proposed the method and handled data, modelling and experiments: BERT pretraining combines station distances and historical flow into station representations that change by time period, feeding downstream flow estimation, with comparisons kept across neighbour and representation settings. Joint research with coauthors, published at IIAI AAI 2021 with a Competitive Paper Award."
+          },
+          "source": "visual-sources/diagrams/passenger-flow-2021-method.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "market-sentiment-2020",
+      "pages": {
+        "zh-Hant": "project-market-sentiment-2020.html",
+        "en": "project-market-sentiment-2020-en.html"
+      },
+      "figures": [
+        {
+          "id": "market-sentiment-2020-method",
+          "kind": "method",
+          "core": true,
+          "type": "Data flow（7 節點，2 路表示並行後合併）",
+          "placement": "system",
+          "anchor": "diagram-method",
+          "width": 960,
+          "height": 276,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/market-sentiment-2020-method-zh-Hant.svg",
+            "en": "assets/projects/diagrams/market-sentiment-2020-method-en.svg"
+          },
+          "title": {
+            "zh-Hant": "金融文本情感：雙表示融合",
+            "en": "Financial text sentiment: two representations combined"
+          },
+          "caption": {
+            "zh-Hant": "我完成文獻、問題定義、資料、模型與實驗：把文章脈絡與情感詞兩種表示合併後分類正負傾向與激動程度，以驗證集選模、測試集比較。HAN 與情感詞典為第三方方法；情緒標記由多位投資者獨立提供。研究獲科技部大專學生研究計畫補助，發表於 TCSE 2020。",
+            "en": "I did the literature review, problem definition, data, modelling and experiments: article context and sentiment-word representations are combined to classify polarity and arousal, with model selection on validation and comparison on test. HAN and the sentiment lexicon are third-party; labels came from several independent investor annotators. Funded by a MOST undergraduate research grant and published at TCSE 2020."
+          },
+          "source": "visual-sources/diagrams/market-sentiment-2020-method.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "survey-route",
+      "pages": {
+        "zh-Hant": "project-survey-route.html",
+        "en": "project-survey-route-en.html"
+      },
+      "figures": [
+        {
+          "id": "survey-route-flow",
+          "kind": "flow",
+          "core": true,
+          "type": "Flowchart（7 節點，含 1 菱形）",
+          "placement": "system",
+          "anchor": "diagram-flow",
+          "width": 960,
+          "height": 288,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/survey-route-flow-zh-Hant.svg",
+            "en": "assets/projects/diagrams/survey-route-flow-en.svg"
+          },
+          "title": {
+            "zh-Hant": "訪區路線規劃流程",
+            "en": "Survey-area route planning workflow"
+          },
+          "caption": {
+            "zh-Hant": "中研院兼職實習期間我建立的路線流程：抽樣地址先依鄉鎮與訪員範圍分區，逐筆蒐集點間距離，抓不到的距離依當時的估計規則補入，再分區建立距離矩陣、以 OR-Tools TSP 求拜訪順序，輸出路線地圖與各訪區的總距離、平均距離，供離散程度與預算規劃。",
+            "en": "The route workflow I built during a part-time internship at Academia Sinica: sampled addresses are first grouped by township and interviewer area, pairwise distances are fetched one by one, missing ones are filled with the estimation rule used at the time, then per-area distance matrices go to OR-Tools TSP for visit order, producing route maps and per-area total and mean distance for dispersion and budget planning."
+          },
+          "source": "visual-sources/diagrams/survey-route-flow.html (private workspace)"
+        }
+      ]
+    },
+    {
+      "slug": "dynamic-bus",
+      "pages": {
+        "zh-Hant": "project-dynamic-bus.html",
+        "en": "project-dynamic-bus-en.html"
+      },
+      "figures": [
+        {
+          "id": "dynamic-bus-pipeline",
+          "kind": "pipeline",
+          "core": true,
+          "type": "Data flow（7 節點，需求與路線兩路匯流）",
+          "placement": "system",
+          "anchor": "diagram-pipeline",
+          "width": 960,
+          "height": 332,
+          "files": {
+            "zh-Hant": "assets/projects/diagrams/dynamic-bus-pipeline-zh-Hant.svg",
+            "en": "assets/projects/diagrams/dynamic-bus-pipeline-en.svg"
+          },
+          "title": {
+            "zh-Hant": "觀光需求與路線探索流程",
+            "en": "Tourism demand and route exploration pipeline"
+          },
+          "caption": {
+            "zh-Hant": "2021 年個人專案，以花東觀光為情境：把景點月人流依熱門時段的星期與時段比例分攤到星期×小時需求，另以景點間行車距離建立分組距離矩陣並用 OR-Tools TSP 規劃路線，兩路結果呈現在 Folium 地圖、甘特圖與 Sankey 圖。甘特圖呈現各景點的時段人流。",
+            "en": "A 2021 personal project set in Hualien–Taitung tourism: monthly visitor counts per attraction are split into weekday-by-hour demand using Popular Times ratios, while drive distances between attractions build grouped distance matrices for OR-Tools TSP routes; both feed a Folium map, a Gantt chart and a Sankey diagram. The Gantt chart shows hourly visitors at each attraction."
+          },
+          "source": "visual-sources/diagrams/dynamic-bus-pipeline.html (private workspace)"
+        }
+      ]
+    }
+  ]
+}

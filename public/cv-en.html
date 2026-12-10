@@ -7,7 +7,7 @@
 <meta name="description" content="Public career, research, and publication CV for Yen-Nan (Aaron) Ho.">
 <title>Public CV | Yen-Nan (Aaron) Ho</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261207-topics">
+<link rel="stylesheet" href="styles.css?v=20261210-final">
 <link rel="stylesheet" href="career.css">
 <link rel="canonical" href="https://aaron1aaron2.github.io/cv-en.html">
 <link rel="alternate" hreflang="zh-Hant" href="cv.html">
@@ -23,72 +23,79 @@
 <div class="career-intro"><div><p class="career-kicker">AI Engineer · Public CV</p>
 <h1>Yen-Nan (Aaron) Ho</h1>
 <p class="career-summary">New Taipei City, Taiwan | <a href="https://aaron1aaron2.github.io/index-en.html">Portfolio</a> | <a href="https://github.com/aaron1aaron2">GitHub</a></p>
-<p class="career-summary">Email: <a href="mailto:hoyennan@gmail.com">hoyennan@gmail.com</a></p>
-<p class="career-summary"><strong>AI Engineer | Industrial AI, Algorithms, and Systems</strong></p>
+<p class="career-summary">Email: <a href="mailto:hoyennan@gmail.com">hoyennan@gmail.com</a> | LinkedIn: [linkedin.com/in/yen-nan-ho-b642711a6](https://www.linkedin.com/in/yen-nan-ho-b642711a6/)</p>
+<p class="career-summary"><strong>AI Engineer | Industrial AI, Algorithms, and Full-Stack Product Development</strong></p>
 </div><div class="career-actions"><a class="career-download" href="downloads/Aaron_Ho_CV_en.pdf" download="Aaron_Ho_CV_en.pdf">Download PDF</a></div></div>
 <section class="career-section" id="career-section-1" aria-labelledby="career-heading-1"><h2 id="career-heading-1">Professional Summary</h2><div class="career-section-body">
-<p>Data Scientist at Harbor Tech and lead developer responsible for two Harbor AI 2.0 products: industrial equipment monitoring and end-of-line quality inspection. Translate field needs into specifications, operator workflows, and acceptance criteria. Lead algorithm design and experiments, and integrate signal analysis and model validation into Python services.</p>
-<p>Independently led MCIENet, an M.S. thesis on DNA-sequence-based chromatin interaction prediction, including multi-scale CNNs, data pipelines, ablations, and cross-dataset evaluation. Additional work spans passenger-flow estimation, financial text analysis, and person re-identification.</p>
+<p>Data Scientist at Harbor Tech and lead developer/owner of two Harbor AI 2.0 industrial AI products, the Industrial Monitoring Platform and the End-of-Line Quality Inspection Platform, owning algorithms and experiments and the full-stack product (specs, architecture, UI/UX, acceptance) in a small cross-functional team, and serving as customer liaison and release owner. I translate field needs into specifications, operator workflows, and acceptance criteria, and partner directly with the customer on requirements, design trade-offs, user onboarding, and release planning.</p>
+<p>I built a multi-agent development workflow: I define specifications, architecture, and acceptance criteria and approve merges and releases; AI agents implement and test, gated by daily regression, AI cross-review, and verification-based closure.</p>
+<p>Independently led MCIENet, an M.S. thesis on deep learning with multi-scale CNNs; additional research and project work spans passenger-flow estimation, financial text analysis, and person re-identification.</p>
 </div></section>
 <section class="career-section" id="career-section-2" aria-labelledby="career-heading-2"><h2 id="career-heading-2">Technical Skills</h2><div class="career-section-body">
 <ul>
-<li><strong>Data analysis and industrial diagnostics:</strong> Python, NumPy, pandas, SciPy, scikit-learn, PyTorch; vibration, phase-resolved partial discharge (PRPD), FFT, WAV, remaining useful life (RUL), statistical tests and effect sizes, CNNs, ablation studies, and explainable AI (XAI).</li>
-<li><strong>AI and reporting systems:</strong> LangChain and LangGraph prototyping, diagnostic report integration, vLLM endpoint validation, OpenAI-compatible APIs, numerical analysis separated from LLM-generated explanations, per-device isolation, fallbacks, and human validation.</li>
-<li><strong>Backend and product:</strong> Django, Django Ninja, Pydantic, PostgreSQL, Redis, RabbitMQ, REST APIs, asynchronous workflows, React, TypeScript.</li>
-<li><strong>Engineering and delivery:</strong> Docker, Docker Compose, offline and cross-architecture installation, updates and rollback, migration, Git, automated tests, AI agents, and human release review.</li>
+<li><strong>Machine learning, time series, and industrial diagnostics:</strong> predictive maintenance, anomaly detection and classification, time-series analysis; Python, NumPy, pandas, SciPy, scikit-learn; vibration, phase-resolved partial discharge (PRPD), FFT, WAV, remaining useful life (RUL), statistical tests, effect sizes.</li>
+<li><strong>Deep learning research:</strong> PyTorch, multi-scale CNNs, ablations, explainability (XAI).</li>
+<li><strong>AI and reporting systems:</strong> LangChain and LangGraph prototyping, RAG knowledge-assistant design, diagnostic report integration, vLLM endpoint validation, OpenAI-compatible APIs, numerical analysis separated from LLM explanations, device isolation, fallbacks, and human validation.</li>
+<li><strong>Full-stack development and product:</strong> Django, Django Ninja, Pydantic, PostgreSQL, Redis, RabbitMQ, REST APIs, asynchronous workflows, edge data ingestion and OTA; React, TypeScript, and UI/UX design.</li>
+<li><strong>Engineering and delivery:</strong> Docker, Docker Compose, offline and cross-architecture installation, migration, Git, automated tests, AI agents, and human release review.</li>
 </ul>
 </div></section>
 <section class="career-section" id="career-section-3" aria-labelledby="career-heading-3"><h2 id="career-heading-3">Work Experience</h2><div class="career-section-body">
 <article class="career-entry"><h3>Harbor Tech | Data Scientist | Taipei, Taiwan | Oct 2025–Present</h3>
-<p>Lead product design, development, algorithms, and delivery for continuous equipment monitoring and unit-by-unit inspection. Define system behavior and validation criteria from industrial signals and field workflows.</p>
+<p>Lead developer and owner of two products, continuous equipment monitoring and unit-by-unit inspection, responsible for product design, algorithms and experiments, full-stack specs and architecture, UI/UX, acceptance, and delivery, defining system behavior and validation criteria from signals and field workflows. Much of the implementation is executed by AI agents under my specifications, review, and release decisions; device-side, gateway, and ingestion-service implementation for monitoring, and part of the Phase 2 inspection backend and algorithm implementation, were shared with engineering partners; I took over the inspection backend in October 2026.</p>
 <h4>Industrial Monitoring Platform</h4>
 <ul>
-<li><strong>Product and operator workflows:</strong> Lead developer responsible for the monitoring product, domain design, and development. Translated vibration, partial discharge (PRPD), RUL, trends, and data quality into equipment and sensor states, event analysis, and operator workflows. Integrated reporting, charts, and APIs.</li>
-<li><strong>Legacy-system evolution:</strong> Designed synchronization safeguards for equipment data and user settings to protect new settings from legacy overwrites. Advanced device-control transfer, event-source changes, and migration. Stopped imports when sensor mappings were unclear and revalidated after correction; 2.0 now operates independently of 1.0.</li>
-<li><strong>Analysis workflows and scheduling:</strong> Build Django asynchronous workflows, cross-service integration, and per-sensor scheduling, defining APIs, data access, file references, task lifecycles, and failure behavior. Persist schedules and execution states in the database and support manual triggers, batches, and history, selecting aggregate or WAV inputs by data availability.</li>
-<li><strong>Data transport and retention decisions:</strong> Contributed MQTT/HTTP responsibilities for live previews, data backfill, and control; RabbitMQ message-processing flows; and retention choices for features, WAV, and FFT data, supporting both routine monitoring and deeper analysis requiring original evidence.</li>
-<li><strong>Vibration event workflow (platform):</strong> Alerts trigger a wait for waveforms, analysis within the event window, and a summary on the sensor page. Job status and data coverage are shown separately.</li>
-<li><strong>Edge data and control:</strong> Owned the Gateway intake contract, defining data and control responsibilities, integrity, deduplication, capacity, and validation criteria. Aligned interfaces across teams and handed off service implementation. Also contributed to updates and the RUL threshold feedback flow.</li>
+<li><strong>Product and operator workflows:</strong> Led monitoring product and domain architecture, and owned full-stack specs, architecture, UI/UX, and acceptance. Translated vibration, partial discharge (PD), RUL, trends, and data quality into equipment and sensor states, event analysis, and operator workflows with reports, charts, and APIs; delivered the core frontend pages (three languages) and RUL charts, separating life, trend, and discharge status by sensor type so generic views do not blur their meaning.</li>
+<li><strong>Cross-product UI kit:</strong> Authored Harbor UI Kit v1.0 (design tokens, components, status semantics, charts, page mapping, and a migration guide) as the design basis for aligning two gateway products' web clients with Harbor AI 2.0.</li>
+<li><strong>Single source of truth for device state:</strong> Consolidated gateway and sensor names, types, and health status into 2.0-owned single authority, removing silent legacy overwrites and dual status-light channels; the real overview query takes about 0.05 s.</li>
+<li><strong>Legacy-system evolution:</strong> Designed synchronization safeguards for equipment data and user settings to protect new settings from legacy overwrites. Advanced device-control transfer, event-source changes, and migration. Stopped imports when sensor mappings were unclear and revalidated after correction; 2.0 now runs independently of the legacy 1.0 system.</li>
+<li><strong>Analysis workflows and scheduling:</strong> Built Django asynchronous workflows, cross-service integration, and per-sensor scheduling, defining APIs, data access, file references, task lifecycles, and failure behavior. Persisted schedules and execution states in the database and supported manual triggers, batches, and history, selecting aggregate or WAV inputs by data availability. For multi-worker deployment, compared a dedicated scheduler container with in-worker scheduling plus a Redis job store, chose the latter, and added domain guards.</li>
+<li><strong>Data transport and retention decisions:</strong> Contributed to the MQTT/HTTP split of live previews, data backfill, and control, and to the feature/WAV/FFT retention trade-offs, with RabbitMQ message flows decided jointly with an engineering partner, supporting both routine monitoring and deeper analysis that needs original evidence.</li>
+<li><strong>Gateway ingestion contract:</strong> Owned the edge ingestion contract, consolidating seven upload endpoints into a session-bundle upload plus a control-plane heartbeat and defining the async queue, watermark, state machine, hash checks, cross-session deduplication, staging, and capacity limits; benchmarked, aligned decisions across teams, and handed service implementation to an engineering partner.</li>
+<li><strong>Threshold control loop:</strong> Designed and shipped the RUL recommendation → platform threshold service (state and history) → gateway threshold rollout loop with atomic three-table sync and five safety guards, keeping recommended, adopted, and deployed values in separate layers.</li>
+<li><strong>Gateway OTA service:</strong> Designed and delivered the platform-side OTA service (package registry and storage as a single source of truth, upload management, gateway version check and download, device tokens, soft delete/restore, and architecture filtering), implemented across backend and frontend and validated with a real large-package hash round-trip; firmware payloads and installers were out of scope.</li>
 </ul>
-<h4>Equipment Quality Inspection Solution Design and Delivery</h4>
+<h4>End-of-Line Quality Inspection Platform</h4>
 <ul>
-<li><strong>Requirements and solution concept:</strong> Lead developer responsible for the end-of-line inspection product. Used existing sensors and requirements across equipment models to lead product and system development, from measurement planning and reference comparison to decisions and deviation analysis.</li>
-<li><strong>Domain model and three-level UI:</strong> Defined plan → work order → test item relationships, organizing operations through plan lists, work-order workflows, and test-item dashboards. Specified stages and measurement points so one sensor fixture could support traceable unit-by-unit inspection.</li>
-<li><strong>Quality decision algorithms and experiments:</strong> Led the design of references, feature comparisons, and thresholds. Compared measurements by equipment model, stage, and point to support pass, fail, or indeterminate outcomes. Preserved reasons such as missing readings or insufficient reference data.</li>
-<li><strong>Deviation analysis:</strong> Designed a path from an overall result to stage, measurement-point, and feature differences, helping users locate departures from a reference. Feature deviations are not treated as confirmed fault root causes.</li>
-<li><strong>Operator and measurement safeguards:</strong> Reduced 5–6-level navigation and circular transitions, integrated reports, review, and reference management, and added focused actions, keyboard controls, status cues, and sensor reminders. Separated installation confirmation from measurement, using sensor IDs and position diagrams to prevent incorrect pairings; DQA provided positive qualitative feedback.</li>
-<li><strong>Field adoption and training:</strong> Demonstrated the system and trained users on site in October 2026, feeding customer feedback back into development.</li>
-<li><strong>Delivery and acceptance:</strong> Led test releases, user manuals, QA handoffs, and field delivery. Phase 2 software functionality acceptance is complete.</li>
-<li><strong>Phase 3 QC research (in progress):</strong> The Phase 3 field release added AI-assisted per-point labeling and recommended decision parameters. Classification performance is being evaluated on field samples. Operators can preview, confirm or adjust suggested labels and decision parameters.</li>
+<li><strong>Requirements and product concept:</strong> Led the product end to end, using existing sensors to meet multi-model inspection needs, from measurement planning and reference comparison to decisions and deviation analysis, and owned full-stack specs, architecture, UI/UX, and acceptance.</li>
+<li><strong>Customer liaison and release planning:</strong> Served as the customer's project contact, ran or walked through requirement meetings item by item, and froze 17 items as the Phase 2 acceptance scope; scheduled customer feedback into specific releases and explained trade-offs (for example, deferring a request that affected system design and extensibility while the existing baseline stayed in use); after the Phase 3 analysis, moved acceptance to system decisions with a defined recording protocol. Delivered 10 on-site updates from October to December 2026.</li>
+<li><strong>Three-level domain model and core views:</strong> Defined plan → work order → unit under test (UUT) relationships, organizing operations through plan lists, work-order workflows, and UUT dashboards. Specified stages and measurement points so one sensor fixture could support traceable unit-by-unit inspection.</li>
+<li><strong>Quality decision algorithms and experiments:</strong> Led the design of references, feature comparisons, and thresholds. Compared measurements by equipment model, stage, and point to support pass, fail, or indeterminate outcomes. Preserved reasons such as missing readings or insufficient reference data, and designed deviation analysis from the overall result down to stage, point, and feature; deviations are not treated as root causes.</li>
+<li><strong>Operator UX and measurement safeguards:</strong> Designed the screens myself from 10 specifications and a mock-first prototype, with ~9 rounds and ~50 hands-on UI/UX corrections in 38 days, flattening a first version with 5–6 navigation levels and inconsistent navigation paths into three core views (plan list, work order, UUT dashboard); integrated reports, review, and reference management, and added focused actions, keyboard controls, status cues, and sensor reminders. Separated installation checks from measurement, using sensor IDs and position diagrams to prevent incorrect pairings; QA (DQA) gave positive qualitative feedback.</li>
+<li><strong>Field adoption and acceptance:</strong> Demonstrated the system and trained users on site in October 2026, feeding customer feedback back into development; Phase 2 software passed acceptance; Phase 3 per-point decisions are implemented and go into QC acceptance with the December 2026 field release.</li>
+<li><strong>Phase 3 quality-decision research (development set):</strong> Designed the experiments and reviewed conclusions while AI agents ran 50+ experiments on 31 usable labeled field recordings (3 unusable ones excluded), showing that the existing decision logic was driven by sensor orientation and operating mode, which caused conforming units on every machine to be judged NG. Rotation-event and mechanism-specific impact features separated one fault type; the other was not separable by any feature with the current data because fault effects were smaller than unit-to-unit variation, placing the limit on recording conditions and sample size rather than model choice. An additional ML method did not separate more fault types. Thresholds were set on the same data and await validation on new QC data.</li>
+<li><strong>Decision redesign and rollout:</strong> Based on these findings, defined the recording protocol (continuous manual operation, conforming units per model) and acceptance structure, switched acceptance to system decisions with impact features from a specific mechanism as the primary threshold, and owned integration and decisions; core features including per-point labeling, impact features, automatic threshold application, and AI-assisted labeling are implemented and shipped to site in December; QC acceptance pending.</li>
 </ul>
 <h4>Industrial Analysis, Model Validation, and Diagnostic Reporting</h4>
 <ul>
-<li><strong>Partial discharge metrics and experiments:</strong> Traced phase-resolved partial discharge (PRPD) metrics to raw waveforms and distinguished sample-point counts from discharge events. Compared time-window methods and usable waveform coverage to assess what the resulting metrics could support.</li>
-<li><strong>RUL assumptions and experiments:</strong> Identified test constants treated as observations, rejected the resulting conclusion, and required multi-parameter, multi-curve, and forward/reverse ablations. Connected research notebooks to product code to check rapid-degradation misses, healthy-series false alarms, and implementation differences.</li>
-<li><strong>Diagnostic and output rules:</strong> Integrated preprocessing, valid operating segments, fault classification, ISO severity, RUL, and reporting while distinguishing fault type, severity, and remaining time. Reviewed sampling, coverage, selection bias, and denominators; degraded outputs when data was insufficient and retained analytical evidence. Field lifetime ground truth and confidence calibration remain to be established.</li>
-<li><strong>Report-service integration:</strong> Lead analytical methods, report structure, and quality criteria. Turned field reports into reusable workflows, using LangChain and LangGraph prototypes to validate node contracts, device isolation, partial regeneration, and fallbacks before integrating reporting with platform dispatch, DOCX reports, and downloads. Analysis nodes produce values and classifications; LLMs generate explanations.</li>
-<li><strong>Model-service validation:</strong> Validated vLLM chat, embedding, and tool-calling endpoints, checking connectivity, functionality, and semantic results to inform service integration.</li>
+<li><strong>Partial discharge metrics and experiments:</strong> Traced a partial discharge (PD) metric, analyzed as phase-resolved (PRPD) patterns, back to raw waveforms and showed it reflected sample density rather than discharge events, so an invalid "discharge rate" feature was not productized. Compared time-window methods and usable waveform coverage to define what the metrics could support.</li>
+<li><strong>RUL assumptions and experiments:</strong> Reviewing an AI-agent-generated RUL analysis, identified test constants treated as observations, withdrew the conclusion, and made multi-parameter, multi-curve, and forward/reverse ablations a validation gate. Connected research notebooks to product code to check rapid-degradation misses, healthy-series false alarms, and implementation differences.</li>
+<li><strong>Diagnostic and output rules:</strong> Integrated preprocessing, operating-state detection, fault classification, ISO vibration-severity zoning, RUL, and reporting while distinguishing fault type, severity, and remaining time. Reviewed sampling, coverage, selection bias, and denominators; returned ranges or "unavailable" when data was insufficient and retained analytical evidence. Field ground truth and confidence calibration remain open.</li>
+<li><strong>Vibration report pipeline:</strong> Built a configuration-driven, modular vibration-analysis report pipeline with AI-assisted report generation and quality checks, making the next engagement reproducible; rerunning the first engagement matched the delivered numbers.</li>
+<li><strong>Report-service integration:</strong> Led analytical methods, report structure, and quality criteria. Turned field reports into reusable workflows, using LangChain and LangGraph prototypes to validate node contracts, device isolation, and fallbacks before integrating the reporting service into platform analysis jobs so users can generate and download diagnostic reports. Analysis nodes produced values and classifications; LLMs generated explanations.</li>
+<li><strong>Model-service validation:</strong> Validated vLLM chat, embedding, and tool-calling endpoints with connectivity, capability, and semantic health checks that catch services that are up but lack the needed capability, informing service integration.</li>
+<li><strong>RAG knowledge assistant:</strong> Co-designed the company's RAG assistant: role gates, audience gates (untagged content treated as internal), and sanitized rewrites of external content.</li>
 </ul>
 <h4>AI-Assisted Engineering and Release Delivery</h4>
 <ul>
-<li><strong>Requirements and quality control:</strong> Established separate AI leads for the product and its projects. Product leads maintain context across releases. Project leads coordinate specifications, implementation and verification. Shared files preserve decisions and status for handoffs. I set acceptance criteria and own release review.</li>
-<li><strong>Regression and human review:</strong> Established daily functional regression and issue tracking so changes made by AI agents on isolated branches went to human review. Found cases where issue status and verification disagreed, made verification results a closure criterion, and converted recurring problems into rules and tests.</li>
-<li><strong>Installation, updates, and rollback:</strong> Integrated Docker and offline packages, cross-architecture installation, version information, and platform updates and rollback. Separated update execution from platform downtime risk and added prechecks, progress, failure signals, and recovery procedures; incorporated issues observed on physical equipment into schema, storage, and restart checks.</li>
-<li><strong>Release validation and delivery:</strong> Cross-checked issue records, code merge status, and demo builds to distinguish changes pending merge, ready for retest, and accepted. Verified clean installs and checked fields, time zones, and continuity during data migration.</li>
+<li><strong>Multi-agent AI system:</strong> Built a multi-agent system with specialized agents (research, documentation, deployment and release audit) and two agent teams for delivery review (including red-teaming) and technical research. Versioned commands automate daily task tracking, Redmine/Jira sync, QA, and weekly reports. I analyze token and model usage weekly as input for adjusting task routing, and designed tool sharing with data isolation across company and personal instances.</li>
+<li><strong>Requirements and quality control:</strong> Owned product trade-offs, domain judgment, work decomposition, and validation criteria. Established traceable requirements, analysis, decisions, issues, tests, and versions, providing AI agents with persistent context and tools for parallel work on isolated branches.</li>
+<li><strong>Regression and human review:</strong> Established daily functional regression and issue tracking so changes made by AI agents on isolated branches go to human review; made verification results the closure criterion and turned recurring problems into rules and tests.</li>
+<li><strong>Installation and migration safeguards:</strong> Integrated Docker and offline packages, cross-architecture installation, version information, and install-state traceability, with failure signals. Built migration gates with write quiescing, schema and constraint checks, and rollback.</li>
+<li><strong>Release owner:</strong> From October to December 2026, led dozens of external releases across the product line, customer builds, and gateway (one official release and 10 on-site customer updates), deciding scope, deferrals, and the next patch scope; sent the official release notice with release notes, an update deck, and a customer manual. Before release, cross-checked issue records, merge status, and demo builds to separate changes pending merge, ready for retest, and accepted, and verified clean installs.</li>
 </ul>
 <h4>Field Analysis and Cross-Functional Collaboration</h4>
 <ul>
-<li><strong>Partial-discharge analysis:</strong> Established a repeatable procedure for handing over data with field application engineering and quality teams where no standard procedure existed. Aligned sensor configuration, data formats, event scope, and handoff responsibilities, then used event-specific waveforms, batch analysis, PRPD plots, and human review to retain traceable evidence.</li>
-<li><strong>Motor and pump analysis:</strong> Tested field observations using valid operating intervals, minute-level medians, nonparametric tests, multiple-comparison corrections, and effect sizes. Delivered the analysis and explained which differences the evidence supported and which still required operating data such as speed or flow.</li>
-<li><strong>Legacy analysis reconstruction:</strong> Reconstructed traceable ADC-to-g, FFT, SNR, cutting-point, and frequency-domain workflows from historical code, notebooks, and reports. Delivered executables and manuals while protecting company algorithm IP.</li>
-<li><strong>Research collaboration and technical proposals:</strong> Designed research topics, materials, and starter notebooks for an intern, reviewing data assumptions and direction through weekly reports. Also owned technical documentation for my company, consolidation of document revisions, and cross-company interfaces and checkpoints for a smart-city edge-platform proposal. Completed the proposal materials and handoff, and the work concluded at the proposal stage.</li>
+<li><strong>Partial-discharge analysis:</strong> Established a repeatable data-handoff specification with field application engineering and quality teams where no standard procedure existed. Aligned the configuration of 20 machines and 90 sensors, data formats, event scope, and handoff responsibilities, then used event-specific waveforms, batch analysis, PRPD plots, and human review to retain traceable evidence.</li>
+<li><strong>Motor and pump statistical inference:</strong> For ~1.2M second-level records over 15 operating days, used valid operating intervals and minute-level medians to reduce autocorrelation, then Kruskal–Wallis, Holm-corrected Mann–Whitney tests, and effect sizes (ε², Cliff's δ) to test field observations. Delivered the analysis and explained which differences the evidence supported and which required speed or flow data.</li>
+<li><strong>Legacy analysis reconstruction:</strong> Reconstructed traceable ADC-to-g, FFT, and frequency-domain workflows from historical code, notebooks, and reports. Delivered packaged tools and manuals that let the team run the analyses without exposing proprietary algorithms.</li>
+<li><strong>Research collaboration and technical proposals:</strong> Designed research topics, materials, and starter notebooks for an intern, reviewing data assumptions and direction through weekly reports. Also owned company-side technical documents, version integration, and cross-company interfaces and checkpoints for a smart-city edge-platform proposal (draft stage).</li>
 </ul>
 </article>
-<article class="career-entry"><h3>Institute of Sociology, Academia Sinica | Part-time Data Science Intern | Taipei, Taiwan | 2019–2020</h3>
-<p>Worked part-time while studying, about one day per week for approximately one year.</p>
+<article class="career-entry"><h3>Institute of Sociology, Academia Sinica | Part-time Data Science Intern | Taipei | 2019–2020</h3>
+<p>Part-time during studies (summer + one semester), about one day per week.</p>
 <ul>
-<li>Built field-survey routing and cost-estimation workflows from sampled addresses, pairwise and fallback distances, and survey-area grouping. Used OR-Tools TSP and Folium to support routes, dispersion allowances, and budget estimates.</li>
-<li>Used Python, Selenium, multiprocessing, and Tor multi-port routing for distance collection, GIS maps, and analytical outputs.</li>
+<li>Built field-survey routing and cost-estimation workflows from sampled addresses, pairwise and fallback distances, and survey-area grouping, using OR-Tools TSP and Folium for routes, allowances, and budgets; collected distances with Python, Selenium, multiprocessing, and Tor multi-port routing.</li>
 </ul>
 </article>
 </div></section>
@@ -97,90 +104,56 @@
 <ul>
 <li>Predicted 3D chromatin interactions and CTCF loops from DNA sequences using multi-scale CNN and Inception architectures to examine signals at different receptive fields.</li>
 <li>Independently led problem decomposition, model and data pipelines, experiment design and execution, ablations, cross-dataset evaluation, explainability, thesis writing, and reproducible code organization.</li>
-<li>Used BaseCNN comparisons, sequence lengths, and ablation configurations to examine design choices. Retained DeepLIFT, ChINN, and DNABERT2 comparison entry points and shared data splits, distinguishing completed experiments from configurations awaiting reproduction.</li>
+<li>Used BaseCNN comparisons, sequence lengths, and ablation configurations to examine design choices, and organized reproducible experiment settings and shared data splits.</li>
 <li>Examined dataset, positional, and resolution differences as generalization conditions and identified cross-cell-type limitations; adapted parts of positive/negative preprocessing from ChINN.</li>
-</ul>
-</article>
-<article class="career-entry"><h3>Financial-Text Sentiment Analysis | TCSE Research, 2020</h3>
-<ul>
-<li>Studied stock-article sentiment using a Hierarchical Attention Network and sentiment lexicons. Supported by Taiwan’s Ministry of Science and Technology (MOST) through its Undergraduate Student Research Program. The research led to a TCSE publication.</li>
-<li>Owned problem definition, data processing, model development, and experiments; coauthored the paper.</li>
-<li>Progressed from initial model changes to data and parameter comparisons, using recorded conditions and experimental results to support model selection.</li>
-</ul>
-</article>
-<article class="career-entry"><h3>Dynamic Embedding for Passenger-Flow Estimation | IIAI AAI Research, 2021</h3>
-<ul>
-<li>Owned method design, data processing, model development, and experiments, exploring dynamic embedding for passenger-flow estimation.</li>
-<li>Used data and parameter comparisons to examine model choices; coauthored the research, which received an IIAI AAI Competitive Paper Award.</li>
-</ul>
-</article>
-<article class="career-entry"><h3>Research Experiment Practices | 2020–2024</h3>
-<ul>
-<li>Used Shell to coordinate parallel experiments under limited GPU resources, including two parameter configurations on one GPU with separate logs and checkpoints.</li>
-<li>Saved preprocessed data as H5, used early stopping, and sampled three parameter values to inspect the curve before adjusting the search.</li>
-<li>Developed these practices across financial-text analysis, passenger-flow estimation, PropGMAN, and MCIENet, expanding ablation design and cross-dataset evaluation in MCIENet.</li>
-</ul>
-</article>
-<article class="career-entry"><h3>Dynamic Traffic Network Representation | KBS Collaborative Research, 2024</h3>
-<ul>
-<li>Coauthored research on dynamic traffic networks and passenger-flow prediction, providing code and technical support.</li>
 </ul>
 </article>
 <article class="career-entry"><h3>Horus Human Identification System | Undergraduate Capstone, 2020</h3>
 <ul>
-<li>The team combined multi-object tracking, person re-identification, and face recognition into a multi-camera tracking and identification system.</li>
+<li>The team combined multi-object tracking, person re-identification, and face recognition into a multi-camera tracking and identification system and won first place in Soochow University's undergraduate capstone competition.</li>
 <li>Owned ReID feature integration, folder sampling and matching, cosine similarity, dual-threshold decisions, and tracking-record queues, using the third-party FastReID base model within the team system.</li>
-<li>The team won first place in Soochow University's undergraduate capstone competition.</li>
 </ul>
 </article>
 <article class="career-entry"><h3>PropGMAN Asset Activation | Team Project, 2022</h3>
 <ul>
-<li>A three-person team used property-transaction records for spatiotemporal modeling of regional land prices and transaction volumes to support asset-activation analysis.</li>
-<li>Proposed the direction, led team coordination, and owned model implementation, experiments, and the final presentation. Built on an existing third-party GMAN implementation and retained data preparation, model settings, results, and reproduction instructions. The team received a Creative Award in the AI for Asset Activation Innovation Contest.</li>
+<li>A three-person team applied a GMAN spatiotemporal model to support asset-activation analysis; I proposed the direction, led team coordination, and owned model implementation, experiments, and the final presentation. Built on an existing third-party GMAN implementation and retained data preparation, model settings, results, and reproduction instructions. The team received a Creativity Award in the AI for Asset Activation Innovation Contest.</li>
 </ul>
 </article>
 </div></section>
-<section class="career-section" id="career-section-5" aria-labelledby="career-heading-5"><h2 id="career-heading-5">Additional Independent Projects</h2><div class="career-section-body">
-<article class="career-entry"><h3>Dynamic Bus Route and Schedule Planning</h3>
+<section class="career-section" id="career-section-5" aria-labelledby="career-heading-5"><h2 id="career-heading-5">Additional Projects</h2><div class="career-section-body">
 <ul>
-<li>Integrated tourism demand, Google Trends, Popular Times, attraction locations, and travel distances in eastern Taiwan. Built demand-allocation and distance-matrix workflows, explored OR-Tools TSP routes, and used Folium, Gantt, and Sankey views for routes, schedules, and demand flows.</li>
-<li>This exploratory independent project focused on demand modeling, route planning, and visualization, separate from Academia Sinica survey routing; its effect on bus operations has yet to be tested.</li>
-</ul>
-</article>
-</div></section>
-<section class="career-section" id="career-section-6" aria-labelledby="career-heading-6"><h2 id="career-heading-6">Additional Team Projects</h2><div class="career-section-body">
-<ul>
-<li><strong>Distributed Spark Crawler/Recovery, 2022:</strong> The team combined collection, missing-data detection, Spark-based imputation, a database, and dashboards to demonstrate recovery from collection failures. Owned the Spark cluster, GitHub collaboration, and demo video, and contributed system integration.</li>
+<li><strong>Tourism Demand Estimation and Bus Route Exploration (solo project), 2021:</strong> Using eastern Taiwan tourism as the setting, allocated monthly attraction visitor counts to weekday-by-hour demand with Google Popular Times proportions, built grouped distance matrices, planned routes with OR-Tools TSP, and visualized routes and hourly demand with Folium, Gantt charts, and Sankey diagrams.</li>
+<li><strong>Distributed Spark Crawler/Recovery, 2022:</strong> The team built a crawler failure-recovery system. Owned the Spark cluster, GitHub collaboration, and demo video, and contributed system integration.</li>
 <li><strong>Financial Recommendation and Automated Notifications (E.SUN Fugle), 2020:</strong> Proposed the topic and led team coordination. Owned Telegram chatbot architecture, implementation, and deployment, integrating teammates' modules into one entry point; also contributed recommendation-algorithm ideas. The team received an Excellence Award in a financial-programming course competition.</li>
-<li><strong>Taipei Disaster Resource Dashboard, 2025:</strong> Developed the disaster-prevention topic, defined specifications, and presented the proposal for a team analysis of resources around tourist attractions; the team reached the Taipei–New Taipei City Dashboard Hackathon finals.</li>
-<li><strong>TownPass | Team Finalist, 2026 City-Service Microservices Hackathon:</strong> Defined the concept, use cases and product specification and presented in the final round. The specification covered authorization, workflows, data permissions, APIs and acceptance criteria. In the demo, a delegate simulated submitting a single case after the applicant confirmed it.</li>
+<li><strong>Taipei–New Taipei Disaster Resource Analysis System, 2025:</strong> Developed the disaster-prevention topic, defined specifications, and presented the proposal for a team analysis of resources around tourist attractions; the team reached the Taipei–New Taipei City Dashboard Hackathon finals.</li>
+<li><strong>Tuo Ni Ban (delegated-application service) | Team Finalist, 2026 TownPass Microservices Hackathon:</strong> Defined the concept, use cases, and product specification and presented in the final round. The specification covered authorization, workflows, data permissions, APIs, and acceptance criteria.</li>
 </ul>
 </div></section>
-<section class="career-section" id="career-section-7" aria-labelledby="career-heading-7"><h2 id="career-heading-7">Research and Publications</h2><div class="career-section-body">
+<section class="career-section" id="career-section-6" aria-labelledby="career-heading-6"><h2 id="career-heading-6">Research and Publications</h2><div class="career-section-body">
 <ul>
-<li>Dynamic traffic network representation model for improving the prediction performance of passenger flow. <em>Knowledge-Based Systems</em>, 2024. Coauthor providing code and technical support.</li>
-<li>A Dynamic Embedding Method for Passenger Flow Estimation. IIAI AAI, 2021. Responsible for method design, data processing, model development, and experiments; Competitive Paper Award.</li>
-<li>Hierarchical Attention Network with Sentiment Lexicons for Stock Article Emotion Analysis. TCSE, 2020. Responsible for problem definition, data processing, modeling, and experiments; coauthored the paper. Research funded by Taiwan’s MOST Undergraduate Student Research Program.</li>
+<li>Dynamic traffic network representation model for improving the prediction performance of passenger flow. <em>Knowledge-Based Systems</em>, 2024. (Coauthor; code and technical support.)</li>
+<li>A Dynamic Embedding Method for Passenger Flow Estimation. IIAI AAI, 2021. (Owned method ideation, data processing, model development, and experiments; Competitive Paper Award.)</li>
+<li>Hierarchical Attention Network with Sentiment Lexicons for Stock Article Emotion Analysis. TCSE, 2020. (Owned problem definition, data processing, model development, and experiments; funded by Taiwan’s MOST Undergraduate Student Research Program.)</li>
 <li>MCIENet: Multi-scale CNN-based Information Extraction from DNA Sequences for 3D Chromatin Interactions Prediction. M.S. thesis, 2024.</li>
 </ul>
 </div></section>
-<section class="career-section" id="career-section-8" aria-labelledby="career-heading-8"><h2 id="career-heading-8">Education</h2><div class="career-section-body">
+<section class="career-section" id="career-section-7" aria-labelledby="career-heading-7"><h2 id="career-heading-7">Education</h2><div class="career-section-body">
 <ul>
 <li>National Chengchi University | M.S., Computer Science | Sep 2021–Sep 2024</li>
-<li>Soochow University | B.S., Data Science | Sep 2017–Jul 2021</li>
+<li>Soochow University | B.S., Big Data Management (department now renamed Data Science) | Sep 2017–Jul 2021</li>
 </ul>
 </div></section>
-<section class="career-section" id="career-section-9" aria-labelledby="career-heading-9"><h2 id="career-heading-9">Awards and Competition Results</h2><div class="career-section-body">
+<section class="career-section" id="career-section-8" aria-labelledby="career-heading-8"><h2 id="career-heading-8">Awards and Competition Results</h2><div class="career-section-body">
 <ul>
 <li>IIAI AAI Competitive Paper Award, 2021.</li>
-<li>Creative Award, AI for Asset Activation Innovation Contest, 2022.</li>
+<li>Creativity Award, AI for Asset Activation Innovation Contest, 2022.</li>
 <li>First Place, Soochow University Undergraduate Capstone, Horus, 2020.</li>
 <li>Excellence Award, Financial Programming Course Competition, 2020.</li>
 <li>Finalist, Taipei–New Taipei City Dashboard Hackathon, 2025.</li>
-<li>Team Finalist, 2026 City-Service Microservices Hackathon, TownPass.</li>
+<li>Team Finalist, 2026 TownPass Microservices Hackathon, Tuo Ni Ban.</li>
 </ul>
 </div></section>
 </main>
-<footer><div class="wrap"><p>© 2026 Aaron Ho · 何彥南</p><a href="https://github.com/aaron1aaron2">GitHub</a></div></footer>
+<footer><div class="wrap"><p>© 2026 Aaron Ho · 何彥南</p><span><a href="https://github.com/aaron1aaron2">GitHub</a> · <a href="https://www.linkedin.com/in/yen-nan-ho-b642711a6/">LinkedIn</a></span></div></footer>
 </body>
 </html>

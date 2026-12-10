@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="252" viewBox="0 0 960 252" role="img" xml:lang="zh-Hant" lang="zh-Hant" aria-labelledby="passenger-flow-2021-method-zh-Hant-title passenger-flow-2021-method-zh-Hant-desc" data-export="passenger-flow-2021-method-zh-Hant" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="passenger-flow-2021-method-zh-Hant-title">時段相依車站表示與客流估計</title>
+<desc id="passenger-flow-2021-method-zh-Hant-desc">車站距離與依時段的歷史流量一起進行車站關係預訓練，得到同一車站隨時段改變的表示，再用於下游客流估計，並比較不同鄰站與表示條件。</desc>
+<defs><marker id="passenger-flow-2021-method-zh-Hant-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="passenger-flow-2021-method-zh-Hant-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="passenger-flow-2021-method-zh-Hant-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="passenger-flow-2021-method-zh-Hant-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
+<rect width="960" height="252" fill="#fffdf8"/>
+<g></g>
+<g></g>
+<g><path d="M176,64 L213,64" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#passenger-flow-2021-method-zh-Hant-arrow)"/>
+<path d="M176,152 L213,152" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#passenger-flow-2021-method-zh-Hant-arrow)"/>
+<path d="M366,108 L403,108" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#passenger-flow-2021-method-zh-Hant-arrow)"/>
+<path d="M556,108 L593,108" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#passenger-flow-2021-method-zh-Hant-arrow)"/>
+<path d="M746,108 L783,108" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#passenger-flow-2021-method-zh-Hant-arrow)"/></g>
+<g></g>
+<g><rect x="24" y="32" width="152" height="64" rx="6" fill="#fffdf8"/><rect x="24" y="32" width="152" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="100" y="59" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">車站距離</text><text x="100" y="81" fill="#58615c" font-size="12" text-anchor="middle">站與站之間</text>
+<rect x="24" y="120" width="152" height="64" rx="6" fill="#fffdf8"/><rect x="24" y="120" width="152" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="100" y="147" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">歷史流量</text><text x="100" y="169" fill="#58615c" font-size="12" text-anchor="middle">依時段</text>
+<rect x="214" y="32" width="152" height="152" rx="6" fill="#fffdf8"/><rect x="214" y="32" width="152" height="152" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="290" y="95" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">車站關係預訓練</text><text x="290" y="117" fill="#58615c" font-size="12" text-anchor="middle">以 <tspan font-family="ui-monospace,'Cascadia Mono',Consolas,monospace">BERT</tspan> 預訓練</text><text x="290" y="133" fill="#58615c" font-size="12" text-anchor="middle">結合距離與流量</text>
+<rect x="404" y="64" width="152" height="88" rx="6" fill="#fffdf8"/><rect x="404" y="64" width="152" height="88" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/><text x="480" y="95" fill="#155b55" font-size="16" font-weight="600" text-anchor="middle">時段車站表示</text><text x="480" y="117" fill="#242b29" font-size="12" text-anchor="middle">同一車站</text><text x="480" y="133" fill="#242b29" font-size="12" text-anchor="middle">隨時段改變</text>
+<rect x="594" y="68" width="152" height="80" rx="6" fill="#fffdf8"/><rect x="594" y="68" width="152" height="80" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="670" y="103" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">下游客流估計</text><text x="670" y="125" fill="#58615c" font-size="12" text-anchor="middle">接入估計模型</text>
+<rect x="784" y="68" width="152" height="80" rx="6" fill="#fffdf8"/><rect x="784" y="68" width="152" height="80" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="860" y="95" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">條件比較</text><text x="860" y="117" fill="#58615c" font-size="12" text-anchor="middle">鄰站與表示條件</text><text x="860" y="133" fill="#58615c" font-size="12" text-anchor="middle">保存各組設定</text></g>
+<g><line x1="24" y1="208" x2="936" y2="208" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="24" y1="232" x2="52" y2="232" stroke="#58615c" stroke-width="1.4" marker-end="url(#passenger-flow-2021-method-zh-Hant-arrow)"/>
+<text x="62" y="236" fill="#58615c" font-size="12">資料流</text>
+<rect x="126" y="223" width="24" height="16" rx="3" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/>
+<text x="158" y="236" fill="#58615c" font-size="12">焦點：隨時段改變的車站表示</text></g>
+</svg>

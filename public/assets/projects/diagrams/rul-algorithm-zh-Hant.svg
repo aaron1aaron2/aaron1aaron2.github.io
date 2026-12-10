@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="516" viewBox="0 0 960 516" role="img" xml:lang="zh-Hant" lang="zh-Hant" aria-labelledby="rul-algorithm-zh-Hant-title rul-algorithm-zh-Hant-desc" data-export="rul-algorithm-zh-Hant" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="rul-algorithm-zh-Hant-title">RUL 演算法流程</title>
+<desc id="rul-algorithm-zh-Hant-desc">振動特徵序列逐軸擬合劣化趨勢，取最受限的軸對照 ISO 門檻外推剩餘時間並評估信心與穩定性；引擎原始輸出完整保存到歷史，顯示層另做範圍限制與警示，品質門檻以快速劣化與健康序列兩類資料回歸檢驗引擎。</desc>
+<defs><marker id="rul-algorithm-zh-Hant-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="rul-algorithm-zh-Hant-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="rul-algorithm-zh-Hant-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="rul-algorithm-zh-Hant-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
+<rect width="960" height="516" fill="#fffdf8"/>
+<g><rect x="204" y="32" width="736" height="144" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="216" y="52" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">RUL 引擎</text></g>
+<g></g>
+<g><path d="M188,112 L219,112" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#rul-algorithm-zh-Hant-arrow)"/>
+<path d="M372,112 L403,112" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#rul-algorithm-zh-Hant-arrow)"/>
+<path d="M556,112 L587,112" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#rul-algorithm-zh-Hant-arrow)"/>
+<path d="M740,112 L771,112" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#rul-algorithm-zh-Hant-arrow)"/>
+<path d="M848,152 L848,255" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#rul-algorithm-zh-Hant-arrow)"/>
+<path d="M772,292 L557,292" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#rul-algorithm-zh-Hant-arrow)"/>
+<path d="M848,328 L848,375" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#rul-algorithm-zh-Hant-arrow)"/>
+<path d="M296,256 L296,177" fill="none" stroke="#58615c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#rul-algorithm-zh-Hant-arrow)"/></g>
+<g><rect x="854" y="216" width="32" height="16" rx="2" fill="#fffdf8"/><text x="858" y="228" fill="#58615c" font-size="12" font-weight="500" text-anchor="start">輸出</text>
+<rect x="630" y="270" width="68" height="16" rx="2" fill="#fffdf8"/><text x="664" y="282" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">顯示前處理</text>
+<rect x="854" y="344" width="56" height="16" rx="2" fill="#fffdf8"/><text x="858" y="356" fill="#58615c" font-size="12" font-weight="500" text-anchor="start">原值保存</text>
+<rect x="302" y="210" width="56" height="16" rx="2" fill="#fffdf8"/><text x="306" y="222" fill="#58615c" font-size="12" font-weight="500" text-anchor="start">回歸檢驗</text></g>
+<g><rect x="36" y="80" width="152" height="64" rx="32.0" fill="#fffdf8"/><rect x="36" y="80" width="152" height="64" rx="32.0" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="112" y="117" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">振動特徵序列</text>
+<rect x="220" y="72" width="152" height="80" rx="6" fill="#fffdf8"/><rect x="220" y="72" width="152" height="80" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="296" y="107" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">劣化趨勢擬合</text><text x="296" y="129" fill="#58615c" font-size="12" text-anchor="middle">逐軸</text>
+<rect x="404" y="72" width="152" height="80" rx="6" fill="#fffdf8"/><rect x="404" y="72" width="152" height="80" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="480" y="107" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">多軸瓶頸</text><text x="480" y="129" fill="#58615c" font-size="12" text-anchor="middle">取最受限的軸</text>
+<rect x="588" y="72" width="152" height="80" rx="6" fill="#fffdf8"/><rect x="588" y="72" width="152" height="80" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="664" y="107" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">ISO 門檻外推</text><text x="664" y="129" fill="#58615c" font-size="12" text-anchor="middle">推估剩餘時間</text>
+<rect x="772" y="72" width="152" height="80" rx="6" fill="#fffdf8"/><rect x="772" y="72" width="152" height="80" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="848" y="107" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">信心與穩定性</text><text x="848" y="129" fill="#58615c" font-size="12" text-anchor="middle">估計附可信度</text>
+<rect x="772" y="256" width="152" height="72" rx="6" fill="#fffdf8"/><rect x="772" y="256" width="152" height="72" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/><text x="848" y="287" fill="#155b55" font-size="16" font-weight="600" text-anchor="middle">引擎原始輸出</text><text x="848" y="309" fill="#242b29" font-size="12" text-anchor="middle">不被顯示調整覆寫</text>
+<rect x="404" y="256" width="152" height="72" rx="6" fill="#fffdf8"/><rect x="404" y="256" width="152" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="480" y="287" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">顯示層</text><text x="480" y="309" fill="#58615c" font-size="12" text-anchor="middle">範圍限制・警示</text>
+<rect x="772" y="376" width="152" height="64" rx="6" fill="#fffdf8"/><rect x="772" y="376" width="152" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="848" y="403" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">歷史紀錄</text><text x="848" y="425" fill="#58615c" font-size="12" text-anchor="middle">完整序列與結果</text>
+<rect x="36" y="256" width="320" height="88" rx="6" fill="#fffdf8"/><rect x="36" y="256" width="320" height="88" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="196" y="287" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">品質門檻</text><text x="196" y="309" fill="#58615c" font-size="12" text-anchor="middle">快速劣化不可漏報・健康序列不可誤報</text><text x="196" y="325" fill="#58615c" font-size="12" text-anchor="middle">研究 notebook 直接呼叫實作函式</text></g>
+<g><line x1="24" y1="468" x2="936" y2="468" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="24" y1="492" x2="52" y2="492" stroke="#58615c" stroke-width="1.4" marker-end="url(#rul-algorithm-zh-Hant-arrow)"/>
+<text x="62" y="496" fill="#58615c" font-size="12">資料流</text>
+<line x1="126" y1="492" x2="154" y2="492" stroke="#58615c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#rul-algorithm-zh-Hant-arrow)"/>
+<text x="164" y="496" fill="#58615c" font-size="12">檢驗</text>
+<rect x="216" y="483" width="24" height="16" rx="3" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/>
+<text x="248" y="496" fill="#58615c" font-size="12">焦點：原始輸出與顯示分開</text></g>
+</svg>

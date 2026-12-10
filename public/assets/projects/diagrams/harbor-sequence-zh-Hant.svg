@@ -1,7 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="388" viewBox="0 0 720 388" role="img" xml:lang="zh-Hant" aria-labelledby="harbor-sequence-zh-Hant-title harbor-sequence-zh-Hant-desc">
-<title id="harbor-sequence-zh-Hant-title">關鍵互動時序</title>
-<desc id="harbor-sequence-zh-Hant-desc">操作員 → 平台 — 啟動分析任務 / 平台 → 分析服務 — 傳遞資料與任務 / 分析服務 → 平台 — 回寫狀態與輸出 / 平台 → 操作員 — 顯示結果與覆蓋</desc>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#58615c"/></marker><marker id="accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#155b55"/></marker></defs>
-<rect x="0" y="0" width="720" height="388" rx="0" fill="#fffdf8" stroke="none"/>
-<g font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, Segoe UI, sans-serif"><line x1="128" y1="80" x2="128" y2="368" stroke="#cfd4cc" stroke-dasharray="4 5"/><line x1="360" y1="80" x2="360" y2="368" stroke="#cfd4cc" stroke-dasharray="4 5"/><line x1="592" y1="80" x2="592" y2="368" stroke="#cfd4cc" stroke-dasharray="4 5"/><line x1="128" y1="136" x2="360" y2="136" stroke="#58615c" stroke-width="1.6" marker-end="url(#arrow)"/><text text-anchor="middle" dominant-baseline="central" fill="#242b29" font-size="18" font-weight="650"><tspan x="244.0" y="113">啟動分析任務</tspan></text><line x1="360" y1="204" x2="592" y2="204" stroke="#155b55" stroke-width="1.6" marker-end="url(#accent)"/><text text-anchor="middle" dominant-baseline="central" fill="#155b55" font-size="18" font-weight="650"><tspan x="476.0" y="181">傳遞資料與任務</tspan></text><line x1="592" y1="272" x2="360" y2="272" stroke="#58615c" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="5 4"/><text text-anchor="middle" dominant-baseline="central" fill="#242b29" font-size="18" font-weight="650"><tspan x="476.0" y="249">回寫狀態與輸出</tspan></text><line x1="360" y1="340" x2="128" y2="340" stroke="#58615c" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="5 4"/><text text-anchor="middle" dominant-baseline="central" fill="#242b29" font-size="18" font-weight="650"><tspan x="244.0" y="317">顯示結果與覆蓋</tspan></text><rect x="24" y="20" width="208" height="60" rx="6" fill="#fffdf8" stroke="#cfd4cc"/><text text-anchor="middle" dominant-baseline="central" fill="#242b29" font-size="21" font-weight="650"><tspan x="128.0" y="50">操作員</tspan></text><rect x="256" y="20" width="208" height="60" rx="6" fill="#fffdf8" stroke="#cfd4cc"/><text text-anchor="middle" dominant-baseline="central" fill="#242b29" font-size="21" font-weight="650"><tspan x="360.0" y="50">平台</tspan></text><rect x="488" y="20" width="208" height="60" rx="6" fill="#fffdf8" stroke="#cfd4cc"/><text text-anchor="middle" dominant-baseline="central" fill="#242b29" font-size="21" font-weight="650"><tspan x="592.0" y="50">分析服務</tspan></text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="644" viewBox="0 0 960 644" role="img" xml:lang="zh-Hant" lang="zh-Hant" aria-labelledby="harbor-sequence-zh-Hant-title harbor-sequence-zh-Hant-desc" data-export="harbor-sequence-zh-Hant" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="harbor-sequence-zh-Hant-title">分析任務時序</title>
+<desc id="harbor-sequence-zh-Hant-desc">操作員或排程建立任務後，平台工作流登記任務；原始波形就緒時以檔案參照派工走波形路徑，否則等待或改用 10 分鐘彙整資料；分析服務寫回產物並非同步回呼，平台更新任務狀態與資料涵蓋後供查詢。</desc>
+<defs><marker id="harbor-sequence-zh-Hant-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="harbor-sequence-zh-Hant-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="harbor-sequence-zh-Hant-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="harbor-sequence-zh-Hant-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
+<rect width="960" height="644" fill="#fffdf8"/>
+<g><rect x="296" y="192" width="584" height="204" rx="4" fill="none" stroke="#858e87" stroke-width="1"/>
+<path d="M296,214 H340 L348,206 V192" fill="#f6f4ee" stroke="#858e87" stroke-width="1"/>
+<text x="304" y="208" fill="#58615c" font-size="12" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace">alt</text>
+<text x="376" y="212" fill="#58615c" font-size="12" font-weight="600" text-anchor="start">[原始波形已就緒]</text>
+<line x1="304" y1="304" x2="872" y2="304" stroke="#858e87" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="376" y="326" fill="#58615c" font-size="12" font-weight="600" text-anchor="start">[未就緒：等待，</text>
+<text x="376" y="342" fill="#58615c" font-size="12" font-weight="600" text-anchor="start">或改用 10 分鐘彙整資料]</text></g>
+<g><line x1="120" y1="72" x2="120" y2="588" stroke="#858e87" stroke-width="1" stroke-dasharray="3,4"/>
+<line x1="360" y1="72" x2="360" y2="588" stroke="#858e87" stroke-width="1" stroke-dasharray="3,4"/>
+<line x1="600" y1="72" x2="600" y2="588" stroke="#858e87" stroke-width="1" stroke-dasharray="3,4"/>
+<line x1="840" y1="72" x2="840" y2="588" stroke="#858e87" stroke-width="1" stroke-dasharray="3,4"/>
+<rect x="356" y="100" width="8" height="472" fill="#f6f4ee" stroke="#58615c" stroke-width="0.8"/>
+<rect x="596" y="236" width="8" height="236" fill="#f6f4ee" stroke="#58615c" stroke-width="0.8"/></g>
+<g><path d="M120,116 L355,116" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#harbor-sequence-zh-Hant-arrow)"/>
+<path d="M364,140 L392,140 Q400,140 400,148 L400,152 Q400,160 392,160 L365,160" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#harbor-sequence-zh-Hant-arrow)"/>
+<path d="M364,248 L595,248" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#harbor-sequence-zh-Hant-arrow)"/>
+<path d="M604,284 L839,284" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#harbor-sequence-zh-Hant-arrow)"/>
+<path d="M364,376 L595,376" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#harbor-sequence-zh-Hant-arrow)"/>
+<path d="M604,428 L839,428" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#harbor-sequence-zh-Hant-arrow)"/>
+<path d="M596,464 L365,464" fill="none" stroke="#58615c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#harbor-sequence-zh-Hant-arrow)"/>
+<path d="M364,492 L392,492 Q400,492 400,500 L400,504 Q400,512 392,512 L365,512" fill="none" stroke="#155b55" stroke-width="1.4" marker-end="url(#harbor-sequence-zh-Hant-arrow-accent)"/>
+<path d="M356,564 L121,564" fill="none" stroke="#58615c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#harbor-sequence-zh-Hant-arrow)"/></g>
+<g><rect x="200" y="94" width="80" height="16" rx="2" fill="#fffdf8"/><text x="240" y="106" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">建立分析任務</text>
+<rect x="406" y="143" width="116" height="16" rx="2" fill="#fffdf8"/><text x="410" y="155" fill="#58615c" font-size="12" font-weight="500" text-anchor="start">登記任務・冪等檢查</text>
+<rect x="434" y="226" width="92" height="16" rx="2" fill="#fffdf8"/><text x="480" y="238" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">派工：波形路徑</text>
+<rect x="661.04" y="262" width="117.92" height="16" rx="2" fill="#fffdf8"/><text x="720" y="274" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">依檔案參照讀取 <tspan font-family="ui-monospace,'Cascadia Mono',Consolas,monospace">WAV</tspan></text>
+<rect x="422" y="354" width="116" height="16" rx="2" fill="#fffdf8"/><text x="480" y="366" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">派工：彙整資料路徑</text>
+<rect x="632.84" y="406" width="174.32" height="16" rx="2" fill="#fffdf8"/><text x="720" y="418" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">寫回產物（<tspan font-family="ui-monospace,'Cascadia Mono',Consolas,monospace">FFT</tspan>・圖表・報告）</text>
+<rect x="416" y="442" width="128" height="16" rx="2" fill="#fffdf8"/><text x="480" y="454" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">非同步回呼・產物參照</text>
+<rect x="406" y="495" width="140" height="16" rx="2" fill="#fffdf8"/><text x="410" y="507" fill="#58615c" font-size="12" font-weight="500" text-anchor="start">更新任務狀態與資料涵蓋</text>
+<rect x="188" y="542" width="104" height="16" rx="2" fill="#fffdf8"/><text x="240" y="554" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">狀態與結果可查詢</text></g>
+<g><rect x="20" y="16" width="200" height="56" rx="6" fill="#fffdf8"/><rect x="20" y="16" width="200" height="56" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="120" y="49" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">操作員或排程</text>
+<rect x="260" y="16" width="200" height="56" rx="6" fill="#fffdf8"/><rect x="260" y="16" width="200" height="56" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="360" y="49" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">平台工作流</text>
+<rect x="500" y="16" width="200" height="56" rx="6" fill="#fffdf8"/><rect x="500" y="16" width="200" height="56" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="600" y="49" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">工作佇列與分析服務</text>
+<rect x="740" y="16" width="200" height="56" rx="6" fill="#fffdf8"/><rect x="740" y="16" width="200" height="56" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="840" y="49" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">檔案儲存</text></g>
+<g><line x1="24" y1="600" x2="936" y2="600" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="24" y1="624" x2="52" y2="624" stroke="#58615c" stroke-width="1.4" marker-end="url(#harbor-sequence-zh-Hant-arrow)"/>
+<text x="62" y="628" fill="#58615c" font-size="12">呼叫</text>
+<line x1="114" y1="624" x2="142" y2="624" stroke="#58615c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#harbor-sequence-zh-Hant-arrow)"/>
+<text x="152" y="628" fill="#58615c" font-size="12">回傳</text>
+<line x1="204" y1="624" x2="232" y2="624" stroke="#155b55" stroke-width="1.4" marker-end="url(#harbor-sequence-zh-Hant-arrow-accent)"/>
+<text x="242" y="628" fill="#58615c" font-size="12">焦點：狀態與涵蓋分開更新</text></g>
 </svg>

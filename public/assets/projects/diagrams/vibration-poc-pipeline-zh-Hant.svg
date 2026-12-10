@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="584" viewBox="0 0 960 584" role="img" xml:lang="zh-Hant" lang="zh-Hant" aria-labelledby="vibration-poc-pipeline-zh-Hant-title vibration-poc-pipeline-zh-Hant-desc" data-export="vibration-poc-pipeline-zh-Hant" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="vibration-poc-pipeline-zh-Hant-title">人＋AI 振動報告產線</title>
+<desc id="vibration-poc-pipeline-zh-Hant-desc">我先定義診斷問題與降級條件，每案設定檔驅動共用前處理與模組化分析；中間結果由我用 notebook 複核，分析產物交給報告 skill 起草，人工審查草稿並退回修訂，通過後產出嚴重度與低信心 RUL 分開呈現的場域報告。</desc>
+<defs><marker id="vibration-poc-pipeline-zh-Hant-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="vibration-poc-pipeline-zh-Hant-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="vibration-poc-pipeline-zh-Hant-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="vibration-poc-pipeline-zh-Hant-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
+<rect width="960" height="584" fill="#fffdf8"/>
+<g><rect x="24" y="16" width="288" height="512" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="36" y="36" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">我：方向・複核・審查</text>
+<rect x="336" y="16" width="288" height="512" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="348" y="36" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">分析產線</text>
+<rect x="648" y="16" width="288" height="512" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="660" y="36" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">AI skill</text></g>
+<g></g>
+<g><path d="M288,80 L359,80" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow)"/>
+<path d="M480,112 L480,143" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow)"/>
+<path d="M480,208 L480,239" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow)"/>
+<path d="M360,272 L289,272" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow)"/>
+<path d="M600,272 L784,272 Q792,272 792,280 L792,335" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow)"/>
+<path d="M168,304 L168,335" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow)"/>
+<path d="M672,356 L289,356" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow)"/>
+<path d="M288,380 L671,380" fill="none" stroke="#58615c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow)"/>
+<path d="M168,400 L168,431" fill="none" stroke="#155b55" stroke-width="1.4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow-accent)"/></g>
+<g><rect x="308" y="58" width="32" height="16" rx="2" fill="#fffdf8"/><text x="324" y="70" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">條件</text>
+<rect x="296" y="250" width="56" height="16" rx="2" fill="#fffdf8"/><text x="324" y="262" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">中間結果</text>
+<rect x="668" y="250" width="56" height="16" rx="2" fill="#fffdf8"/><text x="696" y="262" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">分析產物</text>
+<rect x="174" y="314" width="68" height="16" rx="2" fill="#fffdf8"/><text x="178" y="326" fill="#58615c" font-size="12" font-weight="500" text-anchor="start">已複核數值</text>
+<rect x="452" y="334" width="56" height="16" rx="2" fill="#fffdf8"/><text x="480" y="346" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">報告草稿</text>
+<rect x="440" y="386" width="80" height="16" rx="2" fill="#f6f4ee"/><text x="480" y="398" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">退回修訂方向</text>
+<rect x="174" y="410" width="32" height="16" rx="2" fill="#fffdf8"/><text x="178" y="422" fill="#58615c" font-size="12" font-weight="500" text-anchor="start">放行</text></g>
+<g><rect x="48" y="48" width="240" height="64" rx="6" fill="#fffdf8"/><rect x="48" y="48" width="240" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="168" y="75" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">定義問題與降級條件</text><text x="168" y="97" fill="#58615c" font-size="12" text-anchor="middle">資料覆蓋・運轉占比・擬合可信度</text>
+<rect x="360" y="48" width="240" height="64" rx="6" fill="#fffdf8"/><rect x="360" y="48" width="240" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="480" y="75" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">每案設定檔</text><text x="480" y="97" fill="#58615c" font-size="12" text-anchor="middle">設備資訊與分析範圍</text>
+<rect x="360" y="144" width="240" height="64" rx="6" fill="#fffdf8"/><rect x="360" y="144" width="240" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="480" y="171" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">共用前處理</text><text x="480" y="193" fill="#58615c" font-size="12" text-anchor="middle">振動＋電流判定運轉區段</text>
+<rect x="360" y="240" width="240" height="64" rx="6" fill="#fffdf8"/><rect x="360" y="240" width="240" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="480" y="259" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">模組化分析</text><text x="480" y="281" fill="#58615c" font-size="12" text-anchor="middle">故障型態・嚴重度・RUL</text><text x="480" y="297" fill="#58615c" font-size="12" text-anchor="middle">持續嚴重度與單秒尖峰分開</text>
+<rect x="48" y="240" width="240" height="64" rx="6" fill="#fffdf8"/><rect x="48" y="240" width="240" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="168" y="267" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle"><tspan font-family="ui-monospace,'Cascadia Mono',Consolas,monospace">notebook</tspan> 複核</text><text x="168" y="289" fill="#58615c" font-size="12" text-anchor="middle">峰值過濾・運轉狀態・RUL 依據</text>
+<rect x="672" y="336" width="240" height="64" rx="6" fill="#fffdf8"/><rect x="672" y="336" width="240" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="792" y="363" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">報告 skill</text><text x="792" y="385" fill="#58615c" font-size="12" text-anchor="middle">我自建；AI 依分析產物起草</text>
+<rect x="48" y="336" width="240" height="64" rx="6" fill="#fffdf8"/><rect x="48" y="336" width="240" height="64" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/><text x="168" y="363" fill="#155b55" font-size="16" font-weight="600" text-anchor="middle">人工審查</text><text x="168" y="385" fill="#242b29" font-size="12" text-anchor="middle">數值・適用條件・結論強度</text>
+<rect x="48" y="432" width="240" height="64" rx="6" fill="#fffdf8"/><rect x="48" y="432" width="240" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="168" y="459" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">場域診斷報告</text><text x="168" y="481" fill="#58615c" font-size="12" text-anchor="middle">嚴重度與低信心 RUL 分開呈現</text></g>
+<g><line x1="24" y1="536" x2="936" y2="536" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="24" y1="560" x2="52" y2="560" stroke="#58615c" stroke-width="1.4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow)"/>
+<text x="62" y="564" fill="#58615c" font-size="12">流程與資料</text>
+<line x1="150" y1="560" x2="178" y2="560" stroke="#58615c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow)"/>
+<text x="188" y="564" fill="#58615c" font-size="12">退回修訂</text>
+<line x1="264" y1="560" x2="292" y2="560" stroke="#155b55" stroke-width="1.4" marker-end="url(#vibration-poc-pipeline-zh-Hant-arrow-accent)"/>
+<text x="302" y="564" fill="#58615c" font-size="12">焦點：人工審查後才放行</text></g>
+</svg>

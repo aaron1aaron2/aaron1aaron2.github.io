@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="664" viewBox="0 0 960 664" role="img" xml:lang="zh-Hant" lang="zh-Hant" aria-labelledby="inspection-qc-review-zh-Hant-title inspection-qc-review-zh-Hant-desc" data-export="inspection-qc-review-zh-Hant" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="inspection-qc-review-zh-Hant-title">AI 輔助覆核流程</title>
+<desc id="inspection-qc-review-zh-Hant-desc">新樣本量測後，AI 自動標記提出逐點建議並保留既有人工標記；品保或工程人員在樣本總表逐點確認 OK、NG 或排除；平台比較良品與不良分布並檢查門檻，先顯示試算，人員確認後才寫入可追查來源的判定條件。</desc>
+<defs><marker id="inspection-qc-review-zh-Hant-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="inspection-qc-review-zh-Hant-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="inspection-qc-review-zh-Hant-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="inspection-qc-review-zh-Hant-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
+<rect width="960" height="664" fill="#fffdf8"/>
+<g><rect x="28" y="16" width="296" height="592" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="40" y="36" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">品保／工程人員</text>
+<rect x="332" y="16" width="296" height="592" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="344" y="36" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">平台</text>
+<rect x="636" y="16" width="296" height="592" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="648" y="36" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">AI 自動標記</text></g>
+<g></g>
+<g><path d="M596,96 L667,96" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#inspection-qc-review-zh-Hant-arrow)"/>
+<path d="M784,128 L784,144 Q784,152 776,152 L184,152 Q176,152 176,160 L176,175" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#inspection-qc-review-zh-Hant-arrow)"/>
+<path d="M176,240 L176,256 Q176,264 184,264 L472,264 Q480,264 480,272 L480,287" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#inspection-qc-review-zh-Hant-arrow)"/>
+<path d="M480,352 L480,399" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#inspection-qc-review-zh-Hant-arrow)"/>
+<path d="M480,464 L480,480 Q480,488 472,488 L184,488 Q176,488 176,496 L176,511" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#inspection-qc-review-zh-Hant-arrow)"/>
+<path d="M292,544 L363,544" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#inspection-qc-review-zh-Hant-arrow)"/></g>
+<g><rect x="620" y="74" width="32" height="16" rx="2" fill="#f6f4ee"/><text x="636" y="86" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">請求</text>
+<rect x="422" y="158" width="116" height="16" rx="2" fill="#f6f4ee"/><text x="480" y="170" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">建議標記（待確認）</text>
+<rect x="294" y="242" width="68" height="16" rx="2" fill="#f6f4ee"/><text x="328" y="254" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">已確認標記</text>
+<rect x="300" y="466" width="56" height="16" rx="2" fill="#f6f4ee"/><text x="328" y="478" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">試算結果</text></g>
+<g><rect x="364" y="64" width="232" height="64" rx="6" fill="#fffdf8"/><rect x="364" y="64" width="232" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="480" y="91" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">新樣本完成量測</text><text x="480" y="113" fill="#58615c" font-size="12" text-anchor="middle">同一計畫下各測點</text>
+<rect x="668" y="64" width="232" height="64" rx="6" fill="#fffdf8"/><rect x="668" y="64" width="232" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="784" y="91" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">建議逐點標記</text><text x="784" y="113" fill="#58615c" font-size="12" text-anchor="middle">保留既有人工標記</text>
+<rect x="60" y="176" width="232" height="64" rx="6" fill="#fffdf8"/><rect x="60" y="176" width="232" height="64" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/><text x="176" y="195" fill="#155b55" font-size="16" font-weight="600" text-anchor="middle">逐點確認標記</text><text x="176" y="217" fill="#242b29" font-size="12" text-anchor="middle">OK／NG／排除</text><text x="176" y="233" fill="#242b29" font-size="12" text-anchor="middle">由品保或工程人員確認</text>
+<rect x="364" y="288" width="232" height="64" rx="6" fill="#fffdf8"/><rect x="364" y="288" width="232" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="480" y="307" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">比較分布・門檻檢查</text><text x="480" y="329" fill="#58615c" font-size="12" text-anchor="middle">良品誤判與不良漏判</text><text x="480" y="345" fill="#58615c" font-size="12" text-anchor="middle">建議門檻與特徵採納</text>
+<rect x="364" y="400" width="232" height="64" rx="6" fill="#fffdf8"/><rect x="364" y="400" width="232" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="480" y="427" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">試算預覽</text><text x="480" y="449" fill="#58615c" font-size="12" text-anchor="middle">列出將改變的標記與門檻</text>
+<rect x="60" y="512" width="232" height="64" rx="6" fill="#fffdf8"/><rect x="60" y="512" width="232" height="64" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/><text x="176" y="539" fill="#155b55" font-size="16" font-weight="600" text-anchor="middle">確認後採用</text><text x="176" y="561" fill="#242b29" font-size="12" text-anchor="middle">未確認不寫入</text>
+<rect x="364" y="512" width="232" height="64" rx="6" fill="#fffdf8"/><rect x="364" y="512" width="232" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="480" y="539" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">寫入判定條件</text><text x="480" y="561" fill="#58615c" font-size="12" text-anchor="middle">可追查量測值、門檻與來源</text></g>
+<g><line x1="24" y1="616" x2="936" y2="616" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="24" y1="640" x2="52" y2="640" stroke="#58615c" stroke-width="1.4" marker-end="url(#inspection-qc-review-zh-Hant-arrow)"/>
+<text x="62" y="644" fill="#58615c" font-size="12">流程</text>
+<rect x="114" y="631" width="24" height="16" rx="3" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/>
+<text x="146" y="644" fill="#58615c" font-size="12">焦點：人工確認關卡</text></g>
+</svg>

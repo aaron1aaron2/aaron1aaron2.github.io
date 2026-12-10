@@ -1,5 +1,6 @@
 """Check public routes and portfolio page requirements with Python's standard library."""
 from collections import Counter
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -12,6 +13,9 @@ HOME_FLAGSHIPS = {
     'featured-monitoring': 'assets/projects/harbor-ai.jpg',
     'featured-inspection': 'assets/projects/inspection-on-site-wide.jpg',
 }
+DIAGRAM_DIR = PUBLIC / 'assets' / 'projects' / 'diagrams'
+DIAGRAM_MANIFEST = json.loads((ROOT / 'docs' / 'diagrams' / 'manifest.json').read_text(encoding='utf-8'))
+SVG = '{http://www.w3.org/2000/svg}'
 PDFS = {
     f'downloads/Aaron_Ho_{kind}_{language}.pdf'
     for kind in ('Resume', 'CV') for language in ('zh', 'en')
@@ -43,6 +47,7 @@ class Page(HTMLParser):
         self.has_figure = False
         self.diagrams = []
         self.in_diagram = None
+        self.diagram_refs = []
         self.story_results = 0
         self.feed(path.read_text(encoding='utf-8'))
 
@@ -87,6 +92,8 @@ class Page(HTMLParser):
             self.in_diagram = attrs.get('data-diagram')
         if tag == 'img' and self.in_diagram:
             self.diagrams.append((self.in_diagram, attrs.get('src'), attrs.get('alt')))
+        if tag == 'img' and (attrs.get('src') or '').startswith('assets/projects/diagrams/'):
+            self.diagram_refs.append(attrs['src'])
         if 'story-result' in classes:
             self.story_results += 1
         if tag == 'a' and 'download' in attrs:
@@ -121,6 +128,30 @@ def require(condition, message):
 
 
 pages = {path.name: Page(path) for path in sorted(PUBLIC.glob('*.html'))}
+DIAGRAMS_BY_PAGE = {}
+manifest_files = set()
+for entry in DIAGRAM_MANIFEST['cases']:
+    require(sum(figure['core'] for figure in entry['figures']) >= 1, f"{entry['slug']}: manifest has no core diagram")
+    for locale, page_name in entry['pages'].items():
+        DIAGRAMS_BY_PAGE[page_name] = entry
+    for figure in entry['figures']:
+        require(set(figure['files']) == {'zh-Hant', 'en'}, f"{figure['id']}: diagram is not a zh-Hant/en pair")
+        for locale, source in figure['files'].items():
+            require(source.endswith(f"-{locale}.svg"), f'{source}: wrong locale suffix')
+            require(source not in manifest_files, f'{source}: listed twice in the manifest')
+            manifest_files.add(source)
+            require((PUBLIC / source).is_file(), f'{source}: missing diagram file')
+            svg = ElementTree.parse(PUBLIC / source).getroot()
+            require(svg.findtext(f'{SVG}title') and svg.findtext(f'{SVG}desc') and svg.get('role') == 'img',
+                    f'{source}: incomplete accessible SVG')
+            require(svg.get('{http://www.w3.org/XML/1998/namespace}lang') == locale, f'{source}: wrong SVG language')
+on_disk = {f'assets/projects/diagrams/{path.name}' for path in DIAGRAM_DIR.glob('*')}
+require(on_disk == manifest_files, f'Orphan or unregistered diagram files: {sorted(on_disk ^ manifest_files)}')
+case_refs = Counter(ref for name, page in pages.items() if name.startswith('project-') for ref in page.diagram_refs)
+require(set(case_refs) == manifest_files and all(count == 1 for count in case_refs.values()),
+        'Each manifest diagram must appear exactly once on its case page')
+all_refs = {ref for page in pages.values() for ref in page.diagram_refs}
+require(all_refs <= manifest_files, f'Unregistered diagram references: {sorted(all_refs - manifest_files)}')
 cases = {name for name in pages if name.startswith('project-')}
 for name, page in pages.items():
     require(len(page.ids) == len(set(page.ids)), f'{name}: duplicate section ID')
@@ -142,20 +173,17 @@ for name, page in pages.items():
         order = [page.ids.index(section) for section in sections]
         require(order == sorted(order), f'{name}: case sections out of order')
         require(page.has_figure, f'{name}: missing case figure')
-        expected_diagrams = ['architecture', 'workflow', 'decision', 'sequence']
-        require([kind for kind, _, _ in page.diagrams] == expected_diagrams,
-                f'{name}: missing or misordered case diagrams')
         locale = 'en' if name.endswith('-en.html') else 'zh-Hant'
+        entry = DIAGRAMS_BY_PAGE.get(name)
+        require(entry is not None, f'{name}: case missing from docs/diagrams/manifest.json')
+        expected = [figure['files'][locale] for figure in entry['figures']]
+        found = [source for _, source, _ in page.diagrams]
+        require(sorted(found) == sorted(expected), f'{name}: case diagrams differ from the manifest')
+        require(any(figure['core'] and figure['files'][locale] in found for figure in entry['figures']),
+                f'{name}: missing core diagram')
         for kind, source, description in page.diagrams:
             require(source and description and source.endswith(f'-{kind}-{locale}.svg'),
                     f'{name}: missing accessible diagram description or wrong locale')
-            svg = ElementTree.parse(PUBLIC / source).getroot()
-            namespace = {'svg': 'http://www.w3.org/2000/svg'}
-            require(svg.findtext('svg:title', namespaces=namespace) and
-                    svg.findtext('svg:desc', namespaces=namespace) and
-                    svg.get('role') == 'img', f'{source}: incomplete accessible SVG')
-            require(svg.get('{http://www.w3.org/XML/1998/namespace}lang') == locale,
-                    f'{source}: wrong SVG language')
         require(2 <= page.story_results <= 3, f'{name}: expected two or three design story results')
     if name in ('index.html', 'index-en.html'):
         expected_photos = {key: [photo] for key, photo in HOME_FLAGSHIPS.items()}
@@ -181,4 +209,4 @@ for path in sorted(PDFS):
 site_map = (ROOT / 'docs' / 'SITE_MAP.md').read_text(encoding='utf-8')
 map_pages = re.findall(r'\(\.\./public/([^/)]+\.html)\)', site_map)
 require(Counter(map_pages) == Counter(pages.keys()), 'Website map and public pages differ')
-print(f'Checked {len(pages)} pages, {len(cases) // 2} bilingual cases, four PDFs and the website map.')
+print(f'Checked {len(pages)} pages, {len(cases) // 2} bilingual cases, {len(manifest_files)} diagram files, four PDFs and the website map.')

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" xml:lang="zh-Hant" lang="zh-Hant" aria-labelledby="report-graph-zh-Hant-title report-graph-zh-Hant-desc" data-export="report-graph-zh-Hant" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="report-graph-zh-Hant-title">報告流程與 LLM 邊界</title>
+<desc id="report-graph-zh-Hant-desc">報告請求逐台展開；每台設備載入資料後先判斷資料是否足夠，足夠時由確定性分析節點產生數值與分類，不足時明確降級；各設備事實彙整後才交給 LLM 組織文字，LLM 位於只讀事實的邊界內，審查後可重產指定段落，最後依模板產出報告。</desc>
+<defs><marker id="report-graph-zh-Hant-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="report-graph-zh-Hant-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="report-graph-zh-Hant-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="report-graph-zh-Hant-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
+<rect width="960" height="500" fill="#fffdf8"/>
+<g><rect x="208" y="24" width="728" height="240" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="220" y="44" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">逐設備子流程 ×N（狀態各自保存，失敗互不影響）</text>
+<rect x="376" y="296" width="216" height="128" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="388" y="316" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">LLM 邊界：只讀事實</text></g>
+<g></g>
+<g><path d="M184,116 L231,116" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow)"/>
+<path d="M392,116 L427,116" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow)"/>
+<path d="M596,116 L635,116" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow)"/>
+<path d="M512,168 L512,191" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow)"/>
+<path d="M716,148 L716,295" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow)"/>
+<path d="M592,220 L672,220 Q680,220 680,228 L680,295" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow)"/>
+<path d="M640,352 L577,352" fill="none" stroke="#155b55" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow-accent)"/>
+<path d="M400,340 L337,340" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow)"/>
+<path d="M336,368 L399,368" fill="none" stroke="#58615c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#report-graph-zh-Hant-arrow)"/>
+<path d="M200,352 L169,352" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow)"/></g>
+<g><rect x="192" y="94" width="32" height="16" rx="2" fill="#fffdf8"/><text x="208" y="106" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">逐台</text>
+<rect x="606" y="94" width="20" height="16" rx="2" fill="#f6f4ee"/><text x="616" y="106" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">是</text>
+<rect x="518" y="174" width="20" height="16" rx="2" fill="#f6f4ee"/><text x="522" y="186" fill="#58615c" font-size="12" font-weight="500" text-anchor="start">否</text>
+<rect x="600" y="330" width="32" height="16" rx="2" fill="#fffdf8"/><text x="616" y="342" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">事實</text>
+<rect x="340" y="374" width="32" height="16" rx="2" fill="#fffdf8"/><text x="356" y="386" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">重產</text></g>
+<g><rect x="24" y="88" width="160" height="56" rx="28.0" fill="#fffdf8"/><rect x="24" y="88" width="160" height="56" rx="28.0" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="104" y="121" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">報告請求</text>
+<rect x="232" y="84" width="160" height="64" rx="6" fill="#fffdf8"/><rect x="232" y="84" width="160" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="312" y="121" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">載入與前處理</text>
+<polygon points="512,64 596,116 512,168 428,116" fill="#fffdf8"/><polygon points="512,64 596,116 512,168 428,116" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="512" y="110" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">資料</text><text x="512" y="132" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">足夠？</text>
+<rect x="636" y="84" width="160" height="64" rx="6" fill="#fffdf8"/><rect x="636" y="84" width="160" height="64" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/><text x="716" y="111" fill="#155b55" font-size="16" font-weight="600" text-anchor="middle">確定性分析節點</text><text x="716" y="133" fill="#242b29" font-size="12" text-anchor="middle">數值・分類・嚴重度</text>
+<rect x="432" y="192" width="160" height="56" rx="6" fill="#fffdf8"/><rect x="432" y="192" width="160" height="56" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="512" y="215" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">明確降級</text><text x="512" y="237" fill="#58615c" font-size="12" text-anchor="middle">揭露資料不足</text>
+<rect x="640" y="296" width="184" height="112" rx="6" fill="#fffdf8"/><rect x="640" y="296" width="184" height="112" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="732" y="339" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">各設備事實彙整</text><text x="732" y="361" fill="#58615c" font-size="12" text-anchor="middle">缺資料設備標示</text><text x="732" y="377" fill="#58615c" font-size="12" text-anchor="middle">不拖垮整批</text>
+<rect x="400" y="320" width="176" height="72" rx="6" fill="#fffdf8"/><rect x="400" y="320" width="176" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="488" y="351" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">LLM 組織敘事</text><text x="488" y="373" fill="#58615c" font-size="12" text-anchor="middle">不可改寫數值</text>
+<rect x="200" y="320" width="136" height="72" rx="6" fill="#fffdf8"/><rect x="200" y="320" width="136" height="72" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="268" y="351" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">審查</text><text x="268" y="373" fill="#58615c" font-size="12" text-anchor="middle">指定段落</text>
+<rect x="24" y="324" width="144" height="56" rx="28.0" fill="#fffdf8"/><rect x="24" y="324" width="144" height="56" rx="28.0" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="96" y="357" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">產出報告</text></g>
+<g><text x="96" y="404" fill="#58615c" font-size="12" text-anchor="middle">模板・離線備援</text>
+<line x1="24" y1="452" x2="936" y2="452" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="24" y1="476" x2="52" y2="476" stroke="#58615c" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow)"/>
+<text x="62" y="480" fill="#58615c" font-size="12">流程</text>
+<line x1="114" y1="476" x2="142" y2="476" stroke="#155b55" stroke-width="1.4" marker-end="url(#report-graph-zh-Hant-arrow-accent)"/>
+<text x="152" y="480" fill="#58615c" font-size="12">只讀事實交給 LLM</text>
+<line x1="280.08" y1="476" x2="308.08" y2="476" stroke="#58615c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#report-graph-zh-Hant-arrow)"/>
+<text x="318.08" y="480" fill="#58615c" font-size="12">重產指定段落</text>
+<rect x="418.08" y="467" width="24" height="16" rx="3" fill="#f6f4ee" stroke="#858e87" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="450.08" y="480" fill="#58615c" font-size="12">虛線框：LLM 邊界</text></g>
+</svg>

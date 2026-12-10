@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" xml:lang="en" lang="en" aria-labelledby="ai-governance-spec-en-title ai-governance-spec-en-desc" data-export="ai-governance-spec-en" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="ai-governance-spec-en-title">Multi-role specification review</title>
+<desc id="ai-governance-spec-en-desc">Product, architecture, AI and design sub-agents give views in parallel; the PM agent consolidates agreement, divergence and gaps for a red-team review of structural problems, while divergence goes straight to me for the final decision.</desc>
+<defs><marker id="ai-governance-spec-en-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="ai-governance-spec-en-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="ai-governance-spec-en-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="ai-governance-spec-en-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
+<rect width="960" height="380" fill="#fffdf8"/>
+<g><rect x="24" y="24" width="200" height="296" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="36" y="44" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">Role sub-agents, in parallel</text></g>
+<g></g>
+<g><path d="M200,88 L303,88" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-en-arrow)"/>
+<path d="M200,152 L303,152" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-en-arrow)"/>
+<path d="M200,216 L303,216" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-en-arrow)"/>
+<path d="M200,280 L303,280" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-en-arrow)"/>
+<path d="M464,120 L775,120" fill="none" stroke="#155b55" stroke-width="1.4" marker-end="url(#ai-governance-spec-en-arrow-accent)"/>
+<path d="M464,248 L543,248" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-en-arrow)"/>
+<path d="M688,248 L775,248" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-en-arrow)"/></g>
+<g><rect x="545.68" y="98" width="148.64" height="16" rx="2" fill="#fffdf8"/><text x="620" y="110" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">divergence, kept visible</text>
+<rect x="475.04" y="226" width="57.92" height="16" rx="2" fill="#fffdf8"/><text x="504" y="238" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">summary</text>
+<rect x="704" y="226" width="56" height="16" rx="2" fill="#fffdf8"/><text x="732" y="238" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">findings</text></g>
+<g><rect x="40" y="64" width="160" height="48" rx="6" fill="#fffdf8"/><rect x="40" y="64" width="160" height="48" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="120" y="93" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">Product</text>
+<rect x="40" y="128" width="160" height="48" rx="6" fill="#fffdf8"/><rect x="40" y="128" width="160" height="48" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="120" y="157" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">Architecture</text>
+<rect x="40" y="192" width="160" height="48" rx="6" fill="#fffdf8"/><rect x="40" y="192" width="160" height="48" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="120" y="221" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">AI</text>
+<rect x="40" y="256" width="160" height="48" rx="6" fill="#fffdf8"/><rect x="40" y="256" width="160" height="48" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="120" y="285" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">Design</text>
+<rect x="304" y="76" width="160" height="216" rx="6" fill="#fffdf8"/><rect x="304" y="76" width="160" height="216" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="384" y="163" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">PM agent</text><text x="384" y="185" fill="#58615c" font-size="12" text-anchor="middle">consolidates</text><text x="384" y="201" fill="#58615c" font-size="12" text-anchor="middle">agreement, divergence</text><text x="384" y="217" fill="#58615c" font-size="12" text-anchor="middle">and gaps</text>
+<rect x="544" y="216" width="144" height="64" rx="6" fill="#fffdf8"/><rect x="544" y="216" width="144" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="616" y="243" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">Red team</text><text x="616" y="265" fill="#58615c" font-size="12" text-anchor="middle">structural review</text>
+<rect x="776" y="96" width="160" height="176" rx="6" fill="#fffdf8"/><rect x="776" y="96" width="160" height="176" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/><text x="856" y="179" fill="#155b55" font-size="16" font-weight="600" text-anchor="middle">My decision</text><text x="856" y="201" fill="#242b29" font-size="12" text-anchor="middle">divergence = risk</text></g>
+<g><line x1="24" y1="340" x2="936" y2="340" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="24" y1="364" x2="52" y2="364" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-en-arrow)"/>
+<text x="62" y="368" fill="#58615c" font-size="12">views and summary</text>
+<line x1="199.44" y1="364" x2="227.44" y2="364" stroke="#155b55" stroke-width="1.4" marker-end="url(#ai-governance-spec-en-arrow-accent)"/>
+<text x="237.44" y="368" fill="#58615c" font-size="12">divergence goes to me</text>
+<rect x="395.76" y="355" width="24" height="16" rx="3" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/>
+<text x="427.76" y="368" fill="#58615c" font-size="12">final decision</text></g>
+</svg>

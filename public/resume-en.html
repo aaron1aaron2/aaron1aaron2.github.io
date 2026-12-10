@@ -7,7 +7,7 @@
 <meta name="description" content="Public AI Engineer resume for Yen-Nan (Aaron) Ho.">
 <title>Resume | Yen-Nan (Aaron) Ho</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261207-topics">
+<link rel="stylesheet" href="styles.css?v=20261210-final">
 <link rel="stylesheet" href="career.css">
 <link rel="canonical" href="https://aaron1aaron2.github.io/resume-en.html">
 <link rel="alternate" hreflang="zh-Hant" href="resume.html">
@@ -23,56 +23,59 @@
 <div class="career-intro"><div><p class="career-kicker">AI Engineer · Public resume</p>
 <h1>Yen-Nan (Aaron) Ho</h1>
 <p class="career-summary">New Taipei City, Taiwan | <a href="https://aaron1aaron2.github.io/index-en.html">Portfolio</a> | <a href="https://github.com/aaron1aaron2">GitHub</a></p>
-<p class="career-summary">Email: <a href="mailto:hoyennan@gmail.com">hoyennan@gmail.com</a></p>
-<p class="career-summary"><strong>AI Engineer | Industrial AI, Algorithms, and Systems</strong></p>
-<p class="career-summary">Data Scientist at Harbor Tech and lead developer responsible for two Harbor AI 2.0 products: industrial equipment monitoring and end-of-line quality inspection. Translate field needs into specifications, operator workflows, and acceptance criteria. Lead algorithm design and experiments, and integrate signal analysis and model validation into Python services.</p>
+<p class="career-summary">Email: <a href="mailto:hoyennan@gmail.com">hoyennan@gmail.com</a> | LinkedIn: [linkedin.com/in/yen-nan-ho-b642711a6](https://www.linkedin.com/in/yen-nan-ho-b642711a6/)</p>
+<p class="career-summary"><strong>AI Engineer | Industrial AI, Algorithms, and Full-Stack Product Development</strong></p>
+<p class="career-summary">Data Scientist at Harbor Tech and lead developer/owner of two Harbor AI 2.0 industrial AI products, the Industrial Monitoring Platform and the End-of-Line Quality Inspection Platform. In a small cross-functional team, I own algorithms and experiments and the full-stack product (specs, architecture, UI/UX, acceptance), and act as customer liaison and release owner. I define specs and acceptance criteria and approve releases; AI agents implement and test under daily regression and AI cross-review.</p>
 </div><div class="career-actions"><a class="career-download" href="downloads/Aaron_Ho_Resume_en.pdf" download="Aaron_Ho_Resume_en.pdf">Download PDF</a></div></div>
 <section class="career-section" id="career-section-1" aria-labelledby="career-heading-1"><h2 id="career-heading-1">Technical Skills</h2><div class="career-section-body">
 <ul>
-<li><strong>Data analysis, signal processing, and machine learning:</strong> Python, NumPy, pandas, SciPy, PyTorch, statistical testing, frequency analysis (FFT), feature extraction, model validation, and ablation studies.</li>
-<li><strong>Backend and integration:</strong> Django, Django Ninja, REST APIs, PostgreSQL, Redis, MQTT/HTTP, message queues, asynchronous workflows, and scheduling; React, TypeScript.</li>
-<li><strong>AI applications and delivery:</strong> LangChain and LangGraph prototyping, diagnostic report integration, Docker, offline installation, updates and rollback, Git, and automated regression testing.</li>
+<li><strong>Machine learning, time series, and statistics:</strong> predictive maintenance and remaining useful life (RUL), anomaly detection and classification, time-series analysis of vibration and partial discharge, FFT and feature extraction, statistical tests, effect sizes, validation and ablations, deep learning (multi-scale CNNs); Python, NumPy, pandas, SciPy, scikit-learn, PyTorch.</li>
+<li><strong>Full-stack development and integration:</strong> Django, Django Ninja, REST APIs, PostgreSQL, Redis, MQTT/HTTP, RabbitMQ, asynchronous workflows and scheduling, edge data ingestion and OTA; React, TypeScript, UI/UX design.</li>
+<li><strong>LLM applications and delivery:</strong> LangChain, LangGraph prototyping, vLLM endpoint validation, diagnostic report integration, RAG assistant design, Docker, offline installation, Git, automated regression testing.</li>
 </ul>
 </div></section>
 <section class="career-section" id="career-section-2" aria-labelledby="career-heading-2"><h2 id="career-heading-2">Experience</h2><div class="career-section-body">
 <article class="career-entry"><h3>Harbor Tech | Data Scientist | Taipei | Oct 2025–Present</h3>
 <ul>
-<li><strong>Industrial monitoring platform:</strong> Lead developer responsible for product workflows and domain design, integrating alerts, event analysis, scheduling, and reporting. Designed the transition from the legacy platform. Harbor AI 2.0 now operates independently of 1.0.</li>
-<li><strong>Industrial algorithms and model validation:</strong> Led vibration and partial discharge methods and experiments. Used valid operating intervals, frequency spectra (FFT), and statistical tests for vibration analysis. Checked PRPD metrics and time-window coverage, and tested remaining useful life (RUL) assumptions with parameter ablations.</li>
-<li><strong>Data flows and service integration:</strong> Contributed MQTT/HTTP responsibilities, RabbitMQ message flows, and retention decisions for features, WAV, and FFT data. Built Django sensor scheduling and analysis workflows with persistent job states and results for monitoring, RUL, and reporting.</li>
-<li><strong>End-of-line quality inspection:</strong> Lead developer responsible for an inspection product using existing sensors. Defined the measurement plan, work order, and unit hierarchy and UI. Led algorithm design and experiments, using stage- and point-specific references, thresholds, and feature deviations to support pass/fail decisions.</li>
-<li><strong>Field delivery and quality validation:</strong> Trained users on site and completed Phase 2 software acceptance. The Phase 3 field release added AI-assisted per-point labeling and recommended decision parameters. Classification performance is being evaluated on field samples.</li>
-<li><strong>Diagnostic reporting:</strong> Lead vibration-analysis methodology, report structure, and quality checks. Completed a LangGraph workflow prototype and integrated the reporting service with platform dispatch and downloads, separating numerical analysis from LLM-generated explanations and retaining results for verification.</li>
-<li><strong>Release validation and delivery:</strong> Established separate AI leads for the product and its projects. Product leads maintain context across releases. Project leads coordinate specifications, implementation and verification. Shared files preserve decisions and status for handoffs. I set acceptance criteria and own release review.</li>
+<li><strong>Industrial Monitoring Platform (lead developer and owner):</strong> Led product and domain architecture, turning vibration, partial discharge, RUL, and data quality into equipment/sensor states, event analysis, scheduling, and reports. Owned full-stack specs, architecture, and acceptance; delivered core frontend pages, RUL charts, sensor-type status views, and a cross-product UI kit. Designed the migration path; Harbor AI 2.0 now runs independently of the legacy 1.0 system.</li>
+<li><strong>Edge data and control-plane architecture:</strong> Owned the gateway ingestion contract, consolidating multiple upload endpoints into a session-bundle upload plus a control-plane heartbeat, with an async queue, state machine, and cross-session deduplication. Designed and shipped the RUL recommendation → platform threshold → gateway rollout loop with atomic sync and safety guards, and delivered the platform-side gateway OTA service. Chose in-worker scheduling with a Redis job store for multi-worker deployment.</li>
+<li><strong>End-of-Line Quality Inspection Platform (lead developer and owner):</strong> Led the product end to end, from customer requirements and existing sensors to multi-model measurement plans and a plan → work order → unit under test workflow; owned full-stack specs and acceptance; led baseline and pass/fail algorithm design and experiments.</li>
+<li><strong>Inspection UX:</strong> Designed the screens myself in a mock-first prototype (~9 rounds, ~50 UI/UX corrections in 38 days), flattening the first version's 5–6 navigation levels with inconsistent navigation paths into three core views; separated installation checks from measurement with sensor-pairing safeguards; QA gave positive qualitative feedback.</li>
+<li><strong>Customer liaison and acceptance:</strong> Ran or walked through requirement meetings, froze 17 items as the Phase 2 acceptance scope, scheduled customer requests into specific releases, and explained trade-offs; ran on-site demos and training, and the product passed Phase 2 software acceptance. After Phase 3 analysis, switched acceptance to system-made pass/fail decisions with a defined recording protocol.</li>
+<li><strong>Quality-decision research:</strong> Designed 50+ experiments on 31 usable labeled field recordings (run by AI agents, reviewed by me), showing that the existing decision logic was driven by sensor orientation and operating mode. On the development set, impact features from a specific mechanism separated one fault type; adopted them as the primary decision basis (implemented; shipped to site in December; QC acceptance pending).</li>
+<li><strong>Predictive maintenance and model validation:</strong> Led the vibration diagnostic chain (operating-state detection → anomaly classification → ISO vibration-severity zoning → RUL). Showed a partial-discharge metric reflected sample density, not discharge events, so no invalid "discharge rate" feature shipped. Reviewing an AI-agent RUL analysis, found test constants treated as observations, withdrew it, and added ablation and miss/false-alarm gates.</li>
+<li><strong>Diagnostic reporting and LLM applications:</strong> Led report methodology, structure, and quality checks, taking a LangGraph prototype to a platform-integrated reporting service; deterministic analysis produces numbers; the LLM writes only explanations. Also co-designed role and audience gates for the company's RAG assistant.</li>
+<li><strong>Release owner:</strong> Led dozens of releases in two months (one official release, 10 on-site customer updates), deciding scope and deferrals; shipped the official release with notes, deck, and manual.</li>
+<li><strong>AI-assisted development and quality gates:</strong> I define specifications and acceptance criteria; AI agents implement and test on isolated branches. Built daily full-feature regression, AI cross-review, and verification-based closure as quality gates; I review and approve merges and releases.</li>
+<li><strong>Field analysis delivery:</strong> Partial-discharge case: aligned a data-handoff spec for 20 machines and 90 sensors with field engineering and QA. Motor/pump case: analyzed ~1.2M second-level records (15 operating days) using minute-level medians to reduce autocorrelation, then nonparametric tests and effect sizes to show the customer which field observations held up.</li>
 </ul>
 </article>
 <article class="career-entry"><h3>Institute of Sociology, Academia Sinica | Part-time Data Science Intern | Taipei | 2019–2020</h3>
-<p>Worked part-time while studying, about one day per week for approximately one year.</p>
-<p>Built field-survey routing and cost-estimation workflows by integrating sampled addresses, pairwise distances, and survey-area data. Used OR-Tools route optimization and Folium maps to support survey scheduling, dispersion analysis, and budget estimation.</p>
+<p>Part-time during studies (summer + one semester), about one day per week. Built field-survey routing and cost-estimation workflows from sampled addresses and distances with OR-Tools and Folium.</p>
 </article>
 </div></section>
 <section class="career-section" id="career-section-3" aria-labelledby="career-heading-3"><h2 id="career-heading-3">Selected Research and Projects</h2><div class="career-section-body">
 <ul>
-<li><strong><a href="https://github.com/changlabtw/MCIENet">MCIENet | M.S. thesis, 2024</a>:</strong> Independently led DNA-sequence-based chromatin interaction prediction research, including multi-scale CNNs, data pipelines, ablations, and cross-dataset evaluation. Examined learned signals and cross-cell-type limitations; adapted parts of ChINN preprocessing.</li>
-<li><strong>Horus | Multi-camera person identification, 2020:</strong> Integrated FastReID features, similarity and dual-threshold matching, and tracking records with the team's multi-camera tracking and face-recognition system. The team won first place in the undergraduate capstone competition.</li>
-<li><strong>TownPass Microservices Hackathon, 2026:</strong> Defined the proposal topic, use cases, and specifications for an authorized-assistance service and delivered the final-round presentation; the team reached the finals.</li>
-<li><strong>Taipei–New Taipei City Dashboard Hackathon, 2025:</strong> Developed the disaster-prevention topic, defined specifications, and presented the proposal; the team reached the finals.</li>
+<li><strong><a href="https://github.com/changlabtw/MCIENet">MCIENet | M.S. thesis, 2024</a>:</strong> Independently led chromatin-interaction prediction from DNA sequences with multi-scale CNNs, ablations, and cross-dataset evaluation, examining learned signals and cross-cell-type limits; adapted parts of ChINN preprocessing.</li>
+<li><strong>Horus | Multi-camera person identification, 2020:</strong> Integrated FastReID features, dual-threshold matching, and tracking records into the team's multi-camera system; the team won first place in the undergraduate capstone competition.</li>
+<li><strong>Tuo Ni Ban | TownPass Microservices Hackathon, 2026:</strong> Defined the topic, use cases, and specifications for a delegated-application service and presented in the finals; team finalist.</li>
+<li><strong>Taipei–New Taipei City Dashboard Hackathon, 2025:</strong> Led the disaster-prevention topic, specs, and proposal; finalist.</li>
 </ul>
 </div></section>
 <section class="career-section" id="career-section-4" aria-labelledby="career-heading-4"><h2 id="career-heading-4">Publications</h2><div class="career-section-body">
 <ul>
-<li><strong>IIAI AAI, 2021:</strong> Dynamic embedding for passenger-flow estimation. Responsible for method design, data processing, model development, and experiments; Competitive Paper Award.</li>
-<li><strong>TCSE, 2020:</strong> HAN with sentiment lexicons for stock-article analysis. Led problem definition, data processing, modeling, and experiments. Coauthored the paper. Research funded by Taiwan’s MOST Undergraduate Student Research Program.</li>
-<li><strong>Knowledge-Based Systems, 2024:</strong> Dynamic traffic networks and passenger-flow prediction. Coauthor providing code and technical support.</li>
+<li><strong>IIAI AAI, 2021:</strong> Dynamic embedding for passenger-flow estimation; led methods; Competitive Paper Award.</li>
+<li><strong>TCSE, 2020:</strong> HAN with sentiment lexicons for stock articles; problem definition, modeling, experiments; MOST grant.</li>
+<li><strong>Knowledge-Based Systems, 2024:</strong> Dynamic traffic networks for passenger-flow prediction; coauthor (code support).</li>
 </ul>
 </div></section>
 <section class="career-section" id="career-section-5" aria-labelledby="career-heading-5"><h2 id="career-heading-5">Education</h2><div class="career-section-body">
 <ul>
 <li>National Chengchi University | M.S., Computer Science | Sep 2021–Sep 2024</li>
-<li>Soochow University | B.S., Data Science | Sep 2017–Jul 2021</li>
+<li>Soochow University | B.S., Big Data Management | Sep 2017–Jul 2021</li>
 </ul>
 </div></section>
 </main>
-<footer><div class="wrap"><p>© 2026 Aaron Ho · 何彥南</p><a href="https://github.com/aaron1aaron2">GitHub</a></div></footer>
+<footer><div class="wrap"><p>© 2026 Aaron Ho · 何彥南</p><span><a href="https://github.com/aaron1aaron2">GitHub</a> · <a href="https://www.linkedin.com/in/yen-nan-ho-b642711a6/">LinkedIn</a></span></div></footer>
 </body>
 </html>

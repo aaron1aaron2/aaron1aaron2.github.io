@@ -61,7 +61,7 @@
 | [旅運需求預測研究（2021）](../public/project-passenger-flow-2021.html) | [English](../public/project-passenger-flow-2021-en.html) | — |
 | [金融文本情感辨識研究（2020）](../public/project-market-sentiment-2020.html) | [English](../public/project-market-sentiment-2020-en.html) | — |
 | [訪區路線與離散程度分析](../public/project-survey-route.html) | [English](../public/project-survey-route-en.html) | — |
-| [動態公車路線與班次規劃](../public/project-dynamic-bus.html) | [English](../public/project-dynamic-bus-en.html) | — |
+| [觀光需求推估與公車路線探索](../public/project-dynamic-bus.html) | [English](../public/project-dynamic-bus-en.html) | — |
 | [Distributed Spark Recovery](../public/project-spark-recovery.html) | [English](../public/project-spark-recovery-en.html) | — |
 | [Horus 多鏡頭人物追蹤](../public/project-horus.html) | [English](../public/project-horus-en.html) | — |
 
