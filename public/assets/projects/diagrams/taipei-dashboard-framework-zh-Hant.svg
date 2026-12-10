@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="296" viewBox="0 0 960 296" role="img" xml:lang="zh-Hant" lang="zh-Hant" aria-labelledby="taipei-dashboard-framework-zh-Hant-title taipei-dashboard-framework-zh-Hant-desc" data-export="taipei-dashboard-framework-zh-Hant" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="taipei-dashboard-framework-zh-Hant-title">防災資源分析的問題與框架</title>
+<desc id="taipei-dashboard-framework-zh-Hant-desc">我把防災題目定義為比較人口需求與景點周邊資源的分析規格；團隊彙整人口、景點、防災設施與避難容量等公共資料，分別在行政區與景點周邊兩種空間尺度比較，產出呈現資源落差的儀表板地圖。</desc>
+<defs><marker id="taipei-dashboard-framework-zh-Hant-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="taipei-dashboard-framework-zh-Hant-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="taipei-dashboard-framework-zh-Hant-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="taipei-dashboard-framework-zh-Hant-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
+<rect width="960" height="296" fill="#fffdf8"/>
+<g><rect x="24" y="24" width="208" height="208" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="36" y="44" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">我：題目・規格・簡報</text>
+<rect x="256" y="24" width="680" height="208" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="268" y="44" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">團隊：資料分析與儀表板</text></g>
+<g></g>
+<g><path d="M216,136 L279,136" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#taipei-dashboard-framework-zh-Hant-arrow)"/>
+<path d="M448,96 L495,96" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#taipei-dashboard-framework-zh-Hant-arrow)"/>
+<path d="M448,176 L495,176" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#taipei-dashboard-framework-zh-Hant-arrow)"/>
+<path d="M680,96 L727,96" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#taipei-dashboard-framework-zh-Hant-arrow)"/>
+<path d="M680,176 L727,176" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#taipei-dashboard-framework-zh-Hant-arrow)"/></g>
+<g></g>
+<g><rect x="40" y="64" width="176" height="144" rx="6" fill="#fffdf8"/><rect x="40" y="64" width="176" height="144" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/><text x="128" y="115" fill="#155b55" font-size="16" font-weight="600" text-anchor="middle">分析題目與規格</text><text x="128" y="137" fill="#242b29" font-size="12" text-anchor="middle">不只看設施總數，</text><text x="128" y="153" fill="#242b29" font-size="12" text-anchor="middle">比較人口需求與</text><text x="128" y="169" fill="#242b29" font-size="12" text-anchor="middle">景點周邊資源</text>
+<rect x="280" y="64" width="168" height="144" rx="6" fill="#fffdf8"/><rect x="280" y="64" width="168" height="144" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="364" y="107" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">公共資料</text><text x="364" y="129" fill="#58615c" font-size="12" text-anchor="middle">行政區人口</text><text x="364" y="145" fill="#58615c" font-size="12" text-anchor="middle">觀光景點</text><text x="364" y="161" fill="#58615c" font-size="12" text-anchor="middle">防災設施</text><text x="364" y="177" fill="#58615c" font-size="12" text-anchor="middle">避難容量</text>
+<rect x="496" y="64" width="184" height="64" rx="6" fill="#fffdf8"/><rect x="496" y="64" width="184" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="588" y="91" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">行政區尺度</text><text x="588" y="113" fill="#58615c" font-size="12" text-anchor="middle">分區人口與防災供給</text>
+<rect x="496" y="144" width="184" height="64" rx="6" fill="#fffdf8"/><rect x="496" y="144" width="184" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="588" y="171" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">景點周邊尺度</text><text x="588" y="193" fill="#58615c" font-size="12" text-anchor="middle">周邊防災設施盤點</text>
+<rect x="728" y="64" width="184" height="144" rx="6" fill="#fffdf8"/><rect x="728" y="64" width="184" height="144" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="820" y="123" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">防災資源地圖</text><text x="820" y="145" fill="#58615c" font-size="12" text-anchor="middle">團隊儀表板</text><text x="820" y="161" fill="#58615c" font-size="12" text-anchor="middle">比較資源落差</text></g>
+<g><line x1="24" y1="248" x2="936" y2="248" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="24" y1="272" x2="52" y2="272" stroke="#58615c" stroke-width="1.4" marker-end="url(#taipei-dashboard-framework-zh-Hant-arrow)"/>
+<text x="62" y="276" fill="#58615c" font-size="12">規格與分析流向</text>
+<rect x="174" y="263" width="24" height="16" rx="3" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/>
+<text x="206" y="276" fill="#58615c" font-size="12">我負責的部分</text></g>
+</svg>

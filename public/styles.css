@@ -333,7 +333,7 @@ details:not([open]) .evolution-path li::after{display:none}
  .topline{grid-template-columns:minmax(0,1fr) 17.75rem minmax(0,1fr);grid-template-areas:"brand tabs tools";min-height:64px;padding-block:.35rem}
 }
 /* One overview followed by responsibilities and results. */
-.home-simple .profile-strengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;border-left:0;padding:0;margin:1.7rem 0 0}
+.home-simple .profile-strengths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;border-left:0;padding:0;margin:1.7rem 0 0}
 .home-simple .profile-strengths p{font-size:1rem;margin:0}
 .profile-case-link a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .profile-project-layout,.profile-project-summary{min-width:0}
@@ -597,8 +597,12 @@ details:not([open]) .evolution-path li::after{display:none}
 }
 
 /* Diagrams keep their label size and scroll locally on narrow screens. */
+/* Case pages widen so 960px diagrams show 1:1 beside the contents; reading text keeps its measure. */
+body:has(.case-reading-layout){--page-width:1264px}
+.case-reading-layout .case-article :is(p,ul,ol,dl,table){max-width:880px}
+.case-reading-layout .case-article .case-diagram figcaption{max-width:880px}
 .case-diagram-topic { scroll-margin-top: 6rem; }
-.case-diagram { margin: .6rem 0 1.8rem; }
+.case-diagram { margin: .6rem 0 1.8rem; max-width: 960px; }
 .case-diagram-scroll {
   overflow-x: auto;
   overscroll-behavior-inline: contain;
@@ -610,9 +614,9 @@ details:not([open]) .evolution-path li::after{display:none}
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-.case-diagram-scroll .original-media { min-width: 720px; }
+.case-diagram-scroll .original-media { min-width: 960px; }
 .case-diagram-scroll .original-media img {
-  width: 720px;
+  width: 960px;
   margin-inline: auto;
   border: 0;
   border-radius: 0;
@@ -623,3 +627,23 @@ details:not([open]) .evolution-path li::after{display:none}
   .case-diagram-scroll .original-media { min-width: 0; }
   .case-diagram-scroll .original-media img { max-width: 100%; }
 }
+/* Phones: diagrams fit the column instead of side-scrolling; tapping opens the full-size SVG, which pans at 960px. */
+@media (max-width: 600px) {
+  .case-diagram-scroll { overflow-x: visible; }
+  .case-diagram-scroll .original-media { min-width: 0; display: block; }
+  .case-diagram-scroll .original-media img { width: 100%; max-width: 100%; height: auto; }
+  .case-diagram-scroll::after {
+    content: "點圖放大，可左右滑動看完整圖";
+    display: block;
+    padding: .35rem .6rem .45rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .78rem;
+  }
+  html[lang="en"] .case-diagram-scroll::after { content: "Tap to enlarge, then swipe to see the full diagram"; }
+  .image-lightbox-stage:has(img[src*="/diagrams/"]) { max-height: calc(100dvh - 200px); }
+  .image-lightbox-image[src*="/diagrams/"] { width: 960px; max-width: none; max-height: none; }
+}
+
+.case-results-list{padding-left:1.25rem;margin:1rem 0}.case-results-list li{margin:.55rem 0;max-width:75ch}.profile-quick-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.6rem 0 0;padding:0;list-style:none}.profile-quick-links a{font-weight:600}
+.project-story:has(.case-diagram){max-width:960px}

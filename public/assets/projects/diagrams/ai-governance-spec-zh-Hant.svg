@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" xml:lang="zh-Hant" lang="zh-Hant" aria-labelledby="ai-governance-spec-zh-Hant-title ai-governance-spec-zh-Hant-desc" data-export="ai-governance-spec-zh-Hant" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="ai-governance-spec-zh-Hant-title">多角色規格收斂</title>
+<desc id="ai-governance-spec-zh-Hant-desc">產品、架構、AI 與設計四個角色 sub-agent 平行提出意見，PM agent 彙整共識、分歧與缺口後交紅隊審查結構問題，分歧則直接保留給我裁定。</desc>
+<defs><marker id="ai-governance-spec-zh-Hant-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="ai-governance-spec-zh-Hant-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="ai-governance-spec-zh-Hant-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="ai-governance-spec-zh-Hant-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
+<rect width="960" height="380" fill="#fffdf8"/>
+<g><rect x="24" y="24" width="200" height="296" rx="8" fill="#f6f4ee" stroke="#cfd4cc" stroke-width="1"/>
+<text x="36" y="44" fill="#66706a" font-size="12" font-weight="600" letter-spacing="0.04em">角色 sub-agent（平行）</text></g>
+<g></g>
+<g><path d="M200,88 L303,88" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-zh-Hant-arrow)"/>
+<path d="M200,152 L303,152" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-zh-Hant-arrow)"/>
+<path d="M200,216 L303,216" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-zh-Hant-arrow)"/>
+<path d="M200,280 L303,280" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-zh-Hant-arrow)"/>
+<path d="M464,120 L775,120" fill="none" stroke="#155b55" stroke-width="1.4" marker-end="url(#ai-governance-spec-zh-Hant-arrow-accent)"/>
+<path d="M464,248 L543,248" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-zh-Hant-arrow)"/>
+<path d="M688,248 L775,248" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-zh-Hant-arrow)"/></g>
+<g><rect x="568" y="98" width="104" height="16" rx="2" fill="#fffdf8"/><text x="620" y="110" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">分歧保留給人決定</text>
+<rect x="482" y="226" width="44" height="16" rx="2" fill="#fffdf8"/><text x="504" y="238" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">彙整稿</text>
+<rect x="704" y="226" width="56" height="16" rx="2" fill="#fffdf8"/><text x="732" y="238" fill="#58615c" font-size="12" font-weight="500" text-anchor="middle">結構問題</text></g>
+<g><rect x="40" y="64" width="160" height="48" rx="6" fill="#fffdf8"/><rect x="40" y="64" width="160" height="48" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="120" y="93" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">產品</text>
+<rect x="40" y="128" width="160" height="48" rx="6" fill="#fffdf8"/><rect x="40" y="128" width="160" height="48" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="120" y="157" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">架構</text>
+<rect x="40" y="192" width="160" height="48" rx="6" fill="#fffdf8"/><rect x="40" y="192" width="160" height="48" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="120" y="221" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">AI</text>
+<rect x="40" y="256" width="160" height="48" rx="6" fill="#fffdf8"/><rect x="40" y="256" width="160" height="48" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="120" y="285" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">設計</text>
+<rect x="304" y="76" width="160" height="216" rx="6" fill="#fffdf8"/><rect x="304" y="76" width="160" height="216" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="384" y="171" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">PM agent</text><text x="384" y="193" fill="#58615c" font-size="12" text-anchor="middle">彙整</text><text x="384" y="209" fill="#58615c" font-size="12" text-anchor="middle">共識・分歧・缺口</text>
+<rect x="544" y="216" width="144" height="64" rx="6" fill="#fffdf8"/><rect x="544" y="216" width="144" height="64" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/><text x="616" y="243" fill="#242b29" font-size="16" font-weight="600" text-anchor="middle">紅隊審查</text><text x="616" y="265" fill="#58615c" font-size="12" text-anchor="middle">找結構問題</text>
+<rect x="776" y="96" width="160" height="176" rx="6" fill="#fffdf8"/><rect x="776" y="96" width="160" height="176" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/><text x="856" y="179" fill="#155b55" font-size="16" font-weight="600" text-anchor="middle">我裁定</text><text x="856" y="201" fill="#242b29" font-size="12" text-anchor="middle">分歧＝風險點</text></g>
+<g><line x1="24" y1="340" x2="936" y2="340" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="24" y1="364" x2="52" y2="364" stroke="#58615c" stroke-width="1.4" marker-end="url(#ai-governance-spec-zh-Hant-arrow)"/>
+<text x="62" y="368" fill="#58615c" font-size="12">意見與彙整</text>
+<line x1="150" y1="364" x2="178" y2="364" stroke="#155b55" stroke-width="1.4" marker-end="url(#ai-governance-spec-zh-Hant-arrow-accent)"/>
+<text x="188" y="368" fill="#58615c" font-size="12">分歧直接交給我</text>
+<rect x="312" y="355" width="24" height="16" rx="3" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/>
+<text x="344" y="368" fill="#58615c" font-size="12">最終裁定</text></g>
+</svg>

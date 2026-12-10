@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" xml:lang="en" lang="en" aria-labelledby="industrial-diagnostics-tiers-en-title industrial-diagnostics-tiers-en-desc" data-export="industrial-diagnostics-tiers-en" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<title id="industrial-diagnostics-tiers-en-title">Data tiers and allowed conclusions</title>
+<desc id="industrial-diagnostics-tiers-en-desc">Five data tiers from complete to insufficient: A allows severity, RUL and fault-type exposure; B with sparse waveforms needs confidence intervals on fault estimates; C with mostly event-triggered waveforms gives only event-conditional profiles; D with almost no waveforms gives running state, ISO and trend; E with incomplete Vrms reports only data quality and what to add; every result carries the tier, coverage and related fields.</desc>
+<defs><marker id="industrial-diagnostics-tiers-en-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="industrial-diagnostics-tiers-en-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="industrial-diagnostics-tiers-en-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="industrial-diagnostics-tiers-en-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
+<rect width="960" height="600" fill="#fffdf8"/>
+<g><text x="108" y="40" fill="#66706a" font-size="12" font-weight="600" text-anchor="middle">Tier</text>
+<text x="160" y="40" fill="#66706a" font-size="12" font-weight="600" text-anchor="start">Available data</text>
+<text x="436" y="40" fill="#66706a" font-size="12" font-weight="600" text-anchor="start">Allowed output</text>
+<text x="724" y="40" fill="#66706a" font-size="12" font-weight="600" text-anchor="start">Must not claim</text></g>
+<g></g>
+<g><path d="M44,92 L44,410" fill="none" stroke="#58615c" stroke-width="1.4" marker-end="url(#industrial-diagnostics-tiers-en-arrow)"/></g>
+<g></g>
+<g><rect x="80" y="56" width="856" height="68" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<rect x="80" y="56" width="56" height="68" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1"/>
+<text x="108.0" y="97.0" fill="#242b29" font-size="20" font-weight="600" text-anchor="middle">A</text>
+<line x1="418" y1="66" x2="418" y2="114" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="706" y1="66" x2="706" y2="114" stroke="#cfd4cc" stroke-width="1"/>
+<text x="160" y="78" fill="#242b29" font-size="12" text-anchor="start">Device Vrms complete; high</text>
+<text x="160" y="94" fill="#242b29" font-size="12" text-anchor="start">time-bin <tspan font-family="ui-monospace,'Cascadia Mono',Consolas,monospace">WAV</tspan> coverage; known</text>
+<text x="160" y="110" fill="#242b29" font-size="12" text-anchor="start">sampling policy</text>
+<text x="436" y="86" fill="#242b29" font-size="12" text-anchor="start">severity, RUL, fault-type</text>
+<text x="436" y="102" fill="#242b29" font-size="12" text-anchor="start">exposure, worst case</text>
+<text x="724" y="94" fill="#58615c" font-size="12" text-anchor="start">none</text>
+<rect x="80" y="136" width="856" height="68" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<rect x="80" y="136" width="56" height="68" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1"/>
+<text x="108.0" y="177.0" fill="#242b29" font-size="20" font-weight="600" text-anchor="middle">B</text>
+<line x1="418" y1="146" x2="418" y2="194" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="706" y1="146" x2="706" y2="194" stroke="#cfd4cc" stroke-width="1"/>
+<text x="160" y="158" fill="#242b29" font-size="12" text-anchor="start">Vrms complete; sparse <tspan font-family="ui-monospace,'Cascadia Mono',Consolas,monospace">WAV</tspan></text>
+<text x="160" y="174" fill="#242b29" font-size="12" text-anchor="start">with periodic or random</text>
+<text x="160" y="190" fill="#242b29" font-size="12" text-anchor="start">samples</text>
+<text x="436" y="158" fill="#242b29" font-size="12" text-anchor="start">severity, RUL, coverage-</text>
+<text x="436" y="174" fill="#242b29" font-size="12" text-anchor="start">adjusted fault estimate with</text>
+<text x="436" y="190" fill="#242b29" font-size="12" text-anchor="start">confidence interval</text>
+<text x="724" y="166" fill="#58615c" font-size="12" text-anchor="start">precise probability without</text>
+<text x="724" y="182" fill="#58615c" font-size="12" text-anchor="start">uncertainty</text>
+<rect x="80" y="216" width="856" height="68" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<rect x="80" y="216" width="56" height="68" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1"/>
+<text x="108.0" y="257.0" fill="#242b29" font-size="20" font-weight="600" text-anchor="middle">C</text>
+<line x1="418" y1="226" x2="418" y2="274" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="706" y1="226" x2="706" y2="274" stroke="#cfd4cc" stroke-width="1"/>
+<text x="160" y="246" fill="#242b29" font-size="12" text-anchor="start">Vrms complete; <tspan font-family="ui-monospace,'Cascadia Mono',Consolas,monospace">WAV</tspan> mostly</text>
+<text x="160" y="262" fill="#242b29" font-size="12" text-anchor="start">from peak or event triggers</text>
+<text x="436" y="246" fill="#242b29" font-size="12" text-anchor="start">severity, RUL, event-</text>
+<text x="436" y="262" fill="#242b29" font-size="12" text-anchor="start">conditional fault profile</text>
+<text x="724" y="246" fill="#58615c" font-size="12" text-anchor="start">everyday fault exposure,</text>
+<text x="724" y="262" fill="#58615c" font-size="12" text-anchor="start">population probability</text>
+<rect x="80" y="296" width="856" height="68" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<rect x="80" y="296" width="56" height="68" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1"/>
+<text x="108.0" y="337.0" fill="#242b29" font-size="20" font-weight="600" text-anchor="middle">D</text>
+<line x1="418" y1="306" x2="418" y2="354" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="706" y1="306" x2="706" y2="354" stroke="#cfd4cc" stroke-width="1"/>
+<text x="160" y="326" fill="#242b29" font-size="12" text-anchor="start">Vrms available;</text>
+<text x="160" y="342" fill="#242b29" font-size="12" text-anchor="start">almost no <tspan font-family="ui-monospace,'Cascadia Mono',Consolas,monospace">WAV</tspan></text>
+<text x="436" y="326" fill="#242b29" font-size="12" text-anchor="start">VAD, ISO, trend,</text>
+<text x="436" y="342" fill="#242b29" font-size="12" text-anchor="start">possibly RUL</text>
+<text x="724" y="334" fill="#58615c" font-size="12" text-anchor="start">fault-type probability</text>
+<rect x="80" y="376" width="856" height="68" rx="6" fill="#fffdf8" stroke="#858e87" stroke-width="1"/>
+<rect x="80" y="376" width="56" height="68" rx="6" fill="#f6f4ee" stroke="#858e87" stroke-width="1"/>
+<text x="108.0" y="417.0" fill="#242b29" font-size="20" font-weight="600" text-anchor="middle">E</text>
+<line x1="418" y1="386" x2="418" y2="434" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="706" y1="386" x2="706" y2="434" stroke="#cfd4cc" stroke-width="1"/>
+<text x="160" y="406" fill="#242b29" font-size="12" text-anchor="start">Vrms incomplete too, or</text>
+<text x="160" y="422" fill="#242b29" font-size="12" text-anchor="start">running-state labels unreliable</text>
+<text x="436" y="406" fill="#242b29" font-size="12" text-anchor="start">data-quality status, limited</text>
+<text x="436" y="422" fill="#242b29" font-size="12" text-anchor="start">trend, what data to add</text>
+<text x="724" y="414" fill="#58615c" font-size="12" text-anchor="start">ISO, RUL or fault diagnosis</text>
+<rect x="80" y="464" width="856" height="56" rx="6" fill="#fffdf8"/><rect x="80" y="464" width="856" height="56" rx="6" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/><text x="508" y="487" fill="#155b55" font-size="16" font-weight="600" text-anchor="middle">Every result carries</text><text x="508" y="509" fill="#242b29" font-size="12" text-anchor="middle">data tier, Vrms and <tspan font-family="ui-monospace,'Cascadia Mono',Consolas,monospace">WAV</tspan> coverage, sampling policy, denominator unit, estimate scope, uncertainty, downgrade reasons</text></g>
+<g><text x="44" y="76" fill="#58615c" font-size="12" text-anchor="middle">full</text>
+<text x="44" y="432" fill="#58615c" font-size="12" text-anchor="middle">thin</text>
+<line x1="24" y1="536" x2="936" y2="536" stroke="#cfd4cc" stroke-width="1"/>
+<line x1="24" y1="560" x2="52" y2="560" stroke="#58615c" stroke-width="1.4" marker-end="url(#industrial-diagnostics-tiers-en-arrow)"/>
+<text x="62" y="564" fill="#58615c" font-size="12">data from complete to thin</text>
+<rect x="249.36" y="551" width="24" height="16" rx="3" fill="#dceae4" stroke="#155b55" stroke-width="1.6"/>
+<text x="281.36" y="564" fill="#58615c" font-size="12">focus: results carry their data limits</text></g>
+</svg>
