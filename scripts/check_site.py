@@ -127,7 +127,17 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-pages = {path.name: Page(path) for path in sorted(PUBLIC.glob('*.html'))}
+# 已合併的舊網址只放轉址頁：必須指向存在的同語言頁，不列入其他頁面規則。
+REDIRECT = re.compile(r'http-equiv="refresh" content="0; url=([^"]+)"')
+redirects = {}
+for path in sorted(PUBLIC.glob('*.html')):
+    match = REDIRECT.search(path.read_text(encoding='utf-8'))
+    if match:
+        redirects[path.name] = match.group(1)
+pages = {path.name: Page(path) for path in sorted(PUBLIC.glob('*.html')) if path.name not in redirects}
+for name, target in redirects.items():
+    require(target in pages, f'{name}: redirect target missing')
+    require(name.endswith('-en.html') == target.endswith('-en.html'), f'{name}: redirect changes language')
 DIAGRAMS_BY_PAGE = {}
 manifest_files = set()
 for entry in DIAGRAM_MANIFEST['cases']:
@@ -184,7 +194,7 @@ for name, page in pages.items():
         for kind, source, description in page.diagrams:
             require(source and description and source.endswith(f'-{kind}-{locale}.svg'),
                     f'{name}: missing accessible diagram description or wrong locale')
-        require(2 <= page.story_results <= 3, f'{name}: expected two or three design story results')
+        require(2 <= page.story_results <= 5, f'{name}: expected two to five design story results')
     if name in ('index.html', 'index-en.html'):
         expected_photos = {key: [photo] for key, photo in HOME_FLAGSHIPS.items()}
         require(page.home_flagship_photos == expected_photos, f'{name}: missing or incorrect flagship photo')
@@ -209,4 +219,4 @@ for path in sorted(PDFS):
 site_map = (ROOT / 'docs' / 'SITE_MAP.md').read_text(encoding='utf-8')
 map_pages = re.findall(r'\(\.\./public/([^/)]+\.html)\)', site_map)
 require(Counter(map_pages) == Counter(pages.keys()), 'Website map and public pages differ')
-print(f'Checked {len(pages)} pages, {len(cases) // 2} bilingual cases, {len(manifest_files)} diagram files, four PDFs and the website map.')
+print(f'Checked {len(pages)} pages, {len(redirects)} redirects, {len(cases) // 2} bilingual cases, {len(manifest_files)} diagram files, four PDFs and the website map.')

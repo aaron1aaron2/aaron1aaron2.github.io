@@ -7,14 +7,14 @@
 <meta name="description" content="Public AI Engineer resume for Yen-Nan (Aaron) Ho.">
 <title>Resume | Yen-Nan (Aaron) Ho</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261210-final">
+<link rel="stylesheet" href="styles.css?v=20261215-products">
 <link rel="stylesheet" href="career.css">
-<link rel="canonical" href="https://aaron1aaron2.github.io/resume-en.html">
-<link rel="alternate" hreflang="zh-Hant" href="resume.html">
-<link rel="alternate" hreflang="en" href="resume-en.html">
 <script src="site-language.js?v=20261207-topics" defer></script>
 <link rel="stylesheet" href="image-viewer.css?v=20261126-core">
 <script src="image-viewer.js?v=20261126-core" defer></script>
+<link rel="canonical" href="https://aaron1aaron2.github.io/resume-en.html">
+<link rel="alternate" hreflang="zh-Hant" href="resume.html">
+<link rel="alternate" hreflang="en" href="resume-en.html">
 </head>
 <body class="career-page career-resume">
 <a class="skip" href="#main">Skip to main content</a>
@@ -39,22 +39,22 @@
 <h4>Industrial Monitoring Platform (lead developer and owner)</h4>
 <ul>
 <li><strong>Product and architecture:</strong> Led product and domain architecture, turning vibration, partial discharge, RUL, and data quality into equipment/sensor states, event analysis, scheduling, and reports. Owned full-stack specs, architecture, and acceptance; delivered core frontend pages, RUL charts, sensor-type status views, and a cross-product UI kit. Designed the migration path; Harbor AI 2.0 now runs independently of the legacy 1.0 system.</li>
-<li><strong>Edge data and control-plane architecture:</strong> Co-designed the gateway ingestion contract with an engineering partner, consolidating multiple endpoints into a session-bundle upload plus a control-plane heartbeat, with an async queue, state machine, and cross-session deduplication. Designed and shipped the RUL recommendation → platform threshold → gateway rollout loop with atomic sync and safety guards, and delivered the platform-side OTA service.</li>
-<li><strong>Predictive maintenance and model validation:</strong> Led the vibration diagnostic chain (operating-state detection → anomaly classification → ISO vibration-severity zoning → RUL). Showed a partial-discharge metric reflected sample density, not discharge events, so no invalid "discharge rate" feature shipped. Withdrew an AI-agent RUL analysis that treated test constants as observations and added ablation and miss/false-alarm gates.</li>
-<li><strong>Diagnostic reporting and LLM applications:</strong> Led report methodology, structure, and quality checks, taking a LangGraph prototype to a platform-integrated reporting service; deterministic analysis produces numbers; the LLM writes only explanations.</li>
+<li><strong>Edge data and control-plane architecture:</strong> Co-designed the gateway ingestion contract with an engineering partner, simplifying the upload flow so large recordings are received asynchronously with completeness checks. Designed and shipped the RUL recommendation → platform threshold → gateway rollout loop with safety guards, and delivered the platform-side OTA service.</li>
+<li><strong>Predictive maintenance and model validation:</strong> Led the vibration diagnostic chain (operating-state detection → anomaly classification → ISO vibration-severity zoning → RUL). Traced a partial-discharge count to sample density, not discharge events, and redefined the rate with pulse detection. Withdrew an AI-agent RUL analysis that treated test constants as observations and added ablation and miss/false-alarm gates.</li>
+<li><strong>Diagnostic reporting and LLM applications:</strong> Led report methodology, structure, and quality checks, taking a LangGraph prototype to a platform-integrated reporting service; deterministic analysis produces numbers; the LLM writes only explanations. Helped design access gates for the platform's RAG assistant.</li>
 </ul>
 <h4>End-of-Line Quality Inspection Platform (lead developer and owner)</h4>
 <ul>
 <li><strong>Product and customer delivery:</strong> Led the product end to end, from customer requirements and existing sensors to multi-model measurement plans and a plan → work order → unit under test workflow; owned full-stack specs and acceptance; led baseline and pass/fail algorithm design and experiments. As customer liaison, froze 17 items as the Phase 2 scope, and trained users on site; the product has passed two acceptance phases.</li>
-<li><strong>AI baseline knowledge base:</strong> Designed a module that lets the customer manage good and no-good (NG) samples in one place; AI suggests and people review only problem points, reducing manual labeling. Auto-labeling uses human labels or clustering; recommended thresholds apply automatically, resist outliers, and can be adjusted live against OK/NG distributions and raw waveforms. Runs on clustering and statistical rules today, with models to follow as data grows. The next release (implemented) runs single-feature gap splitting and multi-feature K-means and keeps the better split.</li>
-<li><strong>AI-assisted research and quality decisions:</strong> Set the research direction and validation principles while AI agents ran 50+ experiments on 31 labeled field recordings, showing existing decisions were driven by sensor orientation and operating mode. On the development set, mechanism-specific impact features separated one fault type and became the primary decision basis, deployed on site in December. Consolidated the work into a technical white paper, from measurement system to inspection strategy, that guides customer recommendations and later AI features.</li>
+<li><strong>AI baseline knowledge base:</strong> Designed a module that lets the customer manage good and no-good (NG) samples in one place; AI suggests and people review only problem points, reducing manual labeling. Auto-labeling uses human labels or clustering; recommended thresholds apply automatically, resist outliers, and can be adjusted live against OK/NG distributions and raw waveforms.</li>
+<li><strong>AI-assisted research and quality decisions:</strong> Set the research direction and validation principles while AI agents ran 50+ experiments, separating fault effects from measurement effects. This produced consistent recording conditions and a new decision basis; the related features have been on site since December. Consolidated the work into a technical white paper, from measurement system to inspection strategy, that guides customer recommendations and later AI features.</li>
 <li><strong>Inspection UX:</strong> Designed the screens myself in a mock-first prototype (~9 rounds, ~50 UI/UX corrections in 38 days), flattening the first version's 5–6 inconsistent navigation levels into three core views; separated installation checks from measurement with sensor-pairing safeguards; received positive feedback from colleagues and the customer.</li>
 </ul>
 <h4>Cross-Product: AI Collaboration and Field Analysis</h4>
 <ul>
 <li><strong>Multi-agent working system:</strong> Built a system covering development, project management, releases, documentation, and research. A coordinating agent per product or customer project assigns work and keeps decision logs; I set direction, specs, and acceptance criteria and approve merges and releases. Quality gates: daily full-feature regression, AI cross-review, and verification-based closure. Led dozens of releases in two months (1 official, 10 on-site updates).</li>
-<li><strong>Documentation and report automation:</strong> Packaged the production of manuals, specs, white papers, slide decks, and vibration reports as reusable AI workflows (skills); scheduled jobs keep repository docs and an internal doc site current. Helped design access gates for the company RAG assistant.</li>
-<li><strong>Field analysis delivery:</strong> Partial-discharge case: aligned a data-handoff spec for 20 machines and 90 sensors with field engineering and QA. Motor/pump case: tested which observations held up on ~1.2M second-level records (nonparametric tests, effect sizes).</li>
+<li><strong>Documentation and report automation:</strong> Packaged the production of manuals, specs, white papers, slide decks, and vibration reports as reusable AI workflows (skills); scheduled jobs keep repository docs and an internal doc site current.</li>
+<li><strong>Field analysis delivery:</strong> Partial-discharge case: aligned a machine and sensor data-handoff spec with field engineering and QA. Motor/pump case: tested which observations held up in second-level records (nonparametric tests, effect sizes).</li>
 </ul>
 </article>
 <article class="career-entry"><h3>Institute of Sociology, Academia Sinica | Part-time Data Science Intern | Taipei | 2019–2020</h3>

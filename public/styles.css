@@ -647,3 +647,13 @@ body:has(.case-reading-layout){--page-width:1264px}
 
 .case-results-list{padding-left:1.25rem;margin:1rem 0}.case-results-list li{margin:.55rem 0;max-width:75ch}.profile-quick-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.6rem 0 0;padding:0;list-style:none}.profile-quick-links a{font-weight:600}
 .project-story:has(.case-diagram){max-width:960px}
+
+/* 2026-12-15 首頁照片下方圖示 */
+.intro-mail{color:var(--muted);text-decoration:none}.intro-mail:hover{color:var(--accent);text-decoration:underline}
+.intro-links{display:flex;justify-content:center;gap:.25rem;margin:.4rem 0 0}
+.intro-links .icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:var(--muted)}
+.intro-links .icon:hover{color:var(--accent);background:var(--accent-soft)}
+.intro-links svg{width:19px;height:19px}
+@media(max-width:640px){.home-simple .profile-strengths span{display:block;margin-left:0;padding-left:0}.home-simple .profile-strengths strong{display:block}.home-simple .profile-strengths strong a{display:inline;min-height:0;padding:0;margin:0}}
+.case-diagram-scroll .original-media{min-width:0}.case-diagram-scroll .original-media img{width:100%;max-width:100%;height:auto}
+@media(min-width:641px){html[lang="en"] .competition-context .case-facts{grid-template-columns:7rem minmax(0,1fr)}}

@@ -17,40 +17,18 @@
 
 在專案總覽，按類型或紀錄年份可以跳到所有案例。表格第三欄只列直接所屬的平台。
 
-### 工業 AI 產品與延伸案例
+### 工業 AI 產品
 
 | 案例 | English | 所屬平台 |
 | --- | --- | --- |
-| [Harbor AI 2.0 工業智慧監控平台](../public/project-harbor.html) | [English](../public/project-harbor-en.html) | — |
-| [RUL 與自動閾值調整](../public/project-rul.html) | [English](../public/project-rul-en.html) | Harbor AI 2.0 工業智慧監控平台 |
-| [局部放電事件分析](../public/project-discharge.html) | [English](../public/project-discharge-en.html) | Harbor AI 2.0 工業智慧監控平台 |
-| [診斷報告系統演進](../public/project-report.html) | [English](../public/project-report-en.html) | Harbor AI 2.0 工業智慧監控平台 |
-| [AI 助理聊天室](../public/project-assistant.html) | [English](../public/project-assistant-en.html) | Harbor AI 2.0 工業智慧監控平台 |
-| [Harbor AI 2.0 智慧設備出廠品質檢測平台](../public/project-inspection.html) | [English](../public/project-inspection-en.html) | — |
-| [逐測點判定與 AI 輔助覆核](../public/project-inspection-qc.html) | [English](../public/project-inspection-qc-en.html) | Harbor AI 2.0 智慧設備出廠品質檢測平台 |
-
-### 診斷方法與場域驗證
-
-| 案例 | English | 所屬平台 |
-| --- | --- | --- |
-| [工業設備診斷方法](../public/project-industrial-diagnostics.html) | [English](../public/project-industrial-diagnostics-en.html) | — |
-| [設備振動分析驗證](../public/project-vibration-poc.html) | [English](../public/project-vibration-poc-en.html) | — |
-| [設備事件與波形分析](../public/project-event-analysis.html) | [English](../public/project-event-analysis-en.html) | — |
-| [設備電流資料複核與說明](../public/project-current-analysis.html) | [English](../public/project-current-analysis-en.html) | — |
+| [工業智慧監控平台](../public/project-harbor.html) | [English](../public/project-harbor-en.html) | — |
+| [智慧設備出廠品質檢測平台](../public/project-inspection.html) | [English](../public/project-inspection-en.html) | — |
 
 ### AI 協作與工程交付
 
 | 案例 | English | 所屬平台 |
 | --- | --- | --- |
 | [可追溯的專案管理與 AI 協作開發](../public/project-ai-governance.html) | [English](../public/project-ai-governance-en.html) | — |
-| [工程文件與知識系統](../public/project-knowledge-system.html) | [English](../public/project-knowledge-system-en.html) | — |
-| [交付追蹤與工程協作](../public/project-delivery-mentoring.html) | [English](../public/project-delivery-mentoring-en.html) | — |
-
-### 跨組織研發提案
-
-| 案例 | English | 所屬平台 |
-| --- | --- | --- |
-| [智慧城市資安平台聯合提案](../public/project-smart-city-proposal.html) | [English](../public/project-smart-city-proposal-en.html) | — |
 
 ### 研究與應用專案
 
@@ -73,6 +51,25 @@
 | [雙北防災資源分析系統 · Taipei Dashboard 2025](../public/project-taipei-dashboard.html) | [English](../public/project-taipei-dashboard-en.html) | — |
 | [PropGMAN 不動產時空分析](../public/project-property-spatiotemporal.html) | [English](../public/project-property-spatiotemporal-en.html) | — |
 | [E.SUN Fugle 金融資訊推薦](../public/project-stock-recommendation.html) | [English](../public/project-stock-recommendation-en.html) | — |
+
+## 已合併的舊網址
+
+舊網址保留轉址頁（中英各一），不列入案例數。
+
+| 舊網址 | 轉到 |
+| --- | --- |
+| `project-rul.html` | `project-harbor.html` |
+| `project-discharge.html` | `project-harbor.html` |
+| `project-report.html` | `project-harbor.html` |
+| `project-assistant.html` | `project-harbor.html` |
+| `project-industrial-diagnostics.html` | `project-harbor.html` |
+| `project-vibration-poc.html` | `project-harbor.html` |
+| `project-event-analysis.html` | `project-harbor.html` |
+| `project-current-analysis.html` | `project-harbor.html` |
+| `project-smart-city-proposal.html` | `project-harbor.html` |
+| `project-inspection-qc.html` | `project-inspection.html` |
+| `project-knowledge-system.html` | `project-ai-governance.html` |
+| `project-delivery-mentoring.html` | `project-ai-governance.html` |
 
 ## 可下載檔案
 
