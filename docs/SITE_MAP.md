@@ -35,8 +35,8 @@
 | 案例 | English | 所屬平台 |
 | --- | --- | --- |
 | [MCIENet：基因序列與染色質交互作用](../public/project-mcienet.html) | [English](../public/project-mcienet-en.html) | — |
-| [動態交通網路與流量預測（2024）](../public/project-traffic-network-2024.html) | [English](../public/project-traffic-network-2024-en.html) | — |
-| [旅運需求預測研究（2021）](../public/project-passenger-flow-2021.html) | [English](../public/project-passenger-flow-2021-en.html) | — |
+| [Dynamic Traffic Network Representation Model for Improving the Prediction Performance of Passenger Flow for Mass Rapid Transit](../public/project-traffic-network-2024.html) | [English](../public/project-traffic-network-2024-en.html) | — |
+| [A Dynamic Embedding Method for Passenger Flow Estimation](../public/project-passenger-flow-2021.html) | [English](../public/project-passenger-flow-2021-en.html) | — |
 | [金融文本情感辨識研究（2020）](../public/project-market-sentiment-2020.html) | [English](../public/project-market-sentiment-2020-en.html) | — |
 | [訪區路線與離散程度分析](../public/project-survey-route.html) | [English](../public/project-survey-route-en.html) | — |
 | [觀光需求推估與公車路線探索](../public/project-dynamic-bus.html) | [English](../public/project-dynamic-bus-en.html) | — |
