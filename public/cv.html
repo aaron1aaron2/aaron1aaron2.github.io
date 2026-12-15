@@ -74,7 +74,7 @@
 <h4>工業分析、模型驗證與診斷報告（監控平台與案場）</h4>
 <ul>
 <li><strong>局部放電指標設計與實驗：</strong> 從原始波形追查相位解析局部放電（PRPD）指標，確認原本的計數是取樣點密度而非放電事件，改以脈衝偵測重新定義放電頻率；比較時間窗與有效波形覆蓋的影響，界定指標可支持的結論。</li>
-<li><strong>RUL 假設與實驗審查：</strong> 審查 AI agent 產出的 RUL 分析，發現測試常數被當成觀測資料，撤回原分析結論，以多參數、多曲線及正反向消融為驗證門檻；研究 notebook 直接呼叫產品程式，檢查快速劣化漏報與健康序列誤報。</li>
+<li><strong>RUL 驗證門檻：</strong> RUL 結論以多參數、多曲線及正反向消融為驗證門檻；研究直接呼叫產品程式，檢查漏報與誤報。</li>
 <li><strong>診斷與輸出規則：</strong> 整合前處理、運轉狀態偵測、故障分類、ISO 振動嚴重度分區、RUL 及報告，區分故障型態、嚴重度與剩餘時間；檢查取樣、覆蓋、選擇偏差及分母，資料不足時改給區間或標示無法判定，並保留分析依據。</li>
 <li><strong>振動報告產線：</strong> 建立設定驅動、模組化的振動分析報告產線，以 AI 輔助產出報告並設品質檢核，讓下一個案子可重現；首個案子重跑與既有交付版數字一致。</li>
 <li><strong>報告服務產品化：</strong> 主導分析方法、報告結構及品質條件，從案場報告建立可重用流程；透過 LangChain、LangGraph 原型驗證節點契約、多設備隔離及備援，再將報告服務整合進平台的分析任務流程。數值與分類由分析節點產生，LLM 負責文字說明。</li>
@@ -82,11 +82,12 @@
 </ul>
 <h4>跨產品：AI 協作與版本交付</h4>
 <ul>
-<li><strong>多 agent 協作體系：</strong> 自建涵蓋開發、專案管理、版本釋出、文件與研究的多 agent 系統：每個產品與客戶專案由一個協調用的 AI agent 分派工作，並維護決策紀錄與交接；另有含紅隊的交付把關與技術研究兩個 agent 團隊。以版本化命令自動化每日任務追蹤、Redmine／Jira 票務同步、QA 與週報，每週分析 token 與模型用量，作為調整任務分派的依據。</li>
-<li><strong>文件與報告自動化：</strong> 把操作手冊、安裝手冊、規格書、白皮書、簡報與振動分析報告的產出做成可重用的 AI 工作流程（skill）；程式庫文件由排程定期維護並匯入內部文件站，供主管、同仁與現場工程師查閱。</li>
-<li><strong>品質控管與人工審查：</strong> 本人負責產品取捨、需求拆解與驗證條件；以需求、決策、測試與版本紀錄提供 AI agents 持續上下文，在隔離分支開發後進入人工審查。建立每日功能回歸與以驗證結果結案的規則，反覆出現的問題轉為規則與測試。</li>
+<li><strong>多 agent 協作體系：</strong> 自建涵蓋開發、專案管理、版本釋出、文件與研究的多 agent 系統：每個產品與客戶專案由一個協調用的 AI agent 分派工作，並維護決策紀錄與交接；另有交付把關（含紅隊）與技術研究兩個團隊。以版本化命令自動化任務追蹤、Redmine／Jira 票務同步、QA 與週報，並每週分析模型用量。</li>
+<li><strong>文件與報告自動化：</strong> 把操作手冊、安裝手冊、規格書、白皮書、簡報與振動分析報告的產出做成可重用的 AI 工作流程（skill）；程式庫文件由排程定期維護並匯入內部文件站。</li>
+<li><strong>品質控管與人工審查：</strong> 本人負責產品取捨、需求拆解與驗證條件；以需求、決策、測試與版本紀錄提供 AI agents 上下文；每日排程執行功能回歸，AI 的修改只進隔離分支，附驗證結果後由人審查。</li>
+<li><strong>AI 產出的審查與決策：</strong> 以驗證證據而非 AI 的摘要決定是否採用：審查 RUL 分析時發現測試常數被當成觀測值，撤回結論；稽核結案紀錄後，改為必須有支持的驗證結論才能結案；執行與查核分屬不同 agent，分歧由本人裁定。</li>
 <li><strong>安裝與遷移防護：</strong> 整合 Docker 與離線套件、跨架構安裝、版本資訊及安裝狀態追溯，加入失敗訊號；為資料遷移建立停寫、結構與約束檢查及回滾機制。</li>
-<li><strong>版本釋出流程與釋出前驗證：</strong> 2026 年 10 月初至 12 月初主導數十次對外版本釋出（產品線、客戶版與閘道三條線，含 1 個正式版、10 次客戶現場更新），決定各版範圍、延後項目與下一版補丁範圍；正式版附釋出說明、更新簡報與客戶手冊。釋出前核對問題紀錄、合併狀態與展示版本，區分待合併、待複驗與已驗收的變更，並完成全新安裝驗證。</li>
+<li><strong>版本釋出流程與釋出前驗證：</strong> 2026 年 10 月初至 12 月初主導數十次對外版本釋出（產品線、客戶版與閘道三條線，含 1 個正式版、10 次客戶現場更新），決定各版範圍、延後項目與下一版補丁範圍；正式版附釋出說明、更新簡報與客戶手冊。釋出前核對問題紀錄、合併狀態與展示版本，區分待合併、待複驗與已驗收的變更，並驗證安裝。</li>
 </ul>
 <h4>客戶案場分析與跨團隊協作</h4>
 <ul>
@@ -106,9 +107,9 @@
 <article class="career-entry"><h3>MCIENet｜碩士論文，2024</h3>
 <ul>
 <li>以 DNA 序列預測 3D 染色質交互作用及 CTCF loops，以多尺度 CNN 與 Inception 架構檢視不同感受野訊號。</li>
-<li>獨立主導問題拆解、模型與資料流程、實驗設計執行、消融、跨資料集評估、可解釋性、論文撰寫及程式整理。</li>
+<li>獨立主導問題拆解、模型與資料流程、實驗設計執行、消融、兩種細胞資料的評估、可解釋性、論文撰寫及程式整理。</li>
 <li>透過 BaseCNN 比較、序列長度及消融設定檢查模型設計，並整理可重現的實驗設定與共用資料切分。</li>
-<li>將資料集、位置及解析度差異納入泛化檢查，辨識跨細胞類型的適用限制；部分正負樣本前處理改寫自 ChINN。</li>
+<li>在兩種細胞資料上分別訓練與評估，比較最佳架構差異，並測試錨點偏移與輸入長度的影響；部分正負樣本前處理改寫自 ChINN。</li>
 </ul>
 </article>
 <article class="career-entry"><h3>金融文本情緒分析｜TCSE 研究，2020</h3>
@@ -143,7 +144,7 @@
 </div></section>
 <section class="career-section" id="career-section-6" aria-labelledby="career-heading-6"><h2 id="career-heading-6">研究與發表</h2><div class="career-section-body">
 <ul>
-<li>Dynamic traffic network representation model for improving the prediction performance of passenger flow. <em>Knowledge-Based Systems</em>, 2024.（共同作者，提供程式碼與技術支援）</li>
+<li>Dynamic traffic network representation model for improving the prediction performance of passenger flow for mass rapid transit. <em>Knowledge-Based Systems</em>, 2024.（共同作者，提供程式碼與技術支援）</li>
 <li>A Dynamic Embedding Method for Passenger Flow Estimation. IIAI AAI, 2021.</li>
 <li>Hierarchical Attention Network with Sentiment Lexicons for Stock Article Emotion Analysis. TCSE, 2020.</li>
 <li>MCIENet: Multi-scale CNN-based Information Extraction from DNA Sequences for 3D Chromatin Interactions Prediction. 碩士論文，2024。</li>

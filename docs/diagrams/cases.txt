@@ -95,7 +95,7 @@
 公司側@Company team | 提案文件@Proposal draft | 合作方@Partners | 記錄場域和應用需求@Document field and use-case needs | 送交介面與查核條件@Share interfaces and checks | 回饋依賴及責任@Return dependencies and roles | 更新草案並完成交接@Update draft and hand off
 
 [mcienet]
-DNA 序列對@DNA sequence pairs | 交互作用資料與切分@Interaction labels and splits | MCIENet 多尺度 CNN@MCIENet multi-scale CNN | 交互作用預測@Interaction predictions | 消融與跨資料集評估@Ablations and cross-dataset review
+DNA 序列對@DNA sequence pairs | 交互作用資料與切分@Interaction labels and splits | MCIENet 多尺度 CNN@MCIENet multi-scale CNN | 交互作用預測@Interaction predictions | 消融與兩種細胞資料的分別評估@Ablations and two-cell-type review
 研究者@Researcher | 實驗流程@Experiment workflow | 定義資料切分與問題@Define splits and research question | 建立序列對與基線@Prepare sequence pairs and baselines | 訓練、消融與跨集比較@Train, ablate and compare datasets | 解讀適用範圍@Interpret model applicability
 多尺度模型與基線@Multi-scale model and baseline | 比較條件一致？@Comparable experiment settings? | 比較模型表現與消融結果@Compare performance and ablations | 回查資料與實驗設定@Review data and configuration
 研究設定@Study setup | 模型訓練@Model training | 評估流程@Evaluation workflow | 提供切分與模型設定@Supply splits and model settings | 交付模型與預測@Pass model and predictions | 回傳比較與模型解釋@Return comparisons and explanations | 彙整結果至論文@Summarize findings in thesis
