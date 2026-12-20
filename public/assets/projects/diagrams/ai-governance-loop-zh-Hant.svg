@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="636" viewBox="0 0 960 636" role="img" xml:lang="zh-Hant" lang="zh-Hant" aria-labelledby="ai-governance-loop-zh-Hant-title ai-governance-loop-zh-Hant-desc" data-export="ai-governance-loop-zh-Hant" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
-<title id="ai-governance-loop-zh-Hant-title">AI 協作開發治理循環</title>
+<title id="ai-governance-loop-zh-Hant-title">AI 輔助開發的驗證循環</title>
 <desc id="ai-governance-loop-zh-Hant-desc">治理循環從命令契約開始，經排程自動化在隔離分支執行、對抗式驗證、人工審查與發布閘門，再把修正回饋成規則；每一站都寫回持久紀錄，紀錄成為下一輪的輸入。</desc>
 <defs><marker id="ai-governance-loop-zh-Hant-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#58615c"/></marker><marker id="ai-governance-loop-zh-Hant-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#155b55"/></marker><marker id="ai-governance-loop-zh-Hant-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5b85"/></marker><marker id="ai-governance-loop-zh-Hant-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#58615c" stroke-width="1.2"/></marker></defs>
 <rect width="960" height="636" fill="#fffdf8"/>
