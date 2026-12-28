@@ -35,14 +35,14 @@
 </div></section>
 <section class="career-section" id="career-section-2" aria-labelledby="career-heading-2"><h2 id="career-heading-2">Experience</h2><div class="career-section-body">
 <article class="career-entry"><h3>Harbor Tech | Data Scientist | Taipei | Oct 2025–Present</h3>
-<h4>Industrial Monitoring Platform (lead developer and owner)</h4>
+<h4>Industrial Monitoring Platform</h4>
 <ul>
 <li><strong>Product and architecture:</strong> Led product and domain architecture, consolidating scattered requests for reports, RUL, multiple sensors, and threshold updates into one monitoring platform that turns vibration, partial-discharge, and RUL signals into actionable equipment states, events, and reports. Owned full-stack specs, architecture, and acceptance, and built a cross-product UI kit.</li>
 <li><strong>Predictive maintenance and RUL:</strong> Owned remaining-useful-life (RUL) prediction for vibration and partial discharge; conclusions are adopted only after ablation and miss/false-alarm checks. Designed the flow sending RUL-recommended vibration thresholds to gateways through platform safety guards; auto-adjustment is off by default and never overwrites manual settings.</li>
 <li><strong>Vibration diagnostics and LLM report service:</strong> Owned the vibration diagnostic method (operating-state detection → anomaly classification → ISO severity zoning → RUL), reporting fault type, severity, and remaining life as separate layers rather than one score. Defined rules for how far a conclusion can go given data quality, with ranges or "indeterminate" when data is thin; validated on real data at several customer sites. Turned diagnosis into a platform report service: analysis code computes the numbers, and the LLM only writes explanations.</li>
 <li><strong>Phased takeover from the legacy platform:</strong> Devices could not stop and 1.0 could not retire at once, so I planned a phased takeover with one authoritative system per field (SSOT) to protect new settings from legacy data; 2.0 now runs independently.</li>
 </ul>
-<h4>End-of-Line Quality Inspection Platform (lead developer and owner)</h4>
+<h4>End-of-Line Quality Inspection Platform</h4>
 <ul>
 <li><strong>Inspection product and workflow design:</strong> Designed multi-model measurement plans on existing sensors and a plan → work order → unit-under-test workflow, with sensor-position diagrams to prevent pairing errors; owned full-stack specs, architecture, and the pass/fail algorithms.</li>
 <li><strong>AI baseline knowledge base:</strong> Designed AI auto-labeling on intake, the roles of AI and people, and the screens. People see the AI-suggested rule in the tuning view and choose between catching more NG and higher precision; every NG decision traces to the stage, measurement point, and main abnormal feature. Released and in customer use.</li>
