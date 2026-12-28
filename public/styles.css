@@ -182,7 +182,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}.browse .section
 .home-simple .profile-heading{display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:1.75rem;margin-bottom:1.5rem}
 .home-simple .profile-heading .profile-role{margin:0}
 .home-simple .profile-photo-frame{display:block;position:relative;width:128px;aspect-ratio:1;overflow:hidden;border-radius:10px}
-.home-simple .profile-photo{display:block;position:absolute;width:227.2308%;max-width:none;height:auto;left:-100%;top:-15.3846%}
+.home-simple .profile-photo{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:640px){.home-simple .profile-heading{grid-template-columns:minmax(0,1fr) 88px;gap:1rem}.home-simple .profile-photo-frame{width:88px;border-radius:8px}.home-simple .profile-heading .profile-role{font-size:.85rem}}
 @media print{.home-simple .profile-heading{grid-template-columns:minmax(0,1fr) 70px;break-inside:avoid}.home-simple .profile-photo-frame{width:70px}}
 

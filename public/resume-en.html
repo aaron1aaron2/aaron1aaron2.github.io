@@ -22,41 +22,40 @@
 <main class="career-main" id="main" tabindex="-1">
 <div class="career-intro"><div><p class="career-kicker">AI Engineer · Public resume</p>
 <h1>Yen-Nan (Aaron) Ho</h1>
-<p class="career-summary">New Taipei City, Taiwan | <a href="https://aaron1aaron2.github.io/index-en.html">Portfolio</a> | <a href="https://github.com/aaron1aaron2">GitHub</a></p>
-<p class="career-summary">Email: <a href="mailto:hoyennan@gmail.com">hoyennan@gmail.com</a> | <a href="https://www.linkedin.com/in/yen-nan-ho-b642711a6/">LinkedIn</a></p>
+<p class="career-summary">New Taipei City, Taiwan | Email: <a href="mailto:hoyennan@gmail.com">hoyennan@gmail.com</a> | <a href="https://aaron1aaron2.github.io/index-en.html">Portfolio</a></p>
 <p class="career-summary"><strong>AI Engineer | Industrial AI, Algorithms, and Full-Stack Product Development</strong></p>
-<p class="career-summary">Data Scientist at Harbor Tech; lead developer and owner of two Harbor AI 2.0 products, the Industrial Monitoring Platform and the End-of-Line Quality Inspection Platform. In a small team, I own algorithms, full-stack specs, UI/UX, acceptance, and releases. As customer liaison, I clarify vague needs, separate what the data can and cannot support, and explain why with evidence. I use AI agents extensively in development and research, with tests and reviews as quality gates.</p>
+<p class="career-summary">Data Scientist at Harbor Tech; lead developer and owner of two Harbor AI 2.0 products, the Industrial Monitoring Platform and the End-of-Line Quality Inspection Platform. I own algorithms, full-stack specs, UI/UX, acceptance, and releases. As customer liaison, I clarify vague needs, separate what the data can and cannot support, and explain why with evidence. For example, I turned a request for adjustable thresholds into an AI baseline knowledge base with traceable NG decisions. I use AI agents extensively in development and research, with layered verification of AI output.</p>
 </div><div class="career-actions"><a class="career-download" href="downloads/Aaron_Ho_Resume_en.pdf" download="Aaron_Ho_Resume_en.pdf">Download PDF</a></div></div>
 <section class="career-section" id="career-section-1" aria-labelledby="career-heading-1"><h2 id="career-heading-1">Technical Skills</h2><div class="career-section-body">
 <ul>
 <li><strong>Machine learning, time series, and statistics:</strong> predictive maintenance and remaining useful life (RUL), anomaly detection and classification, time-series analysis of vibration and partial discharge, FFT and feature extraction, statistical tests, effect sizes, ablations, deep learning (multi-scale CNNs); Python, NumPy, pandas, SciPy, scikit-learn, PyTorch.</li>
-<li><strong>Full-stack development and integration:</strong> Django, Django Ninja, REST APIs, PostgreSQL, Redis, MQTT/HTTP, RabbitMQ, asynchronous workflows and scheduling, edge data ingestion and OTA; React, TypeScript, UI/UX design.</li>
-<li><strong>LLM applications and delivery:</strong> LangChain, LangGraph prototyping, vLLM endpoint validation, diagnostic report integration, RAG assistant design, Docker, offline installation, Git, automated regression testing.</li>
+<li><strong>Full-stack development and integration:</strong> Django, Django Ninja, REST APIs, PostgreSQL, Redis, MQTT/HTTP, RabbitMQ, asynchronous workflows and scheduling; React, TypeScript, UI/UX design.</li>
+<li><strong>LLM applications and delivery:</strong> LangChain, LangGraph prototyping, diagnostic report services, Docker, offline installation, Git, automated regression testing.</li>
 </ul>
 </div></section>
 <section class="career-section" id="career-section-2" aria-labelledby="career-heading-2"><h2 id="career-heading-2">Experience</h2><div class="career-section-body">
 <article class="career-entry"><h3>Harbor Tech | Data Scientist | Taipei | Oct 2025–Present</h3>
 <h4>Industrial Monitoring Platform (lead developer and owner)</h4>
 <ul>
-<li><strong>Product and architecture:</strong> Led product and domain architecture, turning vibration, partial discharge, RUL, and data quality into equipment states, event analysis, scheduling, and reports. Owned full-stack specs, architecture, and acceptance; delivered core frontend pages, RUL charts, and a cross-product UI kit.</li>
-<li><strong>Legacy coexistence and takeover:</strong> Devices in use could not be interrupted, and the legacy 1.0 system could not be retired at once, so I planned a phased takeover: mirror 1.0 data first, then move device control to 2.0, limiting 1.0's device role to discovery. To keep legacy syncs from overwriting new settings, I set a single-source-of-truth (SSOT) rule: one authority per field. Harbor AI 2.0 now runs independently.</li>
-<li><strong>Edge data and threshold rollout:</strong> Helped design and build gateway data ingestion, simplifying uploads so large recordings arrive asynchronously with completeness checks. Designed and shipped the RUL recommendation → platform threshold → gateway flow with safety guards, and the platform-side OTA service.</li>
-<li><strong>Predictive maintenance and model validation:</strong> Led the vibration diagnostic workflow (operating-state detection → anomaly classification → ISO severity zoning → RUL). Found that a partial-discharge count reflected sample density, not discharges, and redefined it with pulse detection. RUL conclusions must pass ablation and miss/false-alarm checks.</li>
-<li><strong>Diagnostic reporting and LLM applications:</strong> Led report methodology, structure, and quality checks; validated the workflow in a LangGraph prototype, then integrated reporting into the platform. Analysis code computes the numbers; the LLM only writes explanations. Helped design access control for the platform's RAG assistant.</li>
+<li><strong>Product and architecture:</strong> Led product and domain architecture, consolidating scattered requests for reports, RUL, multiple sensors, and threshold updates into one monitoring platform that turns vibration, partial-discharge, and RUL signals into actionable equipment states, events, and reports. Owned full-stack specs, architecture, and acceptance, and built a cross-product UI kit.</li>
+<li><strong>Predictive maintenance and RUL:</strong> Owned remaining-useful-life (RUL) prediction for vibration and partial discharge; conclusions are adopted only after ablation and miss/false-alarm checks. Built the flow that sends RUL-recommended vibration thresholds to gateways through platform safety guards; auto-adjustment is off by default, and manual settings are not overwritten.</li>
+<li><strong>Vibration diagnostics and LLM report service:</strong> Owned the vibration diagnostic method (operating-state detection → anomaly classification → ISO severity zoning → RUL), reporting fault type, severity, and remaining life as separate layers rather than one score. Defined rules for how far a conclusion can go given data quality, with ranges or "indeterminate" when data is thin; validated on real data at several customer sites. Turned diagnosis into a platform report service: analysis code computes the numbers, and the LLM only writes explanations.</li>
+<li><strong>Phased takeover from the legacy platform:</strong> Devices could not stop and 1.0 could not retire at once, so I planned a phased takeover with one authoritative system per field (SSOT) to keep legacy data from overwriting new settings; 2.0 now runs on its own.</li>
 </ul>
 <h4>End-of-Line Quality Inspection Platform (lead developer and owner)</h4>
 <ul>
-<li><strong>Product and customer delivery:</strong> Designed multi-model measurement plans on existing sensors and a plan → work order → unit under test workflow; owned full-stack specs and led pass/fail algorithm design. Proposed solutions where the data allowed; where it did not, used raw waveforms and distributions to show the customer why and what to try next. Agreed on 17 Phase 2 requirements; the product passed two acceptance phases.</li>
-<li><strong>AI baseline knowledge base:</strong> Designed a module where the customer manages good and no-good (NG) samples; AI labels them and suggests thresholds, and people review only problem points. Thresholds resist outliers and can be adjusted live against OK/NG distributions and raw waveforms. Released and in customer use.</li>
-<li><strong>AI-assisted research and quality decisions:</strong> Drawing on my knowledge of the system, AI, statistics, and algorithms, chose the angles for AI agents to test (measurement conditions, event features, and an ML method), then found what mattered: misjudgments came mainly from how measurements were taken, not faults, so I set recording conditions and a new decision basis, on site since December; an ML method did not help, so data came before models. Reported to management and the customer; outputs include a white paper.</li>
-<li><strong>Inspection UX:</strong> Designed the screens myself in a mock-first prototype, refined through repeated hands-on use, flattening the first version's deep and inconsistent navigation into three core views; separated installation checks from measurement with sensor-pairing safeguards.</li>
+<li><strong>Inspection product and workflow design:</strong> Designed multi-model measurement plans on existing sensors and a plan → work order → unit-under-test workflow; owned full-stack specs, architecture, and the pass/fail algorithms.</li>
+<li><strong>AI baseline knowledge base:</strong> Designed AI auto-labeling on intake, the roles of AI and people, and the screens. People see the AI-suggested rule in the tuning view and choose between catching more NG and higher precision; every NG decision traces to the stage, measurement point, and main abnormal feature. Released and in customer use.</li>
+<li><strong>Project management and customer delivery:</strong> Confirmed requirements with the customer in meetings and on site, tracked each through verification to release, and presented an update deck with every release so the customer and the team know what is done and what is in progress. Used raw waveforms to explain what the data could not support, trained the customer on the whole system, and passed two acceptance phases.</li>
+<li><strong>Quality-decision research:</strong> Designed experiments on sensor orientation, operating mode, event features, and an ML method, and found what mattered: misjudgments came mainly from sensor orientation and operating mode, so I set recording conditions; mechanism impact features became the main criterion, on site since December; an ML method did not help, so data came before models. Findings went to management, the customer, and a technical white paper.</li>
+<li><strong>Inspection UX:</strong> Designed the screens, flattening deep navigation into three core views, with sensor-position diagrams to prevent pairing errors.</li>
 </ul>
-<h4>Cross-Product: AI-Assisted Development and Field Analysis</h4>
+<h4>Cross-Product: AI-Assisted Development, Field Analysis, and Proposals</h4>
 <ul>
-<li><strong>AI-assisted development and delivery:</strong> Built an AI agent working environment covering development, project management, releases, documentation, and research, with decision logs per project; daily regression tests and AI cross-review guard quality. Led dozens of releases in two months.</li>
-<li><strong>Reviewing and deciding on AI output:</strong> Adopted AI output based on evidence, not its own summary: withdrew an RUL analysis that treated test constants as observations, closed issues only after verification passed, assigned execution and checking to different agents.</li>
-<li><strong>Documentation and report automation:</strong> Built reusable AI workflows that produce manuals, specs, decks, and reports.</li>
-<li><strong>Field analysis delivery:</strong> Partial discharge: defined the data-handoff spec for machines and sensors with field engineering and QA. Motors and pumps: checked field observations with nonparametric tests.</li>
+<li><strong>AI agent development environment:</strong> Built an AI agent working environment for development, project management, releases, documentation, and research, with decision logs and handoffs per project and reusable workflows for documents and reports.</li>
+<li><strong>AI output verification and quality gates:</strong> AI output is adopted only after layered gates: each task gets adversarial review and verification; code changes stay on isolated branches with verification evidence in PRs and daily full regression; issues close only after verification; problems found become tests and guard rules. Work reaches my review only once it meets the bar.</li>
+<li><strong>Customer field data analysis:</strong> Partial discharge: defined the machine and sensor data-handoff spec with field engineering and QA. Motors and pumps: tested field observations on second-level records with nonparametric statistics for the customer.</li>
+<li><strong>Cross-company government proposal:</strong> For a government R&amp;D program proposed by three companies, owned our technical documents and the cross-company interfaces: turned site and data gaps into verifiable R&amp;D specs and converged drafts on shared terms and responsibilities; the program was later dropped.</li>
 </ul>
 </article>
 <article class="career-entry"><h3>Institute of Sociology, Academia Sinica | Part-time Data Science Intern | Taipei | 2019–2020</h3>
@@ -67,14 +66,12 @@
 <ul>
 <li><strong>MCIENet | M.S. thesis, 2024:</strong> Predicted chromatin interactions from DNA sequences; designed multi-scale CNNs, ran ablations, and trained and tested per cell type; adapted ChINN preprocessing.</li>
 <li><strong>Horus | Multi-camera person identification, 2020:</strong> Integrated FastReID features, dual-threshold matching, and tracking records into the team's multi-camera system; the team won first place in the undergraduate capstone competition.</li>
-<li><strong>Tuo Ni Ban | TownPass Hackathon, 2026:</strong> Led concept and specs for a service that files applications for users; finalist.</li>
-<li><strong>Taipei–New Taipei City Dashboard Hackathon, 2025:</strong> Led the disaster-prevention topic, specs, and proposal; finalist.</li>
 </ul>
 </div></section>
 <section class="career-section" id="career-section-4" aria-labelledby="career-heading-4"><h2 id="career-heading-4">Publications</h2><div class="career-section-body">
 <ul>
-<li><strong>IIAI AAI, 2021:</strong> A Dynamic Embedding Method for Passenger Flow Estimation; led methods; Competitive Paper Award.</li>
-<li><strong>TCSE, 2020:</strong> HAN with sentiment lexicons for stock articles; led modeling and experiments; MOST undergraduate grant.</li>
+<li><strong>IIAI AAI, 2021:</strong> A Dynamic Embedding Method for Passenger Flow Estimation; proposed the method, built models, and ran experiments; Competitive Paper Award.</li>
+<li><strong>TCSE, 2020:</strong> HAN with sentiment lexicons for stock articles; built models and ran experiments; MOST undergraduate grant.</li>
 <li><strong>Knowledge-Based Systems, 2024:</strong> Dynamic Traffic Network Representation Model for Improving the Prediction Performance of Passenger Flow for Mass Rapid Transit; coauthor (code support).</li>
 </ul>
 </div></section>

@@ -116,7 +116,7 @@
   stage.scrollTop = 0;
   const description = link.closest('figure')?.querySelector('figcaption')?.textContent.trim();
   caption.textContent = image.classList.contains('profile-photo')
-   ? (en ? 'Victoria Harbour' : '維多利亞港')
+   ? (en ? 'Aaron Ho' : '何彥南')
    : description || image.alt;
   caption.hidden = !caption.textContent;
   outsideStart = false;
